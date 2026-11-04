@@ -1,0 +1,511 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <title>3.03 · 3.03b · Operadores lógicos y condiciones compuestas · Programación</title>
+
+  <link
+    rel="stylesheet"
+    href="../../../assets/css/styles.css"
+  >
+
+  <script
+    defer
+    src="../../../assets/js/vendor/mermaid.min.js"
+  ></script>
+
+  <script
+    defer
+    src="../../../assets/js/mermaid-init.js"
+  ></script>
+</head><body><a class="skip" href="#contenido">Ir al material</a><main class="page" id="contenido"><nav class="article-nav" aria-label="Recursos del contenido"><a href="../../../index.html" target="_top">Índice del curso</a><a href="../../3.03-estructuras-control/python/index.html">Anterior</a><a href="../../3.03c-leyes-boole/python/index.html">Siguiente</a></nav><h1>Programación</h1>
+<p><img src="../../../assets/logos/ups-computacion.png" alt="UPS · Carrera de Computación"></p>
+<h2>3.03b · Operadores lógicos y condiciones compuestas · Python</h2>
+<p><strong>Universidad Politécnica Salesiana</strong> · Computación · Cuenca<br><strong>Unidad 3:</strong> Lenguaje de Programación<br><strong>Docente:</strong> Ing. Pablo Torres, Mgtr.<br><strong>Contacto:</strong> <a href="mailto:ptorresp@ups.edu.ec">ptorresp@ups.edu.ec</a></p>
+<h2>Descripción general</h2>
+<p>Profundizar en la construcción de condiciones dentro de <code>if</code>, <code>elif</code> y <code>else</code>. Partir de decisiones simples ya estudiadas y combinar requisitos, alternativas y exclusiones sin perder el significado del problema. Interpretar este documento como un subtema editorial de 3.03, no como una nueva unidad curricular.</p>
+<p><strong>Prerrequisitos:</strong> manejar variables, comparaciones, entrada y salida, conversión numérica y selección condicional. Trabajar con valores booleanos explícitos antes de estudiar valores de verdad de otros tipos.</p>
+<p><img src="../assets/2-0-operadores.png" alt="Referencia conceptual de operadores lógicos"></p>
+<h2>Índice</h2>
+<ul>
+<li><a href="#concepto-1">Conceptos y ejemplos</a></li>
+<li><a href="#demostracion">Demostraciones guiadas</a></li>
+<li><a href="#ejercicios">Ejercicios prácticos</a></li>
+<li><a href="#pc">Práctica de clase</a></li>
+<li><a href="#esencial">Lo esencial</a></li>
+</ul>
+<p><a id="concepto-1"></a></p>
+<h2>1. Conceptos y ejemplos</h2>
+<h3>1.1 De una comparación a una condición compuesta</h3>
+<p>Una comparación relaciona valores y produce un booleano. Una condición compuesta combina resultados lógicos. Distinguir el dato, la proposición que se formula sobre él y el resultado de esa proposición.</p>
+<pre><code class="language-python">edad = 19
+licencia = True
+es_mayor = edad &gt;= 18
+puede_conducir = es_mayor and licencia
+print(es_mayor, puede_conducir)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>True True</code>. Interpretar esta regla como una simulación del ejercicio, no como una especificación legal completa.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Ejemplo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dato</td>
+<td><code>edad = 19</code></td>
+<td>Guardar un valor</td>
+</tr>
+<tr>
+<td>Comparación</td>
+<td><code>edad &gt;= 18</code></td>
+<td>Obtener verdadero o falso</td>
+</tr>
+<tr>
+<td>Variable booleana</td>
+<td><code>es_mayor</code></td>
+<td>Nombrar una proposición</td>
+</tr>
+<tr>
+<td>Composición</td>
+<td><code>es_mayor and licencia</code></td>
+<td>Combinar requisitos</td>
+</tr>
+<tr>
+<td>Decisión</td>
+<td><code>if puede_conducir:</code></td>
+<td>Seleccionar un bloque</td>
+</tr>
+</tbody></table></div>
+<p>No usar <code>=</code> para comparar. Tampoco escribir <code>True</code> o <code>False</code> entre comillas: <code>&quot;False&quot;</code> es texto y tiene valor de verdad verdadero por ser una cadena no vacía.</p>
+<h3>1.2 Conjunción: <code>and</code></h3>
+<p><strong>Definición.</strong> Exigir que ambas proposiciones sean verdaderas. Si cualquiera falla, la conjunción es falsa. Al combinar más requisitos, exigir que se cumplan todos.</p>
+<p><img src="../assets/2-1-andflujo.png" alt="Flujo de la conjunción"></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>A and B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+</tr>
+<tr>
+<td>False</td>
+<td>True</td>
+<td>False</td>
+</tr>
+<tr>
+<td>True</td>
+<td>False</td>
+<td>False</td>
+</tr>
+<tr>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+</tr>
+</tbody></table></div>
+<p><strong>Aplicación.</strong> Representar un intervalo cerrado mediante dos límites simultáneos. El valor debe ser suficientemente grande y suficientemente pequeño.</p>
+<pre><code class="language-python">numero = 100
+dentro = numero &gt;= 1 and numero &lt;= 100
+if dentro:
+    print(&quot;Dentro&quot;)
+else:
+    print(&quot;Fuera&quot;)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>Dentro</code>. Probar 0, 1, 100 y 101 para revisar ambas fronteras. Escribir también <code>1 &lt;= numero &lt;= 100</code> cuando convenga expresar el intervalo directamente. Las comparaciones encadenadas son una construcción de Python; no trasladarlas literalmente a todos los lenguajes.</p>
+<p><strong>Error frecuente.</strong> Usar <code>numero &gt;= 1 or numero &lt;= 100</code> para este intervalo. Cualquier entero cumple al menos una de esas comparaciones, incluso 150. Distinguir una condición que contiene límites de una condición que realmente restringe el rango.</p>
+<h3>1.3 Disyunción inclusiva: <code>or</code></h3>
+<p><strong>Definición.</strong> Aceptar que al menos una proposición sea verdadera. Admitir también que ambas sean verdaderas. Rechazar únicamente cuando todas sean falsas.</p>
+<p><img src="../assets/2-2-orflujo.png" alt="Flujo de la disyunción"></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>A or B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+</tr>
+<tr>
+<td>False</td>
+<td>True</td>
+<td>True</td>
+</tr>
+<tr>
+<td>True</td>
+<td>False</td>
+<td>True</td>
+</tr>
+<tr>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+</tr>
+</tbody></table></div>
+<p><strong>Aplicación.</strong> Ofrecer alternativas válidas para una misma decisión.</p>
+<pre><code class="language-python">dia = &quot;domingo&quot;
+if dia == &quot;sábado&quot; or dia == &quot;domingo&quot;:
+    print(&quot;Fin de semana&quot;)
+else:
+    print(&quot;Otro día&quot;)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>Fin de semana</code>. Suponer un nombre de día válido y escrito exactamente como se espera. Repetir la comparación en cada alternativa: <code>dia == &quot;sábado&quot; or &quot;domingo&quot;</code> es incorrecto para este objetivo, porque la segunda parte es un texto no vacío.</p>
+<p>Para rechazar un dato fuera de [1,100], usar <code>numero &lt; 1 or numero &gt; 100</code>: basta incumplir uno de los límites. No confundir unión de alternativas con intersección de requisitos.</p>
+<h3>1.4 Negación: <code>not</code></h3>
+<p><strong>Definición.</strong> Invertir el valor de verdad de una condición. Actuar sobre un único operando, que puede ser una expresión compuesta entre paréntesis.</p>
+<p><img src="../assets/2-3-notflujo.png" alt="Flujo de la negación"></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>not A</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>False</td>
+<td>True</td>
+</tr>
+<tr>
+<td>True</td>
+<td>False</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-python">numero = -3
+if not (numero &gt; 0):
+    print(&quot;No positivo&quot;)
+else:
+    print(&quot;Positivo&quot;)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>No positivo</code>. Incluir el cero dentro de «no positivo». No reemplazar esta descripción por «negativo», porque cero no es negativo. Para números reales finitos, expresar la misma condición como <code>numero &lt;= 0</code>.</p>
+<pre><code class="language-python">bloqueado = False
+if not bloqueado:
+    print(&quot;Continuar&quot;)
+else:
+    print(&quot;Detener&quot;)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>Continuar</code>. Relacionar los mensajes con el significado del nombre: si <code>bloqueado</code> es verdadero, <code>not bloqueado</code> es falso.</p>
+<h3>1.5 Agrupación y precedencia</h3>
+<p><img src="../assets/2-combinacion.png" alt="Referencia de composición lógica"></p>
+<p>Las comparaciones se resuelven antes que <code>not</code>; entre operadores lógicos, la precedencia es <code>not</code>, después <code>and</code> y después <code>or</code>. Los paréntesis permiten expresar otra agrupación o hacer explícita la ya existente. No implican por sí mismos que una expresión se ejecute antes de un operando situado a su izquierda: el cortocircuito puede impedir evaluarla.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Agrupación implícita</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>A or B and C</code></td>
+<td><code>A or (B and C)</code></td>
+</tr>
+<tr>
+<td><code>not A and B</code></td>
+<td><code>(not A) and B</code></td>
+</tr>
+<tr>
+<td><code>not x &gt; 10</code></td>
+<td><code>not (x &gt; 10)</code></td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-python">A = True
+B = False
+C = False
+print(A or B and C)
+print((A or B) and C)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>True</code> y <code>False</code>, en líneas separadas. En la primera expresión basta A. En la segunda, C es obligatorio para cualquiera de las alternativas A o B.</p>
+<p><img src="../assets/2-combincacion2.png" alt="Referencia de agrupación de condiciones"></p>
+<p><strong>Método de formulación.</strong> Nombrar cada proposición, localizar los requisitos obligatorios, agrupar alternativas y añadir exclusiones. Leer después la expresión como una oración y buscar un caso que diferencie dos agrupaciones posibles.</p>
+<p>Ejemplo: «Aceptar una cuenta activa si utiliza un dispositivo conocido o presenta segundo factor». Formular <code>activa and (conocido or segundo_factor)</code>. La expresión <code>activa and conocido or segundo_factor</code> permitiría que el segundo factor autorizara por sí solo una cuenta inactiva.</p>
+<h3>1.6 Cortocircuito y orden seguro</h3>
+<p>Evaluar de izquierda a derecha. En <code>A and B</code>, omitir B si A es falso. En <code>A or B</code>, omitir B si A es verdadero. Omitir no significa que B sea falso: significa que no se necesita evaluar para decidir.</p>
+<pre><code class="language-python">divisor = 0
+if divisor != 0 and 12 / divisor &gt; 2:
+    print(&quot;Cociente mayor que dos&quot;)
+else:
+    print(&quot;No cumple&quot;)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>No cumple</code>. La primera comparación evita la división entre cero. Cambiar el orden a <code>12 / divisor &gt; 2 and divisor != 0</code> produciría un error antes de alcanzar la validación. Conservar la condición protectora a la izquierda.</p>
+<p>Distinguir <code>and</code> y <code>or</code> de los operadores de bits <code>&amp;</code> y <code>|</code>. No sustituirlos para construir estas decisiones: no ofrecen el mismo cortocircuito y su precedencia es distinta.</p>
+<h3>1.7 Valor de verdad y operandos devueltos</h3>
+<p>Para booleanos explícitos, aplicar las tablas anteriores. Con otros tipos, <code>and</code> y <code>or</code> devuelven uno de sus operandos; <code>not</code> siempre devuelve un booleano. Cero y la cadena vacía tienen valor de verdad falso; un número distinto de cero y una cadena no vacía tienen valor de verdad verdadero.</p>
+<pre><code class="language-python">print(0 or 7)
+print(&quot;UPS&quot; and 4)
+print(not &quot;False&quot;)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>7</code>, <code>4</code> y <code>False</code>, en líneas separadas. No describir <code>and</code> y <code>or</code> como operadores que siempre producen <code>bool</code>. Para esta unidad, construir reglas con comparaciones o variables booleanas para mantener clara la interpretación.</p>
+<p>Para leer una respuesta <code>si</code> o <code>no</code>, comparar el texto: <code>confirmado = input() == &quot;si&quot;</code>. No usar <code>bool(input())</code>: tanto <code>&quot;si&quot;</code> como <code>&quot;no&quot;</code> son verdaderos como textos no vacíos.</p>
+<h3>1.8 Alternativa exclusiva y equivalencia</h3>
+<p>Cuando el problema exige exactamente una alternativa, usar XOR conceptual. Con dos booleanos, <code>A != B</code> expresa valores distintos y <code>A == B</code> expresa equivalencia, también llamada XNOR. Python no tiene palabras clave <code>xor</code> ni <code>xand</code>. Reservar <code>^</code> para un tratamiento explícito de su comportamiento según el tipo; aquí utilizar comparaciones entre booleanos.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>Exclusiva: A != B</th>
+<th>Equivalencia: A == B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>True</td>
+</tr>
+<tr>
+<td>False</td>
+<td>True</td>
+<td>True</td>
+<td>False</td>
+</tr>
+<tr>
+<td>True</td>
+<td>False</td>
+<td>True</td>
+<td>False</td>
+</tr>
+<tr>
+<td>True</td>
+<td>True</td>
+<td>False</td>
+<td>True</td>
+</tr>
+</tbody></table></div>
+<h3>1.9 Errores de modelado</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Consecuencia</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>x == 1 or 2</code></td>
+<td>Aceptar por el valor de verdad de 2</td>
+<td>Repetir <code>x == 2</code></td>
+</tr>
+<tr>
+<td>Tratar <code>&quot;no&quot;</code> como booleano</td>
+<td>Interpretarlo como verdadero</td>
+<td>Comparar con el texto acordado</td>
+</tr>
+<tr>
+<td>Negar solo parte de una regla</td>
+<td>Cambiar su alcance</td>
+<td>Agrupar antes de negar</td>
+</tr>
+<tr>
+<td>Afirmar que una clave es segura por su longitud</td>
+<td>Confundir una regla didáctica con seguridad real</td>
+<td>Describir solo el requisito comprobado</td>
+</tr>
+<tr>
+<td>Comparar una contraseña con un valor distinto del prohibido</td>
+<td>Aceptar cualquier otra cadena</td>
+<td>No presentar esa prueba como autenticación</td>
+</tr>
+</tbody></table></div>
+<p><a id="demostracion"></a></p>
+<h2>2. Demostraciones guiadas</h2>
+<h3>2.1 Reserva de equipo con diagnóstico</h3>
+<p><strong>Problema.</strong> Aceptar una reserva de una a cuatro horas si la capacitación está vigente, existe equipo disponible y no hay bloqueo administrativo.</p>
+<p><strong>Contrato.</strong> Leer cuatro líneas: horas enteras y tres respuestas exactas <code>si</code> o <code>no</code>, correspondientes a capacitación, equipo y bloqueo. Garantizar formato y vocabulario. Priorizar: horas inválidas, bloqueo, capacitación, disponibilidad. Mostrar una sola salida.</p>
+<pre><code class="language-python">horas = int(input())
+capacitacion = input() == &quot;si&quot;
+equipo = input() == &quot;si&quot;
+bloqueo = input() == &quot;si&quot;
+
+if horas &lt;= 0 or horas &gt; 4:
+    print(&quot;Dato inválido&quot;)
+elif bloqueo:
+    print(&quot;Bloqueada&quot;)
+elif not capacitacion:
+    print(&quot;Capacitación requerida&quot;)
+elif not equipo:
+    print(&quot;Equipo no disponible&quot;)
+else:
+    print(&quot;Aceptada&quot;)
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada en líneas sucesivas</th>
+<th>Salida esperada</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0 / si / si / no</td>
+<td>Dato inválido</td>
+<td>Incumplir el límite inferior</td>
+</tr>
+<tr>
+<td>4 / si / si / no</td>
+<td>Aceptada</td>
+<td>Cumplir todos los requisitos</td>
+</tr>
+<tr>
+<td>2 / no / no / si</td>
+<td>Bloqueada</td>
+<td>Aplicar prioridad del bloqueo</td>
+</tr>
+<tr>
+<td>2 / no / si / no</td>
+<td>Capacitación requerida</td>
+<td>Faltar capacitación</td>
+</tr>
+<tr>
+<td>2 / si / no / no</td>
+<td>Equipo no disponible</td>
+<td>Faltar equipo</td>
+</tr>
+</tbody></table></div>
+<p>La condición de aceptación puede escribirse como <code>1 &lt;= horas &lt;= 4 and capacitacion and equipo and not bloqueo</code>. Sin embargo, una única condición con dos salidas no explica por sí sola cuál requisito falló. Elegir entre decisión binaria y diagnóstico según el contrato.</p>
+<h3>2.2 Beca con rutas alternativas</h3>
+<p><strong>Contrato.</strong> Leer promedio real finito entre 0 y 10 y respuesta exacta <code>si</code> o <code>no</code> sobre apoyo económico. Garantizar entradas válidas. Otorgar la beca desde 9, o desde 8 si existe necesidad de apoyo. Las reglas pertenecen al ejercicio.</p>
+<pre><code class="language-python">promedio = float(input())
+apoyo = input() == &quot;si&quot;
+if promedio &gt;= 9 or (promedio &gt;= 8 and apoyo):
+    print(&quot;Beca&quot;)
+else:
+    print(&quot;Sin beca&quot;)
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Salida esperada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>9 / no</td>
+<td>Beca</td>
+</tr>
+<tr>
+<td>8 / si</td>
+<td>Beca</td>
+</tr>
+<tr>
+<td>8 / no</td>
+<td>Sin beca</td>
+</tr>
+<tr>
+<td>7.99 / si</td>
+<td>Sin beca</td>
+</tr>
+</tbody></table></div>
+<p><strong>Ejecución.</strong> Guardar cada demostración en un archivo <code>.py</code> y ejecutar <code>python3 nombre.py</code> desde su carpeta. En Windows, usar <code>py nombre.py</code> si ese es el comando configurado. Ingresar cada dato en una línea. No incluir <code>/</code> en la entrada: es únicamente el separador usado en las tablas.</p>
+<p><a id="ejercicios"></a></p>
+<h2>3. Ejercicios prácticos</h2>
+<p>Resolver sin bucles ni funciones propias. Suponer conversiones correctas, números finitos y respuestas <code>si</code> o <code>no</code>, salvo validaciones de dominio expresas. No presentar soluciones completas: entregar código propio, decisiones justificadas y pruebas. Leer cada dato en una línea, en el orden indicado; mostrar únicamente el resultado solicitado.</p>
+<h3>3.01 Temperatura</h3>
+<p>Leer temperatura real. Mostrar Confortable si pertenece a [18,26]; Fuera en otro caso. Usar and.</p>
+<p><strong>Casos de aceptación:</strong> 18 → Confortable; 26 → Confortable; 26.1 → Fuera.</p>
+<h3>3.02 Dos requisitos</h3>
+<p>Leer edad entera no negativa y licencia. Mostrar Cumple únicamente desde 18 y con licencia; No cumple en otro caso.</p>
+<p><strong>Casos de aceptación:</strong> 18 / si → Cumple; 17 / si → No cumple; 25 / no → No cumple.</p>
+<h3>3.03 Alternativas de atención</h3>
+<p>Leer día exacto sábado, domingo o lunes y respuesta sobre feriado. Mostrar Especial para fin de semana o feriado; Normal para los demás.</p>
+<p><strong>Casos de aceptación:</strong> lunes / si → Especial; lunes / no → Normal; domingo / no → Especial.</p>
+<h3>3.04 Exclusión</h3>
+<p>Leer indicador de bloqueo. Mostrar Continuar si no existe bloqueo; Detener en caso contrario. Usar not.</p>
+<p><strong>Casos de aceptación:</strong> no → Continuar; si → Detener.</p>
+<h3>3.05 Fuera del intervalo</h3>
+<p>Leer un entero. Mostrar Fuera si es menor que 10 o mayor que 50; Dentro en otro caso.</p>
+<p><strong>Casos de aceptación:</strong> 9 → Fuera; 10 → Dentro; 50 → Dentro; 51 → Fuera.</p>
+<h3>3.06 Rango con exclusión</h3>
+<p>Leer un entero. Aceptar valores de 1 a 50 que no sean múltiplos de 5. Mostrar Aceptado o Rechazado.</p>
+<p><strong>Casos de aceptación:</strong> 1 → Aceptado; 25 → Rechazado; 51 → Rechazado.</p>
+<h3>3.07 Clasificación completa</h3>
+<p>Leer un entero. Mostrar Positivo par, Positivo impar, Negativo o Cero, según corresponda.</p>
+<p><strong>Casos de aceptación:</strong> 2 → Positivo par; 3 → Positivo impar; -2 → Negativo; 0 → Cero.</p>
+<h3>3.08 Múltiplos</h3>
+<p>Leer un entero. Mostrar Ambos si es múltiplo de 3 y 5; Solo 3, Solo 5 o Ninguno para los demás casos. Considerar cero múltiplo de ambos.</p>
+<p><strong>Casos de aceptación:</strong> 0 → Ambos; 9 → Solo 3; 10 → Solo 5; 7 → Ninguno.</p>
+<h3>3.09 Clima</h3>
+<p>Leer temperatura y viento real no negativo. Mostrar Caluroso sin viento si temperatura &gt; 30 y viento &lt; 10; Caluroso ventoso si temperatura &gt; 30 y viento &gt;= 10; Fresco ventoso si temperatura &lt;= 30 y viento &gt;= 10; Agradable en el caso restante.</p>
+<p><strong>Casos de aceptación:</strong> 35 / 5 → Caluroso sin viento; 30 / 10 → Fresco ventoso; 30 / 9 → Agradable.</p>
+<h3>3.10 Elección exclusiva</h3>
+<p>Leer indicadores de selección presencial y virtual. Mostrar Válida si exactamente uno es si; Inválida si ambos coinciden. Comparar booleanos.</p>
+<p><strong>Casos de aceptación:</strong> si / no → Válida; si / si → Inválida; no / no → Inválida.</p>
+<h3>3.11 Regla local de clave</h3>
+<p>Leer una cadena de prueba. Exigir al menos 8 caracteres y que sea distinta de clave123. Mostrar Cumple regla o No cumple regla. Usar len para contar caracteres; no atribuir seguridad real a esta regla.</p>
+<p><strong>Casos de aceptación:</strong> abcd1234 → Cumple regla; clave123 → No cumple regla; abc → No cumple regla.</p>
+<h3>3.12 Cuenta y segundo factor</h3>
+<p>Leer cuenta activa, dispositivo conocido y segundo factor. Exigir cuenta activa y alguna de las otras dos condiciones. Mostrar Permitido o Denegado.</p>
+<p><strong>Casos de aceptación:</strong> no / no / si → Denegado; si / no / si → Permitido; si / no / no → Denegado.</p>
+<h3>3.13 Alerta de monitoreo</h3>
+<p>Leer intentos enteros no negativos, origen confiable y mantenimiento. Emitir Alerta si no hay mantenimiento y existen al menos 5 intentos o el origen no es confiable. Aplicar la exclusión de mantenimiento a ambas causas. Mostrar Sin alerta en otro caso.</p>
+<p><strong>Casos de aceptación:</strong> 5 / si / no → Alerta; 0 / no / si → Sin alerta; 0 / si / no → Sin alerta.</p>
+<h3>3.14 División protegida</h3>
+<p>Leer numerador y divisor reales. Mostrar Cumple si divisor no es cero y el cociente es mayor que 2; No cumple en otro caso. Evitar evaluar divisiones por cero.</p>
+<p><strong>Casos de aceptación:</strong> 6 / 0 → No cumple; 6 / 3 → No cumple; 7 / 3 → Cumple.</p>
+<h3>3.15 Equivalencia propuesta</h3>
+<p>Analizar si A and (B or C) y (A and B) or C son equivalentes. Completar las ocho asignaciones de booleanos y entregar un contraejemplo si difieren. No usar un solo caso para afirmar equivalencia.</p>
+<p><strong>Casos de aceptación:</strong> Registrar las ocho filas con ambos resultados; justificar cada diferencia..</p>
+<p><a id="pc"></a></p>
+<h2>4. PC3.03b · Clasificar solicitudes de acceso</h2>
+<p>Construir un evaluador de una solicitud simulada. Leer edad entera, cuenta activa, segundo factor y dispositivo conocido. Garantizar formato y respuestas; validar edad de 0 a 120. Priorizar Edad inválida, Cuenta inactiva, Edad insuficiente para menores de 18, Verificación requerida si no existe segundo factor ni dispositivo conocido, y Permitido en el caso restante. Mostrar un único mensaje.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Salida esperada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>-1 / no / no / no</td>
+<td>Edad inválida</td>
+</tr>
+<tr>
+<td>18 / no / si / si</td>
+<td>Cuenta inactiva</td>
+</tr>
+<tr>
+<td>17 / si / si / si</td>
+<td>Edad insuficiente</td>
+</tr>
+<tr>
+<td>18 / si / no / no</td>
+<td>Verificación requerida</td>
+</tr>
+<tr>
+<td>18 / si / no / si</td>
+<td>Permitido</td>
+</tr>
+<tr>
+<td>120 / si / si / no</td>
+<td>Permitido</td>
+</tr>
+</tbody></table></div>
+<p><a id="esencial"></a></p>
+<h2>Lo esencial</h2>
+<ul>
+<li>Usar <code>and</code> para requisitos simultáneos y <code>or</code> para alternativas inclusivas.</li>
+<li>Negar la proposición completa mediante <code>not</code> y paréntesis.</li>
+<li>Verificar límites y combinaciones que distingan agrupaciones.</li>
+<li>Conservar la condición protectora antes de una operación que pueda fallar.</li>
+<li>Separar la regla booleana del orden de los mensajes de diagnóstico.</li>
+</ul>
+<h2>Referencias técnicas</h2>
+<ul>
+<li><a href="https://docs.python.org/3/reference/expressions.html#boolean-operations">Python: operaciones booleanas</a>.</li>
+<li><a href="https://docs.python.org/3/reference/expressions.html#operator-precedence">Python: precedencia de operadores</a>.</li>
+</ul>
+<nav class="article-nav" aria-label="Recursos del contenido"><a href="../../../index.html" target="_top">Índice del curso</a><a href="../../3.03-estructuras-control/python/index.html">Anterior</a><a href="../../3.03c-leyes-boole/python/index.html">Siguiente</a></nav></main><script>if(parent!==window)parent.postMessage({type:'course-resource',id:"3.03b-python"},'*');</script></body></html>

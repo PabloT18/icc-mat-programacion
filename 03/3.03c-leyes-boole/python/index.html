@@ -1,0 +1,744 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <title>3.03 · 3.03c · Leyes de Boole aplicadas a condiciones · Programación</title>
+
+  <link
+    rel="stylesheet"
+    href="../../../assets/css/styles.css"
+  >
+
+  <script
+    defer
+    src="../../../assets/js/vendor/mermaid.min.js"
+  ></script>
+
+  <script
+    defer
+    src="../../../assets/js/mermaid-init.js"
+  ></script>
+</head><body><a class="skip" href="#contenido">Ir al material</a><main class="page" id="contenido"><nav class="article-nav" aria-label="Recursos del contenido"><a href="../../../index.html" target="_top">Índice del curso</a><a href="../../3.03b-operadores-logicos/python/index.html">Anterior</a><a href="../../3.04-iteracion/python/index.html">Siguiente</a></nav><h1>Programación</h1>
+<p><img src="../../../assets/logos/ups-computacion.png" alt="UPS · Carrera de Computación"></p>
+<h2>3.03c · Leyes de Boole aplicadas a condiciones · Python</h2>
+<p><strong>Universidad Politécnica Salesiana</strong> · Computación · Cuenca<br><strong>Unidad 3:</strong> Lenguaje de Programación<br><strong>Docente:</strong> Ing. Pablo Torres, Mgtr.<br><strong>Contacto:</strong> <a href="mailto:ptorresp@ups.edu.ec">ptorresp@ups.edu.ec</a></p>
+<h2>Descripción general</h2>
+<p>Aplicar el álgebra de la Unidad 1 a la revisión de condiciones Python. En lugar de repetir únicamente las tablas, identificar redundancias, transformar expresiones paso a paso y comprobar que la decisión y sus mensajes se conservan.</p>
+<p><strong>Prerrequisitos:</strong> dominar <code>if</code>, <code>elif</code>, <code>else</code>, comparaciones y operadores <code>and</code>, <code>or</code>, <code>not</code>. Usar A, B y C como booleanos estables, ya calculados, sin efectos secundarios.</p>
+<h2>Índice</h2>
+<ul>
+<li><a href="#concepto-1">Fundamento y leyes</a></li>
+<li><a href="#demostracion">Reducciones guiadas</a></li>
+<li><a href="#ejercicios">Ejercicios prácticos</a></li>
+<li><a href="#pc">Práctica de clase</a></li>
+<li><a href="#esencial">Lo esencial</a></li>
+</ul>
+<p><a id="concepto-1"></a></p>
+<h2>1. Conceptos y leyes</h2>
+<h3>1.1 Qué significa simplificar</h3>
+<p>Dos expresiones booleanas son equivalentes si producen el mismo valor para todas las asignaciones admitidas. Una coincidencia con A verdadero no demuestra equivalencia. Para dos variables independientes, revisar cuatro combinaciones; para tres, ocho. Un solo contraejemplo basta para refutar una equivalencia propuesta.</p>
+<p>Usar <code>≡</code> para indicar equivalencia matemática. En Python, comparar resultados con <code>==</code> y agrupar cada expresión. No confundir el operador de comparación con la asignación <code>=</code>.</p>
+<pre><code class="language-python">A = False
+B = True
+original = not (A and B)
+transformada = (not A) or (not B)
+print(original, transformada, original == transformada)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>True True True</code>. Esta ejecución comprueba una asignación; todavía faltan las otras tres para verificar la tabla completa.</p>
+<p>Distinguir tres tareas: simplificar una expresión conservando su valor, corregir una regla que no cumple el requisito y cambiar una política por una nueva. Solo la primera es una transformación equivalente. Cambiar mensajes o criterios durante una simplificación puede alterar el comportamiento observable.</p>
+<p><strong>Convención.</strong> En las fórmulas siguientes, A, B y C son booleanos. No aplicar directamente todas las sustituciones como igualdades de objetos a valores arbitrarios: <code>not not &quot;texto&quot;</code> produce <code>True</code>, no la cadena original. Antes de simplificar, fijar el dominio y comprobar que las condiciones pueden evaluarse sin errores.</p>
+<h3>1.2 Ley de Identidad</h3>
+<p><img src="../assets/3.l1.png" alt="Referencia de la ley de Identidad"></p>
+<p><strong>Concepto.</strong> Combinar una proposición con el elemento neutro de la operación: verdadero para conjunción y falso para disyunción. El resultado depende solo de la proposición original.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Equivalente</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>A and True</code></td>
+<td><code>A</code></td>
+</tr>
+<tr>
+<td><code>A or False</code></td>
+<td><code>A</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Ejemplo en Python.</strong> Calcular ambas formas sobre los mismos datos antes de modificar una decisión.</p>
+<pre><code class="language-python">activo = True
+original = activo and True
+simplificada = activo
+print(original, simplificada, original == simplificada)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>True True True</code>.</p>
+<p><strong>Aplicación y límites.</strong> Eliminar constantes neutras que no añaden requisitos. No confundir una constante True con una variable que hoy contiene True pero podría cambiar.</p>
+<h3>1.3 Ley de Dominación</h3>
+<p><img src="../assets/3.l2.png" alt="Referencia de la ley de Dominación"></p>
+<p><strong>Concepto.</strong> Reconocer un operando que determina el resultado: falso domina la conjunción y verdadero domina la disyunción.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Equivalente</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>A and False</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>A or True</code></td>
+<td><code>True</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Ejemplo en Python.</strong> Calcular ambas formas sobre los mismos datos antes de modificar una decisión.</p>
+<pre><code class="language-python">autorizado = True
+original = autorizado and False
+simplificada = False
+print(original, simplificada, original == simplificada)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>False False True</code>.</p>
+<p><strong>Aplicación y límites.</strong> Detectar decisiones constantes. Una rama siempre verdadera o falsa puede ser intencional durante una prueba; revisar el requisito antes de eliminarla. La ley no autoriza borrar operaciones previas con efectos.</p>
+<h3>1.4 Ley de Idempotencia</h3>
+<p><img src="../assets/3.l3.png" alt="Referencia de la ley de Idempotencia"></p>
+<p><strong>Concepto.</strong> Repetir la misma proposición con el mismo operador no aporta una condición nueva. El resultado sigue siendo el valor original.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Equivalente</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>A and A</code></td>
+<td><code>A</code></td>
+</tr>
+<tr>
+<td><code>A or A</code></td>
+<td><code>A</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Ejemplo en Python.</strong> Calcular ambas formas sobre los mismos datos antes de modificar una decisión.</p>
+<pre><code class="language-python">nota = 8
+original = nota &gt;= 7 and nota &gt;= 7
+simplificada = nota &gt;= 7
+print(original, simplificada, original == simplificada)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>True True True</code>.</p>
+<p><strong>Aplicación y límites.</strong> Eliminar una comprobación duplicada, siempre que represente la misma proposición estable. Dos lecturas de un sensor no son necesariamente la misma observación.</p>
+<h3>1.5 Ley de Complemento</h3>
+<p><img src="../assets/3.l4.png" alt="Referencia de la ley de Complemento"></p>
+<p><strong>Concepto.</strong> Combinar una proposición con su negación exacta. La conjunción es una contradicción y la disyunción es una tautología.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Equivalente</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>A and (not A)</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>A or (not A)</code></td>
+<td><code>True</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Ejemplo en Python.</strong> Calcular ambas formas sobre los mismos datos antes de modificar una decisión.</p>
+<pre><code class="language-python">edad = 20
+original = edad &gt;= 18 and not (edad &gt;= 18)
+simplificada = False
+print(original, simplificada, original == simplificada)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>False False True</code>.</p>
+<p><strong>Aplicación y límites.</strong> Detectar requisitos imposibles o filtros que siempre aceptan. No asumir que una tautología demuestra un hecho externo, como que una persona existe en una base de datos.</p>
+<h3>1.6 Ley de Distributiva</h3>
+<p><img src="../assets/3.l5.png" alt="Referencia de la ley de Distributiva"></p>
+<p><strong>Concepto.</strong> Expandir una operación sobre otra o factorizar una proposición común. Usar la forma que exprese mejor qué requisito es obligatorio y cuáles son alternativas.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Equivalente</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>A and (B or C)</code></td>
+<td><code>(A and B) or (A and C)</code></td>
+</tr>
+<tr>
+<td><code>A or (B and C)</code></td>
+<td><code>(A or B) and (A or C)</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Ejemplo en Python.</strong> Calcular ambas formas sobre los mismos datos antes de modificar una decisión.</p>
+<pre><code class="language-python">activo = True
+web = False
+app = True
+original = (activo and web) or (activo and app)
+simplificada = activo and (web or app)
+print(original, simplificada, original == simplificada)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>True True True</code>.</p>
+<p><strong>Aplicación y límites.</strong> Factorizar activo para señalar que ambas rutas requieren una cuenta activa. Expandir no siempre simplifica: puede duplicar condiciones y dificultar el mantenimiento.</p>
+<h3>1.7 Ley de Doble negación</h3>
+<p><img src="../assets/3.l6.png" alt="Referencia de la ley de Doble negación"></p>
+<p><strong>Concepto.</strong> Negar dos veces un booleano recupera su valor inicial. Eliminar ambas negaciones sin intercambiar las acciones de las ramas.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Equivalente</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>not (not A)</code></td>
+<td><code>A</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Ejemplo en Python.</strong> Calcular ambas formas sobre los mismos datos antes de modificar una decisión.</p>
+<pre><code class="language-python">bloqueado = False
+original = not (not bloqueado)
+simplificada = bloqueado
+print(original, simplificada, original == simplificada)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>False False True</code>.</p>
+<p><strong>Aplicación y límites.</strong> Mantener los mismos mensajes antes y después. Simplificar una condición no significa corregir automáticamente una política mal formulada.</p>
+<h3>1.8 Ley de Conmutativa</h3>
+<p><img src="../assets/3.l7.png" alt="Referencia de la ley de Conmutativa"></p>
+<p><strong>Concepto.</strong> Intercambiar las proposiciones de una conjunción o disyunción sin cambiar la tabla de verdad. Diferenciar esa equivalencia lógica del orden de evaluación en el programa.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Equivalente</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>A and B</code></td>
+<td><code>B and A</code></td>
+</tr>
+<tr>
+<td><code>A or B</code></td>
+<td><code>B or A</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Ejemplo en Python.</strong> Calcular ambas formas sobre los mismos datos antes de modificar una decisión.</p>
+<pre><code class="language-python">licencia = True
+edad = 20
+original = licencia and edad &gt;= 18
+simplificada = edad &gt;= 18 and licencia
+print(original, simplificada, original == simplificada)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>True True True</code>.</p>
+<p><strong>Aplicación y límites.</strong> Aplicar a comparaciones independientes y seguras. No mover una división antes de la validación de su divisor. La equivalencia booleana no garantiza que dos programas tengan las mismas excepciones.</p>
+<h3>1.9 Ley de Asociativa</h3>
+<p><img src="../assets/3.l8.png" alt="Referencia de la ley de Asociativa"></p>
+<p><strong>Concepto.</strong> Cambiar la agrupación de tres proposiciones cuando se repite el mismo operador. No cambiar el orden de las proposiciones ni mezclar operadores bajo esta ley.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Equivalente</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>(A and B) and C</code></td>
+<td><code>A and (B and C)</code></td>
+</tr>
+<tr>
+<td><code>(A or B) or C</code></td>
+<td><code>A or (B or C)</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Ejemplo en Python.</strong> Calcular ambas formas sobre los mismos datos antes de modificar una decisión.</p>
+<pre><code class="language-python">identidad = True
+inscrito = True
+solvente = False
+original = (identidad and inscrito) and solvente
+simplificada = identidad and (inscrito and solvente)
+print(original, simplificada, original == simplificada)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>False False True</code>.</p>
+<p><strong>Aplicación y límites.</strong> Aplanar una cadena homogénea si mejora la lectura. No justificar A and (B or C) = (A and B) or C con asociatividad: allí aparecen operadores diferentes.</p>
+<h3>1.10 Ley de De Morgan</h3>
+<p><img src="../assets/3.l9.png" alt="Referencia de la ley de De Morgan"></p>
+<p><strong>Concepto.</strong> Negar una expresión compuesta cambiando conjunción por disyunción o viceversa y negando cada proposición. Conservar el alcance completo de la negación.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Equivalente</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>not (A and B)</code></td>
+<td><code>(not A) or (not B)</code></td>
+</tr>
+<tr>
+<td><code>not (A or B)</code></td>
+<td><code>(not A) and (not B)</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Ejemplo en Python.</strong> Calcular ambas formas sobre los mismos datos antes de modificar una decisión.</p>
+<pre><code class="language-python">cuenta = True
+verificado = False
+original = not (cuenta and verificado)
+simplificada = not cuenta or not verificado
+print(original, simplificada, original == simplificada)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>True True True</code>.</p>
+<p><strong>Aplicación y límites.</strong> Expresar por qué falla un requisito compuesto. No negar únicamente el primer operando ni mantener el mismo operador. Elegir entre forma agrupada y distribuida según la claridad del requisito.</p>
+<h3>1.11 Ley de Absorción</h3>
+<p><img src="../assets/3.l10.png" alt="Referencia de la ley de Absorción"></p>
+<p><strong>Concepto.</strong> Eliminar una alternativa redundante que ya está cubierta por una condición más general. En estas formas, el resultado depende solo de A.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Equivalente</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>A or (A and B)</code></td>
+<td><code>A</code></td>
+</tr>
+<tr>
+<td><code>A and (A or B)</code></td>
+<td><code>A</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Ejemplo en Python.</strong> Calcular ambas formas sobre los mismos datos antes de modificar una decisión.</p>
+<pre><code class="language-python">premium = True
+cupon = False
+original = premium or (premium and cupon)
+simplificada = premium
+print(original, simplificada, original == simplificada)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>True True True</code>.</p>
+<p><strong>Aplicación y límites.</strong> Si premium basta, añadir premium y cupón como alternativa no amplía los casos aceptados. Revisar si la regla pretendida era otra antes de considerar la redundancia un error de implementación.</p>
+<p><img src="../assets/3.4.png" alt="Referencia adicional de absorción"></p>
+<h3>1.12 Equivalencia de condiciones frente a equivalencia de programas</h3>
+<p>No eliminar ni reordenar automáticamente operaciones que lean datos, modifiquen estado o puedan fallar. Una tabla booleana presupone que sus variables ya tienen valor; una expresión del programa puede calcularlo mediante operaciones con precondiciones.</p>
+<pre><code class="language-python">divisor = 0
+seguro = divisor != 0 and 12 / divisor &gt; 2
+print(seguro)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>False</code>. La conmutación conceptual no autoriza evaluar primero <code>12 / divisor &gt; 2</code>: esa evaluación produciría <code>ZeroDivisionError</code> para estos datos. Conservar primero la protección.</p>
+<p>Tampoco convertir <code>input() == &quot;si&quot; or input() == &quot;si&quot;</code> en una sola lectura por idempotencia: las dos llamadas pueden recibir respuestas distintas. En este documento, practicar las leyes con proposiciones almacenadas y comparaciones de datos que no cambien durante la evaluación.</p>
+<p><strong>Negación y precedencia.</strong> Distinguir <code>(not A) == False</code> de <code>not (A == False)</code> en su agrupación. Python interpreta <code>not A == False</code> como la segunda. Aunque esas dos expresiones coinciden para A booleano, no razonar sobre su sintaxis como si <code>not</code> tuviera mayor precedencia que <code>==</code>. Escribir directamente A cuando el contrato sea booleano y se quiera comprobar A.</p>
+<p><a id="demostracion"></a></p>
+<h2>2. Demostraciones de reducción</h2>
+<p><img src="../assets/3.3.png" alt="Referencia de combinación de leyes"></p>
+<h3>2.1 Disponibilidad: cuatro pasos</h3>
+<p><strong>Problema.</strong> Reducir <code>not (not A) and not (B and not B)</code>, donde A significa «en stock» y B «retirado». Analizar la expresión recibida antes de decidir si representa la política deseada.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Expresión</th>
+<th>Justificación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td><code>not (not A) and not (B and not B)</code></td>
+<td>Expresión inicial</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>A and not (B and not B)</code></td>
+<td>Doble negación sobre A</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>A and not False</code></td>
+<td>Complemento: B y su negación</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>A and True</code></td>
+<td>Negación de False</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>A</code></td>
+<td>Identidad</td>
+</tr>
+</tbody></table></div>
+<p><strong>Interpretación.</strong> La expresión original no impide aceptar un producto retirado: B se elimina por contradicción. Si el requisito exigiera «en stock y no retirado», la política correcta sería <code>A and not B</code>; ese cambio sería una corrección del requisito implementado, no una simplificación equivalente de la expresión inicial.</p>
+<pre><code class="language-python">en_stock = True
+retirado = True
+original = not (not en_stock) and not (retirado and not retirado)
+simplificada = en_stock
+print(original, simplificada)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>True True</code>. El caso con retirado verdadero hace visible el problema de la política original.</p>
+<h3>2.2 Acceso por web o aplicación</h3>
+<p><strong>Problema.</strong> Factorizar una condición repetida. A representa cuenta activa, B acceso web y C acceso por aplicación.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Expresión</th>
+<th>Ley</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td><code>(A and B) or (A and C) or (A and B)</code></td>
+<td>Inicial</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>((A and B) or (A and B)) or (A and C)</code></td>
+<td>Asociativa y conmutativa</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>(A and B) or (A and C)</code></td>
+<td>Idempotencia</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>A and (B or C)</code></td>
+<td>Distributiva en sentido de factorización</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-python">activa = True
+web = False
+app = True
+original = (activa and web) or (activa and app) or (activa and web)
+simplificada = activa and (web or app)
+print(original == simplificada)
+if simplificada:
+    print(&quot;Acceso concedido&quot;)
+else:
+    print(&quot;Acceso denegado&quot;)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>True</code> y <code>Acceso concedido</code>, en líneas separadas.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>Original</th>
+<th>Simplificada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+</tr>
+<tr>
+<td>False</td>
+<td>False</td>
+<td>True</td>
+<td>False</td>
+<td>False</td>
+</tr>
+<tr>
+<td>False</td>
+<td>True</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+</tr>
+<tr>
+<td>False</td>
+<td>True</td>
+<td>True</td>
+<td>False</td>
+<td>False</td>
+</tr>
+<tr>
+<td>True</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+</tr>
+<tr>
+<td>True</td>
+<td>False</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+</tr>
+<tr>
+<td>True</td>
+<td>True</td>
+<td>False</td>
+<td>True</td>
+<td>True</td>
+</tr>
+<tr>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+</tr>
+</tbody></table></div>
+<p>La tabla verifica toda la combinación de los tres booleanos. No demuestra que una cuenta real esté activa ni que un sistema de autenticación sea seguro; verifica únicamente la equivalencia de esta regla.</p>
+<h3>2.3 Despacho: De Morgan y absorción</h3>
+<p>Definir A como dirección válida, B como pago confirmado y C como cobertura disponible. Reducir la siguiente condición sin cambiar su significado.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Expresión</th>
+<th>Ley</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td><code>not (not A or not B) and (C or (C and B))</code></td>
+<td>Inicial</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>(not (not A) and not (not B)) and (C or (C and B))</code></td>
+<td>De Morgan</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>(A and B) and (C or (C and B))</code></td>
+<td>Doble negación</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>(A and B) and C</code></td>
+<td>Absorción</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>A and B and C</code></td>
+<td>Asociativa</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-python">direccion = True
+pago = True
+cobertura = False
+original = not (not direccion or not pago) and (cobertura or (cobertura and pago))
+simplificada = direccion and pago and cobertura
+print(original, simplificada)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>False False</code>. Conservar la falta de cobertura como causa de rechazo.</p>
+<h3>2.4 Conservar los mensajes al simplificar</h3>
+<pre><code class="language-python">bloqueado = False
+if not (not bloqueado):
+    print(&quot;Bloqueado&quot;)
+else:
+    print(&quot;Disponible&quot;)
+</code></pre>
+<p>Sustituir únicamente la condición:</p>
+<pre><code class="language-python">bloqueado = False
+if bloqueado:
+    print(&quot;Bloqueado&quot;)
+else:
+    print(&quot;Disponible&quot;)
+</code></pre>
+<p><strong>Salida esperada en ambos:</strong> <code>Disponible</code>. Cambiar el texto de las ramas durante la transformación rompería la equivalencia del programa aun si la nueva condición fuera equivalente.</p>
+<p><strong>Ejecución y comprobación.</strong> Guardar cada bloque completo en un archivo y ejecutar <code>python3 ejemplo.py</code>. Modificar una asignación por vez. Para dos booleanos, ejecutar cuatro combinaciones; para tres, ocho. Comparar condición original, simplificada y salida final. No exigir implementar bucles para esta verificación manual.</p>
+<p><a id="ejercicios"></a></p>
+<h2>3. Ejercicios prácticos</h2>
+<p>En todos los ejercicios, considerar booleanos estables. Entregar expresión original, pasos con nombre de la ley, resultado propuesto y verificación sobre todas las combinaciones. No sustituir la justificación por una sola ejecución favorable. Mantener los mensajes de cualquier programa que se transforme.</p>
+<h3>3.1 Aplicar una ley</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Contexto y expresión por transformar</th>
+<th>Trabajo solicitado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S01</td>
+<td>Asistencia: <code>presente and True</code></td>
+<td>Reducir y comprobar ambos valores</td>
+</tr>
+<tr>
+<td>S02</td>
+<td>Sensor: <code>not (not alarma)</code></td>
+<td>Eliminar negaciones y conservar el significado</td>
+</tr>
+<tr>
+<td>S03</td>
+<td>Turno: <code>disponible or False</code></td>
+<td>Identificar el elemento neutro</td>
+</tr>
+<tr>
+<td>S04</td>
+<td>Inventario: <code>stock and stock</code></td>
+<td>Eliminar la condición duplicada</td>
+</tr>
+<tr>
+<td>S05</td>
+<td>Filtro: <code>habilitado and not habilitado</code></td>
+<td>Determinar si alguna entrada permite pasar</td>
+</tr>
+<tr>
+<td>S06</td>
+<td>Registro: <code>registrado or not registrado</code></td>
+<td>Determinar si el filtro selecciona realmente</td>
+</tr>
+<tr>
+<td>S07</td>
+<td>Rechazo: <code>not (cuenta and verificado)</code></td>
+<td>Distribuir la negación</td>
+</tr>
+<tr>
+<td>S08</td>
+<td>Día hábil: <code>not (fin_semana or feriado)</code></td>
+<td>Expresar ambos requisitos en forma negativa</td>
+</tr>
+<tr>
+<td>S09</td>
+<td>Catálogo: <code>premium or (premium and cupon)</code></td>
+<td>Detectar la alternativa redundante</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>Conexión: <code>(activa and web) or (activa and app)</code></td>
+<td>Factorizar un requisito común</td>
+</tr>
+</tbody></table></div>
+<h3>3.2 Combinar varias leyes</h3>
+<p>Resolver sin entregar únicamente el resultado final. Utilizar A, B y C con los significados indicados.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Significado</th>
+<th>Expresión inicial</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C01</td>
+<td>A: identidad; B: saldo</td>
+<td><code>not (not A) and (B or False)</code></td>
+</tr>
+<tr>
+<td>C02</td>
+<td>A: alerta; B: mantenimiento</td>
+<td><code>(A and B) or (A and not B)</code></td>
+</tr>
+<tr>
+<td>C03</td>
+<td>A: formulario válido; B: captcha</td>
+<td><code>(A or B) and (A or not B)</code></td>
+</tr>
+<tr>
+<td>C04</td>
+<td>A: reserva; B: pago</td>
+<td><code>not (not A or not B) or (A and B)</code></td>
+</tr>
+<tr>
+<td>C05</td>
+<td>A: activo; B: web; C: app</td>
+<td><code>(A and B) or (A and C) or (A and B)</code></td>
+</tr>
+<tr>
+<td>C06</td>
+<td>A: sesión; B: dispositivo</td>
+<td><code>A and (A or B) and True</code></td>
+</tr>
+<tr>
+<td>C07</td>
+<td>A: autorizado; B: bloqueado; C: revisión</td>
+<td><code>not ((not A) or (B and C))</code></td>
+</tr>
+<tr>
+<td>C08</td>
+<td>A: control; B: excepción</td>
+<td><code>(A or True) and (B or False)</code></td>
+</tr>
+</tbody></table></div>
+<p>Para C02 y C03, construir las cuatro filas. Para C05 y C07, construir ocho. En C07, no asumir que toda reducción termina en una sola variable: buscar una forma clara y equivalente.</p>
+<h3>3.3 Analizar límites y requisitos</h3>
+<ol>
+<li><strong>Contraejemplo.</strong> Comparar <code>A or (B and C)</code> con <code>(A or B) and C</code>. Encontrar una asignación que produzca resultados distintos y explicar qué requisito se vuelve obligatorio.</li>
+<li><strong>Orden seguro.</strong> Analizar la propuesta de cambiar <code>divisor != 0 and 10 / divisor &gt; 1</code> por su conmutación. Probar divisor cero y justificar por qué la tabla booleana no basta para aprobar el cambio.</li>
+<li><strong>Política y simplificación.</strong> Una regla pretende exigir cuenta activa y no bloqueada, pero contiene <code>activa or (activa and not bloqueada)</code>. Simplificarla, identificar la diferencia respecto al requisito y entregar por separado la corrección de la política.</li>
+<li><strong>Dominio.</strong> Comparar el tipo y valor de <code>not not &quot;UPS&quot;</code> con <code>&quot;UPS&quot;</code>. Explicar por qué la doble negación no conserva el objeto original si no es booleano.</li>
+<li><strong>Diagnóstico.</strong> Una cadena informa primero Cuenta inactiva y después Factor faltante. Explicar qué información se pierde al reemplazarla por una decisión binaria con <code>activa and factor</code>, aunque acepte los mismos casos.</li>
+</ol>
+<p><a id="pc"></a></p>
+<h2>4. PC3.03c · Revisar una política redundante</h2>
+<p>Definir A: cuenta activa; B: dispositivo conocido; C: segundo factor confirmado; D: cuenta bloqueada. Revisar la condición recibida:</p>
+<pre><code class="language-text">((A and B) or (A and C) or (A and B)) and not (D or False)
+</code></pre>
+<p>La política debe exigir cuenta activa, ausencia de bloqueo y al menos un medio de verificación. Reducir la condición con leyes, implementar ambas versiones con las mismas cuatro variables booleanas y mostrar Permitido o Denegado sin cambiar los mensajes. Leer cuatro líneas <code>si</code> o <code>no</code>, en el orden A, B, C, D; garantizar vocabulario válido.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>Salida esperada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>False</td>
+<td>True</td>
+<td>True</td>
+<td>False</td>
+<td>Denegado</td>
+</tr>
+<tr>
+<td>True</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>Denegado</td>
+</tr>
+<tr>
+<td>True</td>
+<td>True</td>
+<td>False</td>
+<td>False</td>
+<td>Permitido</td>
+</tr>
+<tr>
+<td>True</td>
+<td>False</td>
+<td>True</td>
+<td>False</td>
+<td>Permitido</td>
+</tr>
+<tr>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+<td>Denegado</td>
+</tr>
+</tbody></table></div>
+<p><a id="esencial"></a></p>
+<h2>Lo esencial</h2>
+<ul>
+<li>Fijar el significado y dominio de cada proposición antes de operar.</li>
+<li>Nombrar la ley aplicada en cada transformación.</li>
+<li>Verificar equivalencia para todas las asignaciones admitidas.</li>
+<li>Conservar salidas, orden seguro y efectos observables del programa.</li>
+<li>Distinguir simplificación equivalente de corrección de una política.</li>
+</ul>
+<h2>Referencias técnicas</h2>
+<ul>
+<li><a href="https://docs.python.org/3/reference/expressions.html#boolean-operations">Python: operaciones booleanas</a>.</li>
+<li><a href="https://docs.python.org/3/reference/expressions.html#operator-precedence">Python: comparaciones y precedencia</a>.</li>
+<li>Material de Álgebra de Boole de la Unidad 1: fundamento conceptual previo del curso.</li>
+</ul>
+<nav class="article-nav" aria-label="Recursos del contenido"><a href="../../../index.html" target="_top">Índice del curso</a><a href="../../3.03b-operadores-logicos/python/index.html">Anterior</a><a href="../../3.04-iteracion/python/index.html">Siguiente</a></nav></main><script>if(parent!==window)parent.postMessage({type:'course-resource',id:"3.03c-python"},'*');</script></body></html>
