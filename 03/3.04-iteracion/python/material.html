@@ -24,52 +24,461 @@
 </head><body><a class="skip" href="#contenido">Ir al material</a><main class="page" id="contenido"><nav class="article-nav" aria-label="Recursos del contenido"><a href="../../../index.html" target="_top">Índice del curso</a><a href="../../3.03c-leyes-boole/python/index.html">Anterior</a><a href="../../3.05-funciones/python/index.html">Siguiente</a></nav><h1>Programación</h1>
 <p><img src="../../../assets/logos/ups-computacion.png" alt="UPS · Carrera de Computación"></p>
 <h2>3.04 · Repetición, contadores y acumuladores · Python</h2>
-<p><strong>Autor:</strong> Ing. Pablo Torres, Mgtr.<br><strong>Unidad 3:</strong> Lenguaje de Programación  </p>
-<p> <a href="../../3.03-estructuras-control/python/material.html">Anterior</a> · <a href="../../3.05-funciones/python/material.html">Siguiente</a></p>
-<p><a href="#concepto-1">Conceptos</a> · <a href="#demostracion">Demostración</a> · <a href="#pc">Práctica de clase</a> · <a href="#esencial">Lo esencial</a></p>
-<p><strong>Contexto.</strong> Resumir varias mediciones requiere repetir la misma regla sin duplicar instrucciones. Diseñar el estado que debe conservarse entre iteraciones y demostrar que el ciclo termina.</p>
-<p><strong>Prerrequisitos.</strong> Decisiones, booleanos y validación.</p>
-<h2>1. Conceptos y ejemplos</h2>
+<p><strong>Universidad Politécnica Salesiana</strong> · Computación · Cuenca<br><strong>Unidad 3:</strong> Lenguaje de Programación<br><strong>Docente:</strong> Ing. Pablo Torres, Mgtr.<br><strong>Contacto:</strong> <a href="mailto:ptorresp@ups.edu.ec">ptorresp@ups.edu.ec</a></p>
+<p><a href="../../3.03-estructuras-control/python/material.html">Anterior: Condicionales</a> · <a href="../../3.05-funciones/python/material.html">Siguiente: Funciones</a></p>
+<h2>Descripción general</h2>
+<p>Procesar varias mediciones, revisar intentos o construir un resumen exige repetir una operación y conservar información entre pasos. Diseñar una repetición implica decidir qué se repite, qué cambia y qué permite terminar. Escribir menos líneas es una ventaja de organización; utilizar un bucle no garantiza por sí solo que un algoritmo sea más rápido.</p>
+<p><strong>Prerrequisitos:</strong> utilizar variables, conversiones, operaciones aritméticas, comparaciones, condicionales y operadores lógicos. Desarrollar los ejemplos sin listas ni funciones propias. Presentar un recorrido breve de texto como anticipo de cadenas; reservar su tratamiento completo para 3.06.</p>
+<h2>Índice</h2>
+<ul>
+<li><a href="#concepto-1">Conceptos y ejemplos</a></li>
+<li><a href="#demostracion">Demostraciones guiadas</a></li>
+<li><a href="#ejercicios">Ejercicios y PC</a></li>
+<li><a href="#pc">Práctica de clase</a></li>
+<li><a href="#esencial">Lo esencial</a></li>
+</ul>
 <p><a id="concepto-1"></a></p>
-<h3>1.1. Repetición contada con for</h3>
-<p>Usar una repetición contada cuando el número de pasos se conoce o cuando se recorre una secuencia finita. Separar el número de iteraciones de los valores que toma el contador. Para sumar desde 1 hasta n, incluir n es una decisión del contrato. Probar n igual a cero y a uno para descubrir límites incorrectos.</p>
-<p><strong>Aplicar en Python.</strong> range(inicio, fin, paso) excluye fin. range(1, 6) produce 1 a 5. Un paso negativo permite descender y cero es inválido. for toma sucesivamente valores del iterable; modificar su variable no altera la secuencia de range.</p>
-<pre><code class="language-python">for numero in range(1, 6):
+<h2>1. Conceptos y ejemplos</h2>
+<h3>1.1 Repetición y estado</h3>
+<p><strong>Definición.</strong> Una iteración es una ejecución del cuerpo de un bucle. El estado es el conjunto de valores relevantes que el programa conserva en un momento. Un bucle transforma ese estado y vuelve a comprobar cómo continuar.</p>
+<p><strong>Propósito.</strong> Aplicar una misma regla a varios datos sin copiar instrucciones. Separar la regla de procesamiento del mecanismo que proporciona cada dato.</p>
+<p>Antes de programar, responder:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Decisión</th>
+<th>Pregunta de diseño</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inicialización</td>
+<td>¿Con qué valores comenzar?</td>
+<td>Cantidad y suma en cero</td>
+</tr>
+<tr>
+<td>Continuación</td>
+<td>¿Cuándo ejecutar otra vuelta?</td>
+<td>Mientras queden datos</td>
+</tr>
+<tr>
+<td>Procesamiento</td>
+<td>¿Qué hacer con el dato actual?</td>
+<td>Validar y acumular</td>
+</tr>
+<tr>
+<td>Actualización</td>
+<td>¿Qué cambia para avanzar?</td>
+<td>Leer otro dato o aumentar un contador</td>
+</tr>
+<tr>
+<td>Resultado</td>
+<td>¿Qué mostrar al terminar?</td>
+<td>Cantidad y promedio</td>
+</tr>
+</tbody></table></div>
+<p>Distinguir el dato actual del resumen acumulado. Reasignar <code>total = dato</code> reemplaza el historial; usar <code>total += dato</code> conserva lo anterior y agrega el nuevo valor.</p>
+<h3>1.2 <code>for</code>: recorrer elementos</h3>
+<p><strong>Definición.</strong> <code>for</code> obtiene sucesivamente elementos de un iterable y ejecuta el cuerpo con cada uno. Un iterable es un objeto del que se pueden obtener elementos para recorrer, como un rango o un texto. No definir <code>for</code> únicamente como «repetir un número conocido de veces»: esa es una aplicación frecuente, no su significado general.</p>
+<p><strong>Sintaxis conceptual:</strong></p>
+<pre><code class="language-text">for variable in iterable:
+    instrucciones
+</code></pre>
+<p><strong>Funcionamiento.</strong> Obtener el siguiente elemento, asignarlo a la variable y ejecutar el bloque. Al agotarse los elementos, continuar después del bucle. Con un iterable vacío, ejecutar cero vueltas.</p>
+<pre><code class="language-python">for turno in range(1, 4):
+    print(f&quot;Turno {turno}&quot;)
+print(&quot;Fin&quot;)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">Turno 1
+Turno 2
+Turno 3
+Fin
+</code></pre>
+<p>La sangría ubica <code>print(&quot;Fin&quot;)</code> fuera del cuerpo: ejecutarlo una vez. Indentarlo dentro produciría tres mensajes. Elegir nombres con significado; la variable <code>turno</code> representa el elemento actual y no un acumulador.</p>
+<p><strong>Recorrido de texto:</strong></p>
+<pre><code class="language-python">for letra in &quot;sol&quot;:
+    print(letra)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>s</code>, <code>o</code>, <code>l</code>, una letra por línea. No necesitar índices para visitar los caracteres en orden.</p>
+<h3>1.3 <code>range</code>: inicio, límite y paso</h3>
+<p><strong>Definición.</strong> <code>range</code> representa una secuencia de enteros. Utilizar uno, dos o tres argumentos. El límite de parada siempre queda excluido, tanto al ascender como al descender.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Forma</th>
+<th>Inicio</th>
+<th>Paso</th>
+<th>Interpretación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>range(fin)</code></td>
+<td>0</td>
+<td>1</td>
+<td>Avanzar desde cero antes de fin</td>
+</tr>
+<tr>
+<td><code>range(inicio, fin)</code></td>
+<td>inicio</td>
+<td>1</td>
+<td>Avanzar de uno en uno</td>
+</tr>
+<tr>
+<td><code>range(inicio, fin, paso)</code></td>
+<td>inicio</td>
+<td>paso</td>
+<td>Avanzar según el signo y tamaño del paso</td>
+</tr>
+</tbody></table></div>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Valores recorridos</th>
+<th>Vueltas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>range(4)</code></td>
+<td>0, 1, 2, 3</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>range(2, 7)</code></td>
+<td>2, 3, 4, 5, 6</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>range(2, 20, 3)</code></td>
+<td>2, 5, 8, 11, 14, 17</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>range(15, 3, -4)</code></td>
+<td>15, 11, 7</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>range(6, 6)</code></td>
+<td>Ninguno</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>range(2, 8, -1)</code></td>
+<td>Ninguno</td>
+<td>0</td>
+</tr>
+</tbody></table></div>
+<p>Con paso positivo, continuar mientras el valor sea menor que <code>fin</code>; con paso negativo, mientras sea mayor. No describir todos los rangos como «hasta fin menos uno»: un paso distinto de uno puede detenerse mucho antes. Rechazar paso cero: produciría <code>ValueError</code>. Usar argumentos enteros; <code>range(1.5)</code> produce <code>TypeError</code>.</p>
+<p>Para incluir n al contar de 1 a n, usar <code>range(1, n + 1)</code>. Para incluir cero al descender desde n, usar <code>range(n, -1, -1)</code>. El signo del paso debe conducir hacia el límite; Python no lo deduce a partir del inicio y del fin.</p>
+<pre><code class="language-python">for numero in range(5, 0, -2):
+    print(numero)
+print(len(range(5, 0, -2)))
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>5</code>, <code>3</code>, <code>1</code>, <code>3</code>, en líneas separadas. <code>len</code> informa la cantidad de elementos. No confundir el último valor con el número de vueltas.</p>
+<p>Un rango no necesita guardar una lista con todos sus enteros. En preguntas que utilicen <code>list(range(...))</code>, interpretar <code>list</code> únicamente como una forma de visualizar sus valores; no necesitar listas para resolver las prácticas.</p>
+<h3>1.4 Variable de recorrido y número de ejecuciones</h3>
+<p>Cambiar la variable dentro de <code>for</code> no modifica el siguiente elemento del rango:</p>
+<pre><code class="language-python">for numero in range(3):
+    numero = 20
     print(numero)
 </code></pre>
-<p><a id="concepto-2"></a></p>
-<h3>1.2. Repetición condicionada con while</h3>
-<p>Usar while cuando la continuidad depende del estado. El cuerpo puede ejecutarse cero veces. Identificar una cantidad que progrese hacia la terminación. Un centinela termina la lectura y no debe procesarse como dato. Un menú repite hasta una opción de salida, pero cada opción inválida también debe permitir una nueva entrada.</p>
-<p><strong>Aplicar en Python.</strong> Actualizar el estado antes de regresar a la condición. break termina el ciclo más interno. continue salta a la siguiente iteración y puede omitir una actualización si se coloca mal. Preferir una estructura clara antes de introducir saltos.</p>
+<p><strong>Salida esperada:</strong> tres líneas con <code>20</code>. Al comenzar cada vuelta, <code>for</code> vuelve a asignar el siguiente elemento. No intentar controlar el recorrido con <code>numero += 1</code> dentro de este bucle.</p>
+<p>También construir el rango una sola vez al iniciar el <code>for</code>. Cambiar después la variable usada como límite no reconstruye ese rango. En cambio, un <code>while</code> vuelve a evaluar su condición en cada entrada.</p>
+<h3>1.5 <code>while</code>: repetir mientras una condición sea verdadera</h3>
+<p><strong>Definición.</strong> Evaluar una condición antes de cada vuelta y ejecutar el cuerpo mientras su resultado sea verdadero. Es una prueba de entrada: el cuerpo puede no ejecutarse ninguna vez.</p>
+<p><strong>Propósito.</strong> Repetir hasta alcanzar un estado, recibir una señal de salida o satisfacer una validación. También poder realizar conteos conocidos, aunque un <code>for</code> con rango suele comunicar mejor ese propósito.</p>
 <pre><code class="language-python">restantes = 3
 while restantes &gt; 0:
     print(restantes)
     restantes -= 1
+print(&quot;Fin&quot;)
 </code></pre>
-<p><a id="concepto-3"></a></p>
-<h3>1.3. Contar, acumular y mantener invariantes</h3>
-<p>Un contador aumenta por cada dato que cumple una condición. Un acumulador combina magnitudes. Definir qué representa después de k iteraciones: por ejemplo, total es la suma de los primeros k datos. Esta afirmación es un invariante útil para revisar el algoritmo. Calcular un promedio solo si la cantidad es positiva. No reiniciar el acumulador dentro del ciclo si debe conservar el historial.</p>
-<p><strong>Aplicar en Python.</strong> Inicializar cantidad=0 y total=0 antes del ciclo. Para máximos con datos negativos, no inicializar máximo en cero sin justificación: usar el primer dato válido o un estado que indique ausencia de datos.</p>
+<p><strong>Salida esperada:</strong> <code>3</code>, <code>2</code>, <code>1</code>, <code>Fin</code>, en líneas separadas.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Comprobación</th>
+<th>restantes antes</th>
+<th>¿Entrar?</th>
+<th>Salida</th>
+<th>restantes después</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>3</td>
+<td>Sí</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>Sí</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>Sí</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td>No</td>
+<td>—</td>
+<td>0</td>
+</tr>
+</tbody></table></div>
+<p>La condición se comprueba cuatro veces, pero el cuerpo se ejecuta tres. Inicializar <code>restantes = 0</code> produciría solamente <code>Fin</code>.</p>
+<h3>1.6 Terminación y progreso</h3>
+<p><strong>Concepto.</strong> Para justificar que un bucle termina, identificar un avance que no pueda repetirse indefinidamente. En el conteo anterior, <code>restantes</code> disminuye hasta cero. En una lectura interactiva, la terminación puede depender de que el usuario proporcione finalmente el dato esperado.</p>
+<p>No basta con escribir una condición de salida: verificar que el estado pueda alcanzarla. Si comenzar en 1 y sumar 2, nunca obtener 10. En ese caso, <code>while numero != 10</code> no terminaría por alcanzar igualdad; una condición basada en un límite puede ser más adecuada, según el contrato.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Causa</th>
+<th>Corrección de diseño</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Repetir el mismo dato</td>
+<td>No volver a leer</td>
+<td>Actualizar la entrada en todas las rutas que continúan</td>
+</tr>
+<tr>
+<td>Contador inmóvil</td>
+<td>Omitir actualización</td>
+<td>Avanzar una vez por vuelta</td>
+</tr>
+<tr>
+<td>Alejarse del límite</td>
+<td>Usar el signo incorrecto</td>
+<td>Revisar la magnitud de progreso</td>
+</tr>
+<tr>
+<td>Esperar igualdad imposible</td>
+<td>Saltar sobre el objetivo</td>
+<td>Usar un límite adecuado o garantizar alcanzabilidad</td>
+</tr>
+<tr>
+<td>Depender de entrada externa</td>
+<td>El usuario nunca envía salida</td>
+<td>Declarar la dependencia o establecer máximo de intentos</td>
+</tr>
+</tbody></table></div>
+<p>Para interrumpir un bucle accidental en terminal, usar <code>Ctrl+C</code>; en un notebook, interrumpir la ejecución de la celda. Corregir la causa antes de volver a ejecutar.</p>
+<h3>1.7 Elegir <code>for</code> o <code>while</code></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Elección natural</th>
+<th>Justificación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Leer exactamente seis mediciones</td>
+<td><code>for</code></td>
+<td>Tener un lote de tamaño conocido</td>
+</tr>
+<tr>
+<td>Recorrer un texto completo</td>
+<td><code>for</code></td>
+<td>Visitar sus elementos</td>
+</tr>
+<tr>
+<td>Repetir una entrada hasta validarla</td>
+<td><code>while</code></td>
+<td>Depender del dato recibido</td>
+</tr>
+<tr>
+<td>Leer hasta una marca de cierre</td>
+<td><code>while</code></td>
+<td>Desconocer la cantidad de datos</td>
+</tr>
+<tr>
+<td>Lograr tres válidos con máximo cinco lecturas</td>
+<td><code>while</code></td>
+<td>Combinar dos condiciones de continuidad</td>
+</tr>
+</tbody></table></div>
+<p>No decidir por una regla absoluta de «conocido frente a desconocido». Elegir la estructura que muestre con claridad cómo avanza el algoritmo. Un <code>for</code> puede terminar anticipadamente y un <code>while</code> puede ejecutar exactamente cinco vueltas.</p>
+<h3>1.8 Contadores, acumuladores y banderas</h3>
+<p><strong>Contador.</strong> Registrar cuántas veces ocurre un evento. Aumentar normalmente en uno. <strong>Acumulador.</strong> Combinar valores, por ejemplo una suma. <strong>Bandera.</strong> Conservar un estado lógico, como haber encontrado un dato.</p>
+<pre><code class="language-python">cantidad = 0
+total = 0
+hay_multiplo = False
+for numero in range(1, 7):
+    if numero % 3 == 0:
+        cantidad += 1
+        total += numero
+        hay_multiplo = True
+print(cantidad, total, hay_multiplo)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>2 9 True</code>. Recorrer seis números, contar dos coincidencias y sumar sus magnitudes. No usar el total como si fuera la cantidad.</p>
+<p><strong>Inicialización.</strong> Usar cero para sumas y conteos. Para productos, usar uno: multiplicar desde cero mantendría siempre cero. El producto vacío permite definir <code>0! = 1</code> cuando no se ejecuta ninguna multiplicación.</p>
+<p><strong>Invariante.</strong> Expresar una propiedad que se conserva tras cada vuelta. En el ejemplo, después de procesar cada número, <code>cantidad</code> cuenta los múltiplos de 3 ya visitados y <code>total</code> contiene su suma. Si reiniciar <code>total = 0</code> dentro del bucle, romper esta interpretación.</p>
+<h3>1.9 Condiciones dentro del bucle y posición de las instrucciones</h3>
+<p>Una condición decide qué hacer en una vuelta; no detiene automáticamente el bucle. Separar «dato rechazado», «iteración omitida» y «proceso terminado».</p>
+<pre><code class="language-python">aceptados = 0
+for valor in range(1, 5):
+    if valor &gt; 2:
+        aceptados += 1
+    print(aceptados)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>0</code>, <code>0</code>, <code>1</code>, <code>2</code>, una por línea. El <code>print</code> está dentro del <code>for</code> pero fuera del <code>if</code>: mostrar un resultado parcial en cada vuelta. Moverlo fuera del <code>for</code> produciría solo <code>2</code>.</p>
+<p>Al predecir una salida, seguir operaciones y sangría. Un mensaje es una cadena literal; escribir <code>print(&quot;Aceptado&quot;)</code> dentro de una condición de rechazo no vuelve verdadero el requisito ni corrige el programa. No inferir el flujo a partir de los nombres o del texto impreso.</p>
+<h3>1.10 Centinelas y entradas inválidas</h3>
+<p><strong>Centinela.</strong> Reservar un valor para indicar cierre. No incluirlo en la suma, cantidad, mínimo ni máximo. Elegir uno distinguible del dominio permitido y comprobarlo antes de rechazar un dato fuera del dominio.</p>
+<p><strong>Ejemplo.</strong> Sumar enteros no negativos hasta <code>-1</code>. Garantizar formato entero en este primer caso.</p>
 <pre><code class="language-python">total = 0
-for numero in range(1, 5):
-    total += numero
-print(total)
+valor = int(input())
+while valor != -1:
+    if valor &gt;= 0:
+        total += valor
+    else:
+        print(&quot;Dato inválido&quot;)
+    valor = int(input())
+print(f&quot;Suma: {total}&quot;)
 </code></pre>
-<p><a id="concepto-4"></a></p>
-<h3>1.4. Anidamiento, costo y pruebas</h3>
-<p>En ciclos anidados, cada iteración externa inicia un recorrido interno. Si existen f filas y c columnas, se realizan f por c visitas cuando ambos límites son fijos. Restablecer los acumuladores por fila dentro del ciclo externo y los globales antes de ambos. Una traza pequeña de dos por tres elementos revela el orden de recorrido sin producir una salida excesiva.</p>
-<p><strong>Aplicar en Python.</strong> Indentar cada bloque y usar nombres como fila y columna. Evitar reutilizar la misma variable para ambos for. Una comprensión no sustituye la necesidad de comprender el recorrido explícito.</p>
-<pre><code class="language-python">for fila in range(2):
-    for columna in range(3):
+<p>Para entradas <code>4</code>, <code>-2</code>, <code>6</code>, <code>-1</code>, esperar:</p>
+<pre><code class="language-text">Dato inválido
+Suma: 10
+</code></pre>
+<p>La lectura final pertenece al <code>while</code>, no al <code>if</code>: también avanzar después de un inválido. Si el primer valor es <code>-1</code>, mostrar <code>Suma: 0</code>. Declarar que se espera una marca de cierre; no confundir fin de archivo con centinela.</p>
+<h3>1.11 <code>break</code> y <code>continue</code></h3>
+<p><strong><code>break</code>.</strong> Terminar inmediatamente el bucle más interno que contiene la instrucción. Continuar después de ese bucle.</p>
+<pre><code class="language-python">for numero in range(1, 8):
+    if numero == 4:
+        break
+    print(numero)
+print(&quot;Cierre&quot;)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>1</code>, <code>2</code>, <code>3</code>, <code>Cierre</code>, en líneas separadas. No imprimir 4 porque la salida ocurre antes de <code>print(numero)</code>.</p>
+<p><strong><code>continue</code>.</strong> Omitir el resto de la vuelta actual. En <code>for</code>, solicitar el siguiente elemento; en <code>while</code>, volver a evaluar la condición.</p>
+<pre><code class="language-python">for numero in range(1, 6):
+    if numero == 3:
+        continue
+    print(numero)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>1</code>, <code>2</code>, <code>4</code>, <code>5</code>, en líneas separadas. No terminar al encontrar 3.</p>
+<p>En <code>while</code>, actualizar antes de una ruta con <code>continue</code> si ese avance es necesario:</p>
+<pre><code class="language-python">numero = 0
+while numero &lt; 5:
+    numero += 1
+    if numero == 3:
+        continue
+    print(numero)
+</code></pre>
+<p>Obtener la misma salida. Si ubicar el incremento después de <code>continue</code>, podría repetirse indefinidamente el estado que activa el salto. Preferir un <code>if</code> claro cuando no sea necesario saltar.</p>
+<h3>1.12 Validar formato y dominio sin perder progreso</h3>
+<p>El formato responde si el texto se puede convertir; el dominio responde si el valor convertido es permitido. <code>int(&quot;abc&quot;)</code> y <code>int(&quot;3.5&quot;)</code> producen <code>ValueError</code>; el entero 200 puede convertirse correctamente y aun así estar fuera de un intervalo permitido.</p>
+<pre><code class="language-python">valido = False
+while not valido:
+    texto = input()
+    try:
+        numero = int(texto)
+    except ValueError:
+        print(&quot;Formato inválido&quot;)
+    else:
+        if numero &lt;= 0:
+            print(&quot;Debe ser positivo&quot;)
+        else:
+            valido = True
+print(f&quot;Aceptado: {numero}&quot;)
+</code></pre>
+<p>Para <code>abc</code>, <code>0</code>, <code>3</code>, esperar <code>Formato inválido</code>, <code>Debe ser positivo</code> y <code>Aceptado: 3</code>, en líneas separadas. La lectura ocurre al inicio de cada vuelta. El <code>else</code> alineado con <code>except</code> pertenece al manejo de excepciones y se ejecuta cuando la conversión no falla; no es la alternativa de un <code>if</code>.</p>
+<h3>1.13 Mínimo, máximo y promedio de datos aceptados</h3>
+<p>No inicializar máximo en cero si todos los datos pueden ser negativos. Tampoco inicializar mínimo en cero si todos pueden ser positivos. Tomar el primer dato aceptado como referencia inicial de ambos extremos.</p>
+<p><strong>Esquema conceptual:</strong></p>
+<pre><code class="language-text">Si el dato es válido:
+    Si todavía no hay aceptados:
+        mínimo = dato
+        máximo = dato
+    En otro caso:
+        actualizar los extremos cuando corresponda
+    aumentar cantidad y sumar el dato
+Al terminar:
+    calcular promedio solo si cantidad es mayor que cero
+</code></pre>
+<p>Después de k aceptados, mantener que suma corresponde a esos k valores y que los extremos también pertenecen al conjunto aceptado. Rechazar un dato no debe alterar ese resumen. El caso sin datos requiere una salida propia y evita dividir entre cero.</p>
+<h3>1.14 Condiciones de parada combinadas</h3>
+<p>Para reunir tres aceptados con un máximo de cinco lecturas, continuar mientras <code>aceptados &lt; 3 and lecturas &lt; 5</code>. Terminar cuando se alcance cualquiera de los dos límites. Usar <code>or</code> obligaría a seguir mientras falte cualquiera de los objetivos y podría exceder el máximo de lecturas.</p>
+<p>Separar los contadores: una entrada inválida puede consumir un intento sin incrementar aceptados. Especificar además si un error de formato consume intento; esa decisión pertenece al contrato, no al lenguaje.</p>
+<h3>1.15 Bucles anidados y costo</h3>
+<pre><code class="language-python">visitas = 0
+for fila in range(1, 3):
+    for columna in range(1, 4):
+        visitas += 1
         print(fila, columna)
+print(f&quot;Visitas: {visitas}&quot;)
 </code></pre>
-<p>Los bloques breves anteriores ilustran una operación y pueden requerir variables o imports del contexto. Utilizar la demostración siguiente como programa completo.</p>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">1 1
+1 2
+1 3
+2 1
+2 2
+2 3
+Visitas: 6
+</code></pre>
+<p>Cada nueva fila inicia el recorrido completo de columnas. Para f filas y c columnas con límites fijos, visitar f × c parejas. Si el límite interno depende de la fila, no multiplicar por una constante inexistente: contar las vueltas de cada recorrido.</p>
+<p>Inicializar un total global antes de ambos bucles y un total por fila dentro del externo, antes del interno. Usar variables distintas. Un <code>break</code> interno no termina el bucle externo.</p>
+<h3>1.16 Pruebas y errores frecuentes</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Prueba</th>
+<th>Error que permite detectar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cero vueltas</td>
+<td>Usar una variable nunca inicializada</td>
+</tr>
+<tr>
+<td>Una vuelta</td>
+<td>Desfase de límites</td>
+</tr>
+<tr>
+<td>Último valor incluido y siguiente excluido</td>
+<td>Error en range o comparación</td>
+</tr>
+<tr>
+<td>Todos los datos rechazados</td>
+<td>Promedio con cantidad cero</td>
+</tr>
+<tr>
+<td>Centinela como primera entrada</td>
+<td>Procesar la señal como dato</td>
+</tr>
+<tr>
+<td>Error seguido de dato válido</td>
+<td>No renovar lectura después del error</td>
+</tr>
+<tr>
+<td>Todos los valores negativos</td>
+<td>Máximo inicializado indebidamente en cero</td>
+</tr>
+<tr>
+<td>Límite de intentos y objetivo simultáneos</td>
+<td>Prioridad de estado final incorrecta</td>
+</tr>
+</tbody></table></div>
+<p>Construir trazas con columnas para dato, condición, contador y acumulador. Registrar valores después de cada actualización. No confundir una salida esperada con una ejecución efectivamente realizada.</p>
 <h3>Síntesis visual</h3>
-<p><img src="../assets/infografia.svg" alt="Infografía técnica del tema"></p>
+<p><img src="../assets/infografia.svg" alt="Infografía técnica de repetición, contadores y acumuladores"></p>
 <p><a id="demostracion"></a></p>
-<h2>2. Demostración guiada</h2>
-<p><strong>Problema.</strong> Contar y sumar los enteros pares del intervalo de 1 a 10 inclusive.</p>
-<p><strong>Contrato de esta demostración.</strong> Recorrer los diez enteros una vez, iniciar cantidad y total en cero y actualizar solo ante paridad. Producir cantidad 5 y suma 30. No almacenar los valores en una lista.</p>
+<h2>2. Demostraciones guiadas</h2>
+<h3>2.1 <code>for</code>: contar y sumar coincidencias</h3>
+<p><strong>Problema.</strong> Contar y sumar los enteros pares del intervalo [1,10]. Recorrer los diez valores una vez y actualizar únicamente ante paridad. No almacenar una lista.</p>
 <p><strong>Fuente:</strong> <a href="ejemplos/demo.py">ejemplos/demo.py</a>.</p>
 <!-- example: demo.py -->
 <pre><code class="language-python">total = 0
@@ -81,134 +490,460 @@ for numero in range(1, 11):
 print(f&quot;Cantidad: {cantidad}&quot;)
 print(f&quot;Suma: {total}&quot;)
 </code></pre>
-<h3>Ejecutar</h3>
-<p>Abrir una terminal dentro de <code>03/3.04-iteracion/python/ejemplos/</code> y ejecutar:</p>
-<pre><code class="language-bash">python3 demo.py
-</code></pre>
-<p>En Windows, usar <code>py</code> en lugar de <code>python3</code> si esa es la instalación disponible. Comprobar primero su versión.</p>
-<h3>Salida esperada</h3>
+<p><strong>Salida esperada:</strong></p>
 <pre><code class="language-text">Cantidad: 5
 Suma: 30
 </code></pre>
-<p><strong>Interpretación.</strong> Seguir las asignaciones y los bloques en orden, identificar qué instrucción produce cada línea y contrastar con el contrato. Modificar un dato por vez y anticipar el resultado antes de ejecutar. La salida de referencia es una expectativa; el registro de verificaciones indica qué ejecuciones se realizaron.</p>
-<p><a id="ejercicios"></a></p>
-<h3>Ejercicios prácticos progresivos</h3>
-<p>Resolver los siguientes ejercicios en orden. Entregar enunciado, fuente y resultado propio. Los casos mostrados permiten comprobar el contrato y no sustituyen una prueba adicional de frontera.</p>
-<h4>Ejercicio 01. Secuencia ascendente</h4>
-<p>Mostrar enteros de 1 a 5, uno por línea.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">1
-2
-3
-4
-5
-</code></pre>
-<h4>Ejercicio 02. Secuencia descendente</h4>
-<p>Mostrar 5, 3 y 1 mediante un ciclo.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">5
-3
-1
-</code></pre>
-<h4>Ejercicio 03. Suma hasta n</h4>
-<p>Sumar enteros de 1 a n para n=10. Admitir n=0 con suma cero.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">55
-</code></pre>
-<h4>Ejercicio 04. Contar múltiplos</h4>
-<p>Contar múltiplos de 3 entre 1 y 20 inclusive.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">6
-</code></pre>
-<h4>Ejercicio 05. Factorial</h4>
-<p>Calcular 5! mediante ciclo. Definir 0!=1 y rechazar negativos en el diseño.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">120
-</code></pre>
-<h4>Ejercicio 06. Suma de dígitos</h4>
-<p>Sumar los dígitos del entero no negativo 4072 utilizando división entera y residuo.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">13
-</code></pre>
-<h4>Ejercicio 07. Potencia por repetición</h4>
-<p>Calcular 3 elevado a 4 sin operador de potencia ni bibliotecas. Aceptar exponente no negativo.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">81
-</code></pre>
-<h4>Ejercicio 08. Número primo</h4>
-<p>Determinar si 29 es primo mediante divisores. Tratar n&lt;2 como no primo.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">Primo
-</code></pre>
-<h4>Ejercicio 09. Patrón triangular</h4>
-<p>Mostrar tres filas de asteriscos: uno, dos y tres, usando ciclos anidados.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">*
-**
-***
-</code></pre>
-<h4>Ejercicio 10. Lectura con centinela</h4>
-<p>Procesar 4, -2, 6 y -1. Finalizar con -1, rechazar otros negativos y mostrar cantidad y suma de los aceptados. Usar while y lectura simulada.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">2 10
-</code></pre>
-<p><a id="pc"></a></p>
-<h2>3. PC3.04 · Práctica de clase</h2>
-<p>Leer temperaturas enteras entre -20 y 50 hasta recibir 999. Rechazar datos fuera de rango sin contarlos. Mostrar cantidad, mínimo, máximo y promedio con dos decimales. Si no existen datos, mostrar “Sin datos”. Recuperarse de entradas no numéricas y no usar listas para resolver este ejercicio.</p>
-<h3>Requisitos y restricciones</h3>
-<ul>
-<li>Resolver en una sola versión, Python o Java.</li>
-<li>Mantener nombres y responsabilidades indicados; explicar cualquier adaptación idiomática.</li>
-<li>Aplicar únicamente los conceptos ya introducidos.</li>
-<li>Conservar las entradas cuando el enunciado lo exija.</li>
-<li>Distinguir valores fuera de contrato de errores que el programa debe gestionar.</li>
-</ul>
-<h3>Casos de aceptación de la PC</h3>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>Entrada / escenario</th>
-<th>Resultado esperado</th>
+<th>Dato par procesado</th>
+<th>Cantidad después</th>
+<th>Total después</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>10, 20, 999</td>
-<td>cantidad 2; mínimo 10; máximo 20; promedio 15.00</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>6</td>
+</tr>
+<tr>
+<td>6</td>
+<td>3</td>
+<td>12</td>
+</tr>
+<tr>
+<td>8</td>
+<td>4</td>
+<td>20</td>
+</tr>
+<tr>
+<td>10</td>
+<td>5</td>
+<td>30</td>
+</tr>
+</tbody></table></div>
+<p>Los impares también se visitan, pero no cambian el resumen. Interpretar <code>cantidad</code> como coincidencias, no como vueltas.</p>
+<h3>2.2 <code>while</code>: alcanzar un objetivo con máximo de lecturas</h3>
+<p><strong>Problema.</strong> Leer como máximo cuatro enteros para reunir dos valores no negativos. Garantizar formato entero. Rechazar negativos con <code>Dato inválido</code>; contar cada lectura como intento. Mostrar lecturas, aceptados y suma; después <code>Objetivo</code> si se reunieron dos, o <code>Límite</code> en caso contrario. No leer más datos al terminar.</p>
+<p><strong>Fuente:</strong> <a href="ejemplos/demo_while.py">ejemplos/demo_while.py</a>.</p>
+<!-- example: demo_while.py -->
+<pre><code class="language-python">lecturas = 0
+aceptados = 0
+total = 0
+while lecturas &lt; 4 and aceptados &lt; 2:
+    valor = int(input())
+    lecturas += 1
+    if valor &lt; 0:
+        print(&quot;Dato inválido&quot;)
+    else:
+        aceptados += 1
+        total += valor
+print(f&quot;Lecturas: {lecturas}&quot;)
+print(f&quot;Aceptados: {aceptados}&quot;)
+print(f&quot;Suma: {total}&quot;)
+if aceptados == 2:
+    print(&quot;Objetivo&quot;)
+else:
+    print(&quot;Límite&quot;)
+</code></pre>
+<p>Para <code>-3</code>, <code>4</code>, <code>7</code>, esperar:</p>
+<pre><code class="language-text">Dato inválido
+Lecturas: 3
+Aceptados: 2
+Suma: 11
+Objetivo
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Lectura</th>
+<th>Dato</th>
+<th>Aceptados después</th>
+<th>Suma después</th>
+<th>¿Continuar?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>-3</td>
+<td>0</td>
+<td>0</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>1</td>
+<td>4</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7</td>
+<td>2</td>
+<td>11</td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p>Probar también cuatro negativos y comprobar cuatro rechazos, aceptados cero, suma cero y estado <code>Límite</code>. Probar <code>-1</code>, <code>-2</code>, <code>5</code>, <code>6</code>: alcanzar el objetivo en la última lectura y mostrar <code>Objetivo</code>.</p>
+<h3>Ejecutar y contrastar</h3>
+<p>Abrir terminal dentro de <code>03/3.04-iteracion/python/ejemplos/</code> y ejecutar:</p>
+<pre><code class="language-bash">python3 demo.py
+python3 demo_while.py
+</code></pre>
+<p>En Windows, usar <code>py</code> si ese es el comando de la instalación. Para la segunda demostración, ingresar un entero por línea. Guardar entradas en un archivo y ejecutar <code>python3 demo_while.py &lt; entrada.txt</code> para repetir una prueba. Predecir primero la traza y contrastarla con la salida real.</p>
+<p><a id="ejercicios"></a></p>
+<h2>3. Ejercicios prácticos y PC</h2>
+<p>Resolver en orden: cuatro ejercicios fáciles, cuatro guiados, dos autónomos y la PC. Cada actividad es independiente. Leer un dato por línea y no agregar mensajes a input(), para conservar las salidas de referencia. En las tablas, <code>/</code> separa líneas; no escribirlo como parte del dato. Garantizar formato y dominio únicamente cuando el enunciado lo indique. Resolver en Python sin funciones propias ni listas. Registrar al menos un caso adicional por actividad.</p>
+<p>En los ejercicios autónomos, elegir y justificar la estructura antes de programar.</p>
+<h3>3.01 · Fácil · for · Turnos numerados</h3>
+<p>Leer un entero n entre 0 y 20, garantizado válido. Mostrar los turnos de 1 a n, uno por línea. Mostrar siempre Fin después del recorrido.</p>
+<p><strong>Orientación:</strong> usar un rango que incluya n y ubicar el cierre fuera del bucle.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Salida esperada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3</td>
+<td>1 / 2 / 3 / Fin</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1 / Fin</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Fin</td>
+</tr>
+</tbody></table></div>
+<h3>3.02 · Fácil · for · Suma de cuatro lecturas</h3>
+<p>Leer exactamente cuatro enteros, uno por línea. Admitir valores positivos, negativos y cero. Mostrar únicamente la suma final. No usar listas ni sum().</p>
+<p><strong>Orientación:</strong> inicializar el acumulador antes del ciclo y realizar una lectura en cada vuelta.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entradas</th>
+<th>Salida esperada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2 / 3 / 4 / 5</td>
+<td>14</td>
+</tr>
+<tr>
+<td>-2 / 0 / 2 / 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>-1 / -2 / -3 / -4</td>
+<td>-10</td>
+</tr>
+</tbody></table></div>
+<h3>3.03 · Fácil · while · Cuenta regresiva</h3>
+<p>Leer un entero n entre 0 y 20, garantizado válido. Mostrar desde n hasta 1, uno por línea, y después Inicio. Usar while.</p>
+<p><strong>Orientación:</strong> comprobar el estado antes de imprimir y disminuirlo una vez por vuelta.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Salida esperada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3</td>
+<td>3 / 2 / 1 / Inicio</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1 / Inicio</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Inicio</td>
+</tr>
+</tbody></table></div>
+<h3>3.04 · Fácil · while · Esperar un positivo</h3>
+<p>Leer enteros hasta obtener uno estrictamente positivo. Garantizar formato correcto y que finalmente se ingresará un positivo. Por cada valor menor o igual a cero, mostrar No positivo. Al aceptar, mostrar Aceptado: seguido de un espacio y el número. Usar while; no usar break.</p>
+<p><strong>Orientación:</strong> realizar una lectura inicial y renovarla dentro del ciclo mientras el dato sea inválido.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entradas</th>
+<th>Salida esperada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0 / -2 / 4</td>
+<td>No positivo / No positivo / Aceptado: 4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Aceptado: 3</td>
+</tr>
+<tr>
+<td>-1 / 1</td>
+<td>No positivo / Aceptado: 1</td>
+</tr>
+</tbody></table></div>
+<h3>3.05 · Guiado · for · Resumen de latencias</h3>
+<p>Leer primero n entero entre 0 y 10. Leer luego exactamente n latencias enteras. Garantizar el formato de todos los datos. Admitir latencias entre 0 y 1000 inclusive; mostrar Dato inválido por cada valor fuera del dominio. No repetir una lectura inválida: consumir uno de los n lugares.</p>
+<p>Al finalizar, mostrar Aceptados: cantidad, Lentas: cantidad de aceptados mayores que 200 y Promedio: con dos decimales. Si no existen aceptados, mostrar Sin datos en lugar de la línea del promedio. Mantener las dos líneas de cantidades incluso en ese caso.</p>
+<p><strong>Guía de construcción:</strong></p>
+<ol>
+<li>Separar cantidad de lecturas, cantidad de aceptados y cantidad de lentas.</li>
+<li>Inicializar suma y contadores antes del for.</li>
+<li>Validar el dato antes de modificar el resumen.</li>
+<li>Acumular únicamente aceptados y contar lentas dentro de esa rama.</li>
+<li>Dividir por aceptados, no por n; proteger el caso cero.</li>
+</ol>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entradas</th>
+<th>Salida esperada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>4 / 100 / 300 / -1 / 200</td>
+<td>Dato inválido / Aceptados: 3 / Lentas: 1 / Promedio: 200.00</td>
+</tr>
+<tr>
+<td>2 / -1 / 1001</td>
+<td>Dato inválido / Dato inválido / Aceptados: 0 / Lentas: 0 / Sin datos</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Aceptados: 0 / Lentas: 0 / Sin datos</td>
+</tr>
+<tr>
+<td>2 / 0 / 1000</td>
+<td>Aceptados: 2 / Lentas: 1 / Promedio: 500.00</td>
+</tr>
+</tbody></table></div>
+<p><strong>Traza por completar:</strong> número de lectura, dato, validez, aceptados, lentas y suma.</p>
+<h3>3.06 · Guiado · for · Inspección por zonas</h3>
+<p>Leer f zonas y c equipos por zona, ambos enteros de 1 a 4. Para cada zona, leer c estados enteros, garantizados 0 o 1: 1 significa operativo y 0 requiere revisión. Leer primero todos los estados de la zona 1, después los de la zona 2 y así sucesivamente.</p>
+<p>Mostrar después de cada zona: Zona X: Y operativos. Al terminar, mostrar Revisar: Z, con el número total de estados 0. Usar dos for anidados; no almacenar los estados en listas.</p>
+<p><strong>Guía de construcción:</strong></p>
+<ol>
+<li>Usar el bucle externo para las zonas y el interno para sus equipos.</li>
+<li>Reiniciar operativos al comenzar cada zona.</li>
+<li>Inicializar el total de revisiones antes de ambos bucles.</li>
+<li>Actualizar un contador según cada estado.</li>
+<li>Mostrar el resumen de zona después del interno y el global después del externo.</li>
+</ol>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entradas</th>
+<th>Salida esperada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2 / 3 / 1 / 0 / 1 / 0 / 0 / 1</td>
+<td>Zona 1: 2 operativos / Zona 2: 1 operativos / Revisar: 3</td>
+</tr>
+<tr>
+<td>1 / 1 / 0</td>
+<td>Zona 1: 0 operativos / Revisar: 1</td>
+</tr>
+<tr>
+<td>1 / 2 / 1 / 1</td>
+<td>Zona 1: 2 operativos / Revisar: 0</td>
+</tr>
+</tbody></table></div>
+<p><strong>Traza por completar:</strong> zona, equipo, estado, operativos de la zona y revisiones globales.</p>
+<h3>3.07 · Guiado · while · Confirmación con intentos limitados</h3>
+<p>Simular una confirmación local con la palabra exacta listo. Permitir como máximo tres lecturas de texto. Cada respuesta distinta debe mostrar Reintentar, incluso la tercera incorrecta. Detener inmediatamente al recibir listo. Al terminar, mostrar Intentos: N y después Confirmado o Límite alcanzado. No leer después de confirmar ni superar tres lecturas. No normalizar texto. No representar esta simulación como autenticación real.</p>
+<p><strong>Guía de construcción:</strong></p>
+<ol>
+<li>Inicializar intentos en cero y una bandera confirmado en falso.</li>
+<li>Continuar mientras queden intentos y no exista confirmación.</li>
+<li>Leer y aumentar intentos antes de clasificar la respuesta.</li>
+<li>Actualizar la bandera al coincidir; imprimir Reintentar en otro caso.</li>
+<li>Determinar el estado final por la bandera, incluyendo éxito en el tercer intento.</li>
+</ol>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entradas disponibles</th>
+<th>Salida esperada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>listo</td>
+<td>Intentos: 1 / Confirmado</td>
+</tr>
+<tr>
+<td>no / listo</td>
+<td>Reintentar / Intentos: 2 / Confirmado</td>
+</tr>
+<tr>
+<td>a / b / listo</td>
+<td>Reintentar / Reintentar / Intentos: 3 / Confirmado</td>
+</tr>
+<tr>
+<td>a / b / c</td>
+<td>Reintentar / Reintentar / Reintentar / Intentos: 3 / Límite alcanzado</td>
+</tr>
+</tbody></table></div>
+<p><strong>Traza por completar:</strong> respuesta, intentos, confirmado y decisión de continuar.</p>
+<h3>3.08 · Guiado · while · Total hasta cierre</h3>
+<p>Leer enteros hasta recibir -1. Garantizar formato y presencia eventual del centinela. Aceptar importes de 0 a 100 inclusive. Para otros valores, mostrar Fuera de rango y continuar. No procesar -1 como importe ni como error. Al terminar, mostrar Cantidad: N y Total: S. Usar while.</p>
+<p><strong>Guía de construcción:</strong></p>
+<ol>
+<li>Reservar el centinela fuera del dominio aceptado.</li>
+<li>Comprobar cierre antes de clasificar por rango.</li>
+<li>Mantener cantidad y total únicamente con datos válidos.</li>
+<li>Renovar la lectura también después de un rechazo.</li>
+<li>Probar el cierre inmediato y no confundir cero con salida.</li>
+</ol>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entradas</th>
+<th>Salida esperada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20 / 150 / 0 / -1</td>
+<td>Fuera de rango / Cantidad: 2 / Total: 20</td>
+</tr>
+<tr>
+<td>-1</td>
+<td>Cantidad: 0 / Total: 0</td>
+</tr>
+<tr>
+<td>-2 / 100 / -1</td>
+<td>Fuera de rango / Cantidad: 1 / Total: 100</td>
+</tr>
+</tbody></table></div>
+<p><strong>Traza por completar:</strong> dato, cierre, aceptación, cantidad y total.</p>
+<h3>3.09 · Autónomo · Informe de un lote</h3>
+<p>Un sistema entrega un lote de n eventos, con n entero entre 0 y 20. Leer n y después sus n códigos, uno por línea. Los códigos son enteros garantizados entre 100 y 599. Clasificar de 100 a 299 como Informativos, de 300 a 399 como Advertencias y de 400 a 599 como Errores. Mostrar esas tres cantidades, en ese orden, con el formato Etiqueta: cantidad. Procesar cada evento una sola vez y sin guardar una colección.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entradas</th>
+<th>Salida esperada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5 / 200 / 301 / 404 / 500 / 299</td>
+<td>Informativos: 2 / Advertencias: 1 / Errores: 2</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Informativos: 0 / Advertencias: 0 / Errores: 0</td>
+</tr>
+<tr>
+<td>3 / 299 / 300 / 400</td>
+<td>Informativos: 1 / Advertencias: 1 / Errores: 1</td>
+</tr>
+</tbody></table></div>
+<p><strong>Justificación personal — completar antes de programar:</strong></p>
+<ul>
+<li>Estructura elegida y motivo: ____________________</li>
+<li>Información conocida antes de comenzar: ____________________</li>
+<li>Condición de terminación y caso de cero datos: ____________________</li>
+<li>Por qué la otra estructura sería menos directa en este problema: ____________________</li>
+</ul>
+<h3>3.10 · Autónomo · Registro de ocupación</h3>
+<p>Un laboratorio registra cambios de ocupación. Comenzar con cero personas y capacidad de seis. Leer órdenes exactas entrar, salir o fin hasta recibir fin. Garantizar que finalmente llegará fin. Aceptar entrar si hay espacio y salir si hay alguien. Mostrar Completo al intentar entrar con seis personas, Vacío al intentar salir con cero y Orden inválida para cualquier otro texto. Las operaciones aceptadas no producen mensajes intermedios. Al terminar, mostrar Ocupación: N y Entradas aceptadas: E. Contar todas las entradas aceptadas, aunque después algunas personas salgan. No leer después de fin.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entradas</th>
+<th>Salida esperada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>entrar / entrar / salir / fin</td>
+<td>Ocupación: 1 / Entradas aceptadas: 2</td>
+</tr>
+<tr>
+<td>salir / otra / fin</td>
+<td>Vacío / Orden inválida / Ocupación: 0 / Entradas aceptadas: 0</td>
+</tr>
+<tr>
+<td>fin</td>
+<td>Ocupación: 0 / Entradas aceptadas: 0</td>
+</tr>
+</tbody></table></div>
+<p>Agregar una prueba con siete órdenes entrar consecutivas y cierre.</p>
+<p><strong>Justificación personal — completar antes de programar:</strong></p>
+<ul>
+<li>Estructura elegida y motivo: ____________________</li>
+<li>Por qué no conocer de antemano la cantidad de órdenes: ____________________</li>
+<li>Estado que cambia y condición de terminación: ____________________</li>
+<li>Cómo impedir ocupación negativa o superior a la capacidad: ____________________</li>
+</ul>
+<p><a id="pc"></a></p>
+<h3>3.11 · PC3.04 · Resumen de temperaturas</h3>
+<p>Leer temperaturas hasta recibir el entero 999. Convertir cada línea directamente con int. Aceptar valores de -20 a 50 inclusive. Mostrar Formato inválido si la conversión falla y Fuera de rango si el entero no pertenece al dominio. Ambos errores deben permitir una nueva lectura y no modificar el resumen. Comprobar 999 antes del rango; no contarlo, sumarlo ni tratarlo como error.</p>
+<p>Al terminar, mostrar Cantidad: N, Mínimo: m, Máximo: M y Promedio: p con dos decimales, una línea por resultado. Si no existen temperaturas válidas, mostrar únicamente Sin datos como resumen final, después de los mensajes de error que hayan ocurrido. Garantizar que la secuencia de entradas incluye finalmente 999. No usar listas, sum(), min() ni max(); calcular el resumen incrementalmente.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entradas</th>
+<th>Salida esperada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10 / 20 / 999</td>
+<td>Cantidad: 2 / Mínimo: 10 / Máximo: 20 / Promedio: 15.00</td>
 </tr>
 <tr>
 <td>999</td>
 <td>Sin datos</td>
 </tr>
 <tr>
-<td>-30, -10, 999</td>
-<td>rechazar -30; promedio -10.00</td>
+<td>-30 / -10 / 999</td>
+<td>Fuera de rango / Cantidad: 1 / Mínimo: -10 / Máximo: -10 / Promedio: -10.00</td>
 </tr>
 <tr>
-<td>abc, 0, 999</td>
-<td>rechazar abc; promedio 0.00</td>
+<td>abc / 0 / 999</td>
+<td>Formato inválido / Cantidad: 1 / Mínimo: 0 / Máximo: 0 / Promedio: 0.00</td>
+</tr>
+<tr>
+<td>-20 / 50 / 999</td>
+<td>Cantidad: 2 / Mínimo: -20 / Máximo: 50 / Promedio: 15.00</td>
+</tr>
+<tr>
+<td>3.5 / 51 / 999</td>
+<td>Formato inválido / Fuera de rango / Sin datos</td>
+</tr>
+<tr>
+<td>-15 / -5 / 999</td>
+<td>Cantidad: 2 / Mínimo: -15 / Máximo: -5 / Promedio: -10.00</td>
 </tr>
 </tbody></table></div>
-<h3>Probar y registrar evidencia</h3>
-<p>Crear una carpeta personal <code>PC3.04</code> separada de las demostraciones. Guardar cada caso con entrada, resultado esperado y resultado real. Ejecutar <code>python3 solucion.py</code> desde esa carpeta. Para entradas de teclado, guardar <code>casos/entrada-01.txt</code> y redirigirla con <code>&lt; casos/entrada-01.txt</code>. Para funciones, crear llamadas con los datos de la tabla.</p>
-<ul>
-<li>Registrar <code>evidencias/PC3.04.md</code> con comandos, versión real, salidas y explicación.</li>
-<li>Crear un commit funcional como <code>feat(pc3.04): implementar-regla-principal</code>.</li>
-<li>Obtener el hash real con <code>git rev-parse HEAD</code> y anotarlo en la evidencia.</li>
-<li>Revisar el cambio con <code>git show HASH</code> y comparar avances con <code>git diff HASH_ANTERIOR HASH_ACTUAL</code>. Sustituir los marcadores por hashes reales.</li>
-<li>Agregar una prueba de frontera distinta de las incluidas y justificar qué error detectaría.</li>
-</ul>
-<p>No se requiere proyecto acumulativo ni rúbrica individual de esta PC.</p>
+<p><strong>Entregables:</strong> justificar la estructura elegida, definir el estado, construir una traza con errores y datos válidos, implementar la solución y registrar resultados esperados y reales. Explicar cómo inicializar extremos con el primer aceptado y cómo garantizar una nueva lectura tras cada rechazo. Agregar una prueba propia de frontera.</p>
+<p><strong>Evidencia:</strong> guardar la solución personal en una carpeta PC3.04. Ejecutar <code>python3 solucion.py &lt; casos/entrada-01.txt</code> o usar <code>py</code> en Windows. Registrar versión, comandos y salidas en <code>evidencias/PC3.04.md</code>. Crear un commit <code>feat(pc3.04): resumir-temperaturas</code>; obtener el hash real con <code>git rev-parse HEAD</code> y revisar cambios con <code>git show HASH_REAL</code>. No inventar hashes. No requerir proyecto acumulativo ni rúbrica individual.</p>
 <p><a id="esencial"></a></p>
 <h2>Lo esencial</h2>
 <ul>
-<li>Inicializar estado antes del ciclo.</li>
-<li>Excluir el centinela del procesamiento.</li>
-<li>Justificar terminación y límites.</li>
+<li>Definir qué cambia en cada vuelta y por qué termina el proceso.</li>
+<li>Distinguir recorrido, conteo de coincidencias y acumulación de magnitudes.</li>
+<li>Recordar que range excluye el límite, incluso al descender.</li>
+<li>Validar antes de actualizar el resumen y excluir el centinela.</li>
+<li>Comprobar cero vueltas, cero aceptados y todos los datos negativos.</li>
+<li>Predecir el flujo por condiciones y sangría, no por el texto de los mensajes.</li>
 </ul>
 <h2>Referencias técnicas</h2>
 <ul>
-<li><a href="https://docs.python.org/3.14/tutorial/">Tutorial oficial de Python</a></li>
-<li><a href="https://docs.python.org/3.14/library/">Biblioteca estándar de Python</a></li>
+<li><a href="https://docs.python.org/3/tutorial/controlflow.html">Python: for, range, break y continue</a>.</li>
+<li><a href="https://docs.python.org/3/reference/compound_stmts.html#the-while-statement">Python: sentencia while</a>.</li>
+<li><a href="https://docs.python.org/3/library/stdtypes.html#ranges">Python: tipo range</a>.</li>
+<li><a href="https://docs.python.org/3/tutorial/errors.html#handling-exceptions">Python: manejo de excepciones</a>.</li>
 </ul>
-<p> <a href="../../3.03-estructuras-control/python/material.html">Anterior</a> · <a href="../../3.05-funciones/python/material.html">Siguiente</a></p>
 <nav class="article-nav" aria-label="Recursos del contenido"><a href="../../../index.html" target="_top">Índice del curso</a><a href="../../3.03c-leyes-boole/python/index.html">Anterior</a><a href="../../3.05-funciones/python/index.html">Siguiente</a></nav></main><script>if(parent!==window)parent.postMessage({type:'course-resource',id:"3.04-python"},'*');</script></body></html>
