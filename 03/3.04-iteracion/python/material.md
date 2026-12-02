@@ -53,7 +53,7 @@ Distinguir el dato actual del resumen acumulado. Reasignar `total = dato` reempl
 
 **Sintaxis conceptual:**
 
-```text
+```python
 for variable in iterable:
     instrucciones
 ```
@@ -426,7 +426,7 @@ Los impares también se visitan, pero no cambian el resumen. Interpretar `cantid
 
 **Problema.** Leer como máximo cuatro enteros para reunir dos valores no negativos. Garantizar formato entero. Rechazar negativos con `Dato inválido`; contar cada lectura como intento. Mostrar lecturas, aceptados y suma; después `Objetivo` si se reunieron dos, o `Límite` en caso contrario. No leer más datos al terminar.
 
-**Fuente:** [ejemplos/demo_while.py](ejemplos/demo_while.py).
+
 
 <!-- example: demo_while.py -->
 ```python
