@@ -37,7 +37,7 @@
 <p>Las estructuras secuenciales, condicionales e iterativas permiten construir algoritmos capaces de resolver problemas completos. Sin embargo, a medida que aumenta la cantidad de operaciones, concentrar todas las instrucciones en un único bloque dificulta comprender el programa, modificar sus reglas y comprobar sus resultados.</p>
 <p>Las funciones permiten organizar un programa en unidades de comportamiento con responsabilidades específicas. Por ejemplo, un sistema de facturación puede calcular un subtotal, determinar un descuento y presentar el importe final mediante operaciones independientes. La regla de descuento se define una sola vez y puede utilizarse desde diferentes partes del programa sin duplicar su implementación.</p>
 <p>Un contrato establece qué datos necesita una función, qué condiciones deben cumplir, qué resultado produce y qué efectos puede generar. La descomposición utiliza estos contratos para dividir un problema en operaciones verificables y posteriormente integrarlas. El objetivo no consiste únicamente en aprender la sintaxis de <code>def</code>, sino en diseñar soluciones modulares, reutilizables y comprobables.</p>
-<p><strong>Prerrequisitos:</strong> variables, tipos de datos, operadores, conversiones, <code>input()</code>, <code>print()</code>, f-strings, condiciones, operadores lógicos, ciclos <code>for</code> y <code>while</code>, contadores, acumuladores y trazas. No se requieren listas, diccionarios, matrices, clases, recursividad, funciones lambda ni archivos como estructuras de procesamiento. Las excepciones se utilizan únicamente para comunicar y gestionar incumplimientos del contrato.</p>
+<p><strong>Prerrequisitos:</strong> variables, tipos de datos, operadores, conversiones, <code>input()</code>, <code>print()</code>, f-strings, condiciones, operadores lógicos, ciclos <code>for</code> y <code>while</code>, contadores, acumuladores y trazas. No se requieren listas, diccionarios, matrices, clases, recursividad, funciones lambda ni archivos como estructuras de procesamiento. Las validaciones se implementan mediante condiciones, mensajes y retornos anticipados. Presuponer entradas del tipo indicado; no se aborda el manejo de excepciones en este tema.</p>
 <h3>Objetivos de aprendizaje</h3>
 <ul>
 <li>Definir e invocar funciones con diferentes parámetros y resultados.</li>
@@ -54,16 +54,16 @@
 <li><a href="#concepto-1">1.1 Funciones, modularidad y reutilización</a></li>
 <li><a href="#definicion">1.2 Definición, llamada y flujo de ejecución</a></li>
 <li><a href="#parametros">1.3 Parámetros y argumentos</a></li>
-<li><a href="#retorno">1.4 Retorno de valores y finalización de una llamada</a></li>
-<li><a href="#concepto-2">1.5 Diferencias entre retornar y mostrar</a></li>
-<li><a href="#concepto-3">1.6 Alcance, tiempo de vida y enlace de nombres</a></li>
-<li><a href="#efectos">1.7 Mutabilidad, efectos secundarios y funciones puras</a></li>
-<li><a href="#contrato">1.8 Contratos, anotaciones y validación</a></li>
-<li><a href="#control">1.9 Funciones con condiciones y ciclos</a></li>
-<li><a href="#descomposicion">1.10 Composición y descomposición de problemas</a></li>
-<li><a href="#concepto-4">1.11 Pruebas de funciones</a></li>
-<li><a href="#errores">1.12 Errores frecuentes y buenas prácticas</a></li>
-<li><a href="#sintesis">Síntesis visual</a></li>
+<li><a href="#opcionales">1.4 Parámetros opcionales y valores predeterminados</a></li>
+<li><a href="#retorno">1.5 Retorno de valores y finalización de una llamada</a></li>
+<li><a href="#concepto-2">1.6 Diferencias entre retornar y mostrar</a></li>
+<li><a href="#concepto-3">1.7 Alcance, tiempo de vida y enlace de nombres</a></li>
+<li><a href="#efectos">1.8 Mutabilidad, efectos secundarios y funciones puras</a></li>
+<li><a href="#contrato">1.9 Contratos, anotaciones y validación</a></li>
+<li><a href="#control">1.10 Funciones con condiciones y ciclos</a></li>
+<li><a href="#descomposicion">1.11 Composición y descomposición de problemas</a></li>
+<li><a href="#concepto-4">1.12 Pruebas de funciones</a></li>
+<li><a href="#errores">1.13 Errores frecuentes y buenas prácticas</a></li>
 </ul>
 </li>
 <li><a href="#demostracion">2. Demostraciones guiadas</a><ul>
@@ -246,8 +246,17 @@ print(restar(sustraendo=3, minuendo=10))
 7
 </code></pre>
 <p>Invertir argumentos posicionales altera el resultado cuando la operación no es conmutativa. En una llamada ordinaria, colocar los argumentos posicionales antes de los argumentos por nombre y no proporcionar dos valores al mismo parámetro.</p>
-<h4>Parámetros con valores predeterminados</h4>
-<p>Un valor predeterminado permite omitir un argumento cuando existe una configuración habitual.</p>
+<p><a id="opcionales"></a></p>
+<h3>1.4 Parámetros opcionales y valores predeterminados</h3>
+<h4>Definición y propósito</h4>
+<p>Un parámetro opcional es un parámetro que dispone de un valor predeterminado en la definición de la función. El argumento correspondiente puede omitirse en la llamada; en ese caso se utiliza el valor predeterminado. Un parámetro obligatorio requiere un argumento explícito.</p>
+<p>Esta característica permite reutilizar una operación con una configuración habitual sin impedir que cada llamada establezca una configuración diferente. No es necesario definir varias funciones para realizar el mismo cálculo con distintas tarifas.</p>
+<p><strong>Sintaxis conceptual:</strong></p>
+<pre><code class="language-python">def nombre_funcion(obligatorio, opcional=valor_predeterminado):
+    instrucciones
+</code></pre>
+<p>El signo <code>=</code> en la definición establece el valor predeterminado; en una llamada por nombre identifica el parámetro al que se asigna el argumento.</p>
+<h4>Ejemplo básico: tarifa configurable</h4>
 <pre><code class="language-python">def calcular_tarifa(horas, tarifa=5):
     return horas * tarifa
 
@@ -293,8 +302,85 @@ print(calcular_tarifa(horas=3, tarifa=2))
 <td><code>TypeError</code>: dos valores para el mismo parámetro.</td>
 </tr>
 </tbody></table></div>
+<h4>Ejemplo aplicado: varios parámetros opcionales</h4>
+<pre><code class="language-python">def calcular_total(cantidad, precio=10, descuento=0):
+    subtotal = cantidad * precio
+    return subtotal * (1 - descuento / 100)
+
+print(calcular_total(3))
+print(calcular_total(3, 20))
+print(calcular_total(3, descuento=10))
+print(calcular_total(3, precio=20, descuento=25))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">30.0
+60.0
+27.0
+45.0
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Llamada</th>
+<th align="right">cantidad</th>
+<th align="right">precio</th>
+<th align="right">descuento</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>calcular_total(3)</code></td>
+<td align="right">3</td>
+<td align="right">10</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><code>calcular_total(3, 20)</code></td>
+<td align="right">3</td>
+<td align="right">20</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><code>calcular_total(3, descuento=10)</code></td>
+<td align="right">3</td>
+<td align="right">10</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td><code>calcular_total(3, precio=20, descuento=25)</code></td>
+<td align="right">3</td>
+<td align="right">20</td>
+<td align="right">25</td>
+</tr>
+</tbody></table></div>
+<p>Los argumentos por nombre permiten omitir un parámetro opcional intermedio sin alterar su valor predeterminado. Proporcionar cero explícitamente no equivale a omitir un argumento. El ejemplo presupone cantidades y precios no negativos y descuentos entre 0 y 100.</p>
+<h4>Errores frecuentes</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Causa</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>def calcular(precio=10, cantidad):</code></td>
+<td>Un parámetro obligatorio aparece después de uno opcional en esta sintaxis.</td>
+<td><code>def calcular(cantidad, precio=10):</code></td>
+</tr>
+<tr>
+<td><code>calcular_total(3, descuento=10, 20)</code></td>
+<td>Argumento posicional después de uno por nombre.</td>
+<td><code>calcular_total(3, 20, descuento=10)</code></td>
+</tr>
+<tr>
+<td><code>calcular_total(3, precio=20, cantidad=5)</code></td>
+<td>Se asigna dos veces el parámetro cantidad.</td>
+<td>Proporcionar un único argumento por parámetro.</td>
+</tr>
+</tbody></table></div>
+<p>Utilizar valores predeterminados que representen una configuración razonable. No convertir en opcional un dato indispensable para interpretar el problema.</p>
 <p><a id="retorno"></a></p>
-<h3>1.4 Retorno de valores y finalización de una llamada</h3>
+<h3>1.5 Retorno de valores y finalización de una llamada</h3>
 <p><code>return</code> entrega un resultado al código que realizó la llamada y finaliza inmediatamente esa ejecución de la función. El resultado puede almacenarse, utilizarse en una expresión, pasarse como argumento o evaluarse como condición.</p>
 <pre><code class="language-python">def es_par(numero):
     return numero % 2 == 0
@@ -338,7 +424,7 @@ None
 <p><code>None</code> representa la ausencia de un valor significativo. Python retorna <code>None</code> cuando alcanza el final de una función sin ejecutar <code>return</code>, o cuando ejecuta <code>return</code> sin expresión. Si el contrato exige clasificar cualquier entero, la implementación anterior es incompleta: faltan los casos cero y negativo.</p>
 <p>No confundir <code>return</code> con <code>break</code>: <code>break</code> termina el ciclo más interno, mientras que <code>return</code> termina toda la llamada, incluso si se ejecuta dentro de un ciclo.</p>
 <p><a id="concepto-2"></a></p>
-<h3>1.5 Diferencias entre retornar y mostrar</h3>
+<h3>1.6 Diferencias entre retornar y mostrar</h3>
 <p>Mostrar un dato mediante <code>print()</code> produce un efecto en la salida estándar. Retornar un dato permite utilizarlo posteriormente. La impresión de un número no convierte ese número en el resultado retornado de la función.</p>
 <pre><code class="language-python">def area_mostrada(base, altura):
     print(base * altura / 2)
@@ -397,7 +483,7 @@ mostrar_total(subtotal)
 </code></pre>
 <p><strong>Salida esperada:</strong> <code>Total: 48.00</code>.</p>
 <p><a id="concepto-3"></a></p>
-<h3>1.6 Alcance, tiempo de vida y enlace de nombres</h3>
+<h3>1.7 Alcance, tiempo de vida y enlace de nombres</h3>
 <p>El alcance determina dónde puede resolverse un nombre. Los parámetros y los nombres asignados dentro de una función son normalmente locales a esa función. Cada llamada crea un nuevo contexto de ejecución; las llamadas independientes no comparten automáticamente sus variables locales.</p>
 <pre><code class="language-python">def incrementar(numero):
     numero += 1
@@ -468,7 +554,7 @@ avanzar()
 </code></pre>
 <p>Produce <code>UnboundLocalError</code>: la asignación hace que <code>contador</code> sea local en la función, pero se intenta leer antes de asignarle un valor local. Aunque existe la declaración <code>global</code>, para este tipo de cálculo resulta preferible recibir el valor y retornar su actualización.</p>
 <p><a id="efectos"></a></p>
-<h3>1.7 Mutabilidad, efectos secundarios y funciones puras</h3>
+<h3>1.8 Mutabilidad, efectos secundarios y funciones puras</h3>
 <p>Un efecto secundario es un cambio observable fuera del resultado retornado, por ejemplo, escribir en consola, solicitar datos por teclado o modificar un objeto compartido. Los efectos no son necesariamente errores; son indispensables para interactuar con el exterior. El diseño debe hacer explícito cuándo ocurren.</p>
 <p>Una función pura, en el sentido utilizado en este tema, produce el mismo resultado para los mismos argumentos y no genera efectos secundarios. Su comportamiento tampoco depende de estados externos cambiantes.</p>
 <div class="table-scroll"><table>
@@ -507,7 +593,7 @@ avanzar()
 <h4>Separar dependencias</h4>
 <p>Una función que consulta una variable global modificable para determinar una tarifa puede producir resultados diferentes para los mismos argumentos. Recibir la tarifa como parámetro vuelve visible esa dependencia y facilita la comprobación independiente.</p>
 <p><a id="contrato"></a></p>
-<h3>1.8 Contratos, anotaciones y validación</h3>
+<h3>1.9 Contratos, anotaciones y validación</h3>
 <p>El contrato de una función describe las condiciones de uso y el comportamiento que puede esperar el código llamador. No es equivalente a la implementación: dos implementaciones diferentes pueden satisfacer el mismo contrato.</p>
 <div class="table-scroll"><table>
 <thead>
@@ -540,46 +626,99 @@ avanzar()
 <tr>
 <td>Incumplimiento</td>
 <td>¿Cómo se comunica un dato inválido?</td>
-<td>Lanzar <code>ValueError</code> si el divisor es cero.</td>
+<td>Retornar <code>None</code> si el divisor es cero.</td>
 </tr>
 </tbody></table></div>
 <h4>Documentar un contrato</h4>
-<pre><code class="language-python">def dividir(dividendo: float, divisor: float) -&gt; float:
-    &quot;&quot;&quot;Retornar el cociente de dos números finitos; rechazar divisor cero.&quot;&quot;&quot;
+<pre><code class="language-python">def dividir(dividendo: float, divisor: float) -&gt; float | None:
+    &quot;&quot;&quot;Retornar el cociente de dos números finitos o None si el divisor es cero.&quot;&quot;&quot;
     if divisor == 0:
-        raise ValueError(&quot;Divisor inválido&quot;)
+        return None
     return dividendo / divisor
 
 print(dividir(10, 4))
 </code></pre>
 <p><strong>Salida esperada:</strong> <code>2.5</code>.</p>
-<p>La cadena situada al comienzo del cuerpo es una cadena de documentación o <em>docstring</em>. Las anotaciones <code>: float</code> y <code>-&gt; float</code> describen los tipos previstos, pero Python no las utiliza por sí solo para validar los argumentos ni el retorno. En este ejemplo se presupone que los tipos y la finitud de los datos están garantizados; solo se comprueba el divisor.</p>
-<h4>Comunicar y gestionar errores</h4>
-<p><code>raise ValueError(...)</code> interrumpe la ejecución normal y comunica que un valor no es aceptable para la operación. El código llamador puede gestionar la excepción mediante <code>try</code> y <code>except</code>.</p>
+<p>La cadena situada al comienzo del cuerpo es una cadena de documentación o <em>docstring</em>. Las anotaciones <code>: float</code> y <code>-&gt; float | None</code> describen los tipos previstos; el símbolo <code>|</code> indica que el retorno puede ser un número real o <code>None</code>. Python no utiliza estas anotaciones por sí solo para validar los argumentos ni el retorno. En este ejemplo se presupone que los tipos y la finitud de los datos están garantizados; solo se comprueba el divisor.</p>
+<h4>Validación mediante condiciones y retorno anticipado</h4>
+<p>Una función puede detectar un dato inválido mediante <code>if</code> y finalizar con <code>return</code>. En funciones de cálculo, utilizar <code>None</code> como indicador de ausencia de resultado cuando el contrato lo establezca. El código llamador comprueba ese valor antes de utilizarlo.</p>
 <pre><code class="language-python">def mitad_par(numero):
     if numero % 2 != 0:
-        raise ValueError(&quot;Se requiere un entero par&quot;)
+        return None
     return numero // 2
 
-print(mitad_par(8))
-try:
-    print(mitad_par(7))
-except ValueError as error:
-    print(error)
+resultado = mitad_par(8)
+print(resultado)
+resultado = mitad_par(7)
+if resultado is None:
+    print(&quot;Se requiere un entero par&quot;)
+else:
+    print(resultado)
 </code></pre>
 <p><strong>Salida esperada:</strong></p>
 <pre><code class="language-text">4
 Se requiere un entero par
 </code></pre>
-<p>El contrato presupone argumentos enteros. Para 7, <code>raise</code> impide alcanzar el cálculo; el control pasa al bloque <code>except</code>. No retornar un mensaje de error en una función cuyo contrato promete un número, salvo que se haya diseñado explícitamente una interfaz diferente.</p>
-<p>Distinguir formato, tipo y dominio. <code>int(input())</code> puede fallar al convertir texto; una función que recibe un entero ya convertido puede comprobar que esté dentro de un intervalo. Si se exige aceptar números reales finitos, una comprobación de finitud mediante <code>math.isfinite()</code> puede ser necesaria cuando la entrada no la garantiza.</p>
+<p><code>is None</code> comprueba si el resultado es el objeto especial <code>None</code>. No utilizar <code>if not resultado</code> para detectar un error cuando cero es un resultado válido.</p>
+<h4>Mostrar un error y finalizar una función de presentación</h4>
+<pre><code class="language-python">def mostrar_division(a, b):
+    if b == 0:
+        print(&quot;Divisor inválido&quot;)
+        return
+    print(a / b)
+
+mostrar_division(10, 0)
+mostrar_division(10, 2)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">Divisor inválido
+5.0
+</code></pre>
+<p><code>print()</code> muestra el mensaje, pero no detiene la función. El <code>return</code> sin expresión finaliza la llamada y retorna <code>None</code>. El programa continúa después de la llamada.</p>
+<h4>Diferenciar <code>break</code>, <code>continue</code> y <code>return</code></h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Instrucción</th>
+<th>Comportamiento</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>break</code></td>
+<td>Finalizar el ciclo más interno y continuar después de él.</td>
+</tr>
+<tr>
+<td><code>continue</code></td>
+<td>Omitir el resto de la iteración actual.</td>
+</tr>
+<tr>
+<td><code>return</code></td>
+<td>Finalizar toda la llamada a la función.</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-python">def comprobar_intervalo(inicio, fin):
+    for numero in range(inicio, fin + 1):
+        if numero &lt; 0:
+            print(&quot;Se encontró un negativo&quot;)
+            return
+    print(&quot;Recorrido completo&quot;)
+
+comprobar_intervalo(-1, 3)
+comprobar_intervalo(0, 3)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">Se encontró un negativo
+Recorrido completo
+</code></pre>
+<p>Sustituir <code>return</code> por <code>break</code> en este ejemplo provocaría que también se mostrara <code>Recorrido completo</code> en la primera llamada. Elegir <code>break</code> cuando se necesite continuar ejecutando instrucciones de la función después del ciclo.</p>
+<p>Distinguir formato, tipo y dominio. Presuponer que las conversiones de entrada son correctas en los ejercicios de este tema. Comprobar mediante condiciones únicamente las reglas de dominio indicadas en cada contrato.</p>
 <p><a id="control"></a></p>
-<h3>1.9 Funciones con condiciones y ciclos</h3>
+<h3>1.10 Funciones con condiciones y ciclos</h3>
 <p>Las funciones no sustituyen las estructuras de control. Una función puede encapsular un algoritmo que utilice decisiones, contadores, acumuladores y ciclos. La diferencia consiste en delimitar las entradas, las variables locales y el resultado de ese algoritmo.</p>
 <h4>Ejemplo: sumar un intervalo inclusivo</h4>
 <pre><code class="language-python">def sumar_rango(inicio, fin):
     if inicio &gt; fin:
-        raise ValueError(&quot;Intervalo inválido&quot;)
+        return None
     suma = 0
     for numero in range(inicio, fin + 1):
         suma += numero
@@ -626,7 +765,7 @@ print(sumar_rango(5, 5))
 <td align="right">18</td>
 </tr>
 </tbody></table></div>
-<p><code>range(inicio, fin + 1)</code> incorpora el extremo superior. El acumulador se inicializa en cada llamada. Ubicar <code>return suma</code> fuera del ciclo permite completar todas las iteraciones.</p>
+<p><code>range(inicio, fin + 1)</code> incorpora el extremo superior. El acumulador se inicializa en cada llamada. Si el intervalo está invertido, la función retorna <code>None</code> antes de iniciar el ciclo. Ubicar <code>return suma</code> fuera del ciclo permite completar todas las iteraciones.</p>
 <h4>Ejemplo: retorno anticipado durante una búsqueda</h4>
 <pre><code class="language-python">def tiene_divisor(numero):
     for divisor in range(2, numero):
@@ -646,7 +785,7 @@ False
 </code></pre>
 <p>Para 9, la búsqueda termina al encontrar 3. Para 7, deben agotarse las alternativas antes de retornar <code>False</code>. Para 2, el intervalo de búsqueda está vacío y se alcanza el retorno final. Retornar <code>False</code> dentro del ciclo después del primer divisor que no divide al número produciría una conclusión prematura.</p>
 <p><a id="descomposicion"></a></p>
-<h3>1.10 Composición y descomposición de problemas</h3>
+<h3>1.11 Composición y descomposición de problemas</h3>
 <p>Descomponer consiste en dividir un problema en subproblemas con responsabilidades claras. Componer consiste en utilizar los resultados de esas operaciones para construir una solución mayor.</p>
 <h4>Estrategia de diseño</h4>
 <ol>
@@ -704,37 +843,31 @@ mostrar_total(total)
 <p>El flujo puede representarse como <code>cantidad, precio → costo → subtotal → aplicar_descuento → total → mostrar_total</code>. También es posible escribir <code>mostrar_total(aplicar_descuento(costo(4, 12), 25))</code>; Python evalúa las llamadas internas necesarias antes de ejecutar la externa. Conservar variables intermedias cuando faciliten la lectura y la depuración.</p>
 <p>Una función no necesita corresponder a cada línea de código. Extraer una operación cuando posea significado propio, una regla reutilizable o una responsabilidad que convenga comprobar por separado. Evitar funciones excesivamente generales que mezclen lectura, validación, cálculo y presentación sin una razón de diseño.</p>
 <p><a id="concepto-4"></a></p>
-<h3>1.11 Pruebas de funciones</h3>
+<h3>1.12 Pruebas de funciones</h3>
 <p>Una prueba comprueba si el comportamiento observado coincide con el contrato para una entrada determinada. Probar directamente una función permite aislar la regla de cálculo de las operaciones de entrada y salida.</p>
 <pre><code class="language-python">def factorial(numero):
     if numero &lt; 0:
-        raise ValueError(&quot;Número negativo&quot;)
+        return None
     producto = 1
     for factor in range(1, numero + 1):
         producto *= factor
     return producto
 
-assert factorial(0) == 1
-assert factorial(1) == 1
-assert factorial(5) == 120
-print(&quot;Pruebas correctas&quot;)
-</code></pre>
-<p><strong>Salida esperada:</strong> <code>Pruebas correctas</code>.</p>
-<p><code>assert</code> comprueba una expresión y genera <code>AssertionError</code> si es falsa. Se utiliza aquí para comprobaciones docentes; no debe emplearse como mecanismo obligatorio de validación porque Python puede omitir estas instrucciones al ejecutar con optimización (<code>-O</code>).</p>
-<p>Para comprobar un error esperado sin introducir bibliotecas de pruebas:</p>
-<pre><code class="language-python">def validar_edad(edad):
-    if edad &lt; 0:
-        raise ValueError(&quot;Edad inválida&quot;)
-    return edad
-
-try:
-    validar_edad(-1)
-except ValueError:
-    print(&quot;Error detectado correctamente&quot;)
+if factorial(0) == 1 and factorial(1) == 1 and factorial(5) == 120:
+    print(&quot;Pruebas correctas&quot;)
 else:
-    raise AssertionError(&quot;Se esperaba ValueError&quot;)
+    print(&quot;Revisar implementación&quot;)
+
+if factorial(-1) is None:
+    print(&quot;Entrada inválida detectada&quot;)
+else:
+    print(&quot;Revisar validación&quot;)
 </code></pre>
-<p><strong>Salida esperada:</strong> <code>Error detectado correctamente</code>. El bloque <code>else</code> asociado a <code>try</code> se ejecuta cuando el bloque protegido finaliza sin excepción.</p>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">Pruebas correctas
+Entrada inválida detectada
+</code></pre>
+<p>Las condiciones comparan los resultados reales con los esperados. Una prueba negativa comprueba que la función no realice un cálculo fuera de su dominio. No confundir el resultado válido <code>1</code> de factorial de cero con la ausencia de resultado <code>None</code>.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -760,7 +893,7 @@ else:
 </tr>
 <tr>
 <td>Inválida</td>
-<td>-1 → <code>ValueError</code></td>
+<td>-1 → <code>None</code></td>
 <td>Verificar el rechazo del dominio.</td>
 </tr>
 <tr>
@@ -771,7 +904,7 @@ else:
 </tbody></table></div>
 <p>Para resultados reales, considerar que la representación de punto flotante puede introducir aproximaciones. Cuando corresponda, comparar con una tolerancia en lugar de exigir igualdad exacta; por ejemplo, <code>abs(resultado - esperado) &lt;= 0.000001</code> para magnitudes pequeñas de estos ejercicios.</p>
 <p><a id="errores"></a></p>
-<h3>1.12 Errores frecuentes y buenas prácticas</h3>
+<h3>1.13 Errores frecuentes y buenas prácticas</h3>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -833,35 +966,21 @@ else:
 <tr>
 <td>Retornar números o mensajes sin especificarlo</td>
 <td>El resultado tiene un contrato ambiguo.</td>
-<td>Mantener un tipo de resultado coherente y comunicar errores explícitamente.</td>
+<td>Documentar el resultado válido y utilizar <code>None</code> cuando no sea posible calcularlo.</td>
 </tr>
 <tr>
-<td>Utilizar <code>assert</code> para validar entradas obligatorias</td>
-<td>Puede desactivarse.</td>
-<td>Utilizar condiciones y excepciones explícitas.</td>
+<td>Mostrar un error sin finalizar la función</td>
+<td>El cálculo continúa con datos inválidos.</td>
+<td>Utilizar <code>return</code> después del mensaje o estructurar las alternativas con <code>else</code>.</td>
 </tr>
 </tbody></table></div>
 <p>Utilizar nombres en <code>snake_case</code> que indiquen la responsabilidad. Preferir <code>es_primo</code> para un predicado, <code>contar_primos</code> para una cantidad y <code>mostrar_resultado</code> para una operación de presentación. Evitar redefinir nombres incorporados como <code>sum</code>, <code>max</code>, <code>input</code> o <code>print</code> cuando se necesita conservar su significado habitual.</p>
-<p><a id="sintesis"></a></p>
-<h3>Síntesis visual</h3>
-<p><img src="../assets/infografia.svg" alt="Infografía técnica del tema"></p>
-<pre><code class="language-text">Código llamador                    Función
-     |                                |
-     |---- llamada + argumentos -----&gt;|
-     |                                | enlazar parámetros
-     |                                | ejecutar instrucciones
-     |                                | calcular / validar
-     |&lt;--------- valor retornado -----|
-     |                                |
-     | continuar con el resultado     |
-</code></pre>
-<p>Un error no gestionado constituye una salida excepcional del flujo anterior. La impresión, si existe, es un efecto distinto del valor retornado.</p>
 <p><a id="demostracion"></a></p>
 <h2>2. Demostraciones guiadas</h2>
 <p><a id="demo-1"></a></p>
 <h3>2.1 Cálculo del costo por horas</h3>
 <h4>Problema y contrato</h4>
-<p>Calcular el importe de un servicio a partir de las horas trabajadas y la tarifa por hora. Recibir horas enteras no negativas y una tarifa numérica finita no negativa. Retornar el producto sin imprimir dentro de la función de cálculo. Rechazar valores negativos mediante <code>ValueError</code>. Presuponer tipos correctos y valores finitos; la comprobación explícita se concentra en el dominio no negativo.</p>
+<p>Calcular el importe de un servicio a partir de las horas trabajadas y la tarifa por hora. Recibir horas enteras no negativas y una tarifa numérica finita no negativa. Retornar el producto sin imprimir dentro de la función de cálculo. Retornar <code>None</code> ante valores negativos y mostrar el mensaje desde el código llamador. Presuponer tipos correctos y valores finitos; la comprobación explícita se concentra en el dominio no negativo.</p>
 <h4>Análisis</h4>
 <p>Separar la validación y el cálculo de la presentación y la gestión de errores. Utilizar una condición que rechace cualquiera de los dos valores negativos antes de efectuar la multiplicación.</p>
 <h4>Implementación</h4>
@@ -869,22 +988,26 @@ else:
 <!-- example: demo.py -->
 <pre><code class="language-python">def costo_horas(horas, tarifa):
     if horas &lt; 0 or tarifa &lt; 0:
-        raise ValueError(&quot;Valores negativos&quot;)
+        return None
     return horas * tarifa
 
-print(f&quot;Costo: {costo_horas(3, 2.5):.2f}&quot;)
-try:
-    costo_horas(-1, 2.5)
-except ValueError as error:
-    print(error)
+def mostrar_costo(horas, tarifa):
+    resultado = costo_horas(horas, tarifa)
+    if resultado is None:
+        print(&quot;Valores negativos&quot;)
+        return
+    print(f&quot;Costo: {resultado:.2f}&quot;)
+
+mostrar_costo(3, 2.5)
+mostrar_costo(-1, 2.5)
 </code></pre>
 <h4>Interpretación</h4>
 <ul>
 <li><code>horas</code> y <code>tarifa</code> son parámetros locales. Los valores <code>3</code> y <code>2.5</code> constituyen los argumentos de la primera llamada.</li>
 <li>La condición <code>horas &lt; 0 or tarifa &lt; 0</code> comprueba el dominio. Basta que uno de los valores sea negativo para interrumpir la llamada.</li>
 <li><code>return horas * tarifa</code> entrega el producto al llamador. La función no decide cómo presentar el resultado.</li>
-<li>La expresión incluida en la f-string evalúa primero la llamada y luego aplica el formato de dos decimales.</li>
-<li>En la segunda llamada, <code>raise</code> impide ejecutar el retorno. El bloque <code>except</code> recibe la excepción y presenta su mensaje.</li>
+<li>La función de presentación comprueba el retorno antes de aplicar el formato de dos decimales.</li>
+<li>En la segunda llamada, el retorno anticipado entrega <code>None</code>. La función de presentación muestra el mensaje y finaliza mediante <code>return</code>.</li>
 </ul>
 <h4>Salida esperada</h4>
 <pre><code class="language-text">Costo: 7.50
@@ -916,12 +1039,12 @@ Valores negativos
 </tr>
 <tr>
 <td><code>costo_horas(-1, 2.5)</code></td>
-<td><code>ValueError</code></td>
+<td><code>None</code></td>
 <td>Horas inválidas</td>
 </tr>
 <tr>
 <td><code>costo_horas(2, -1)</code></td>
-<td><code>ValueError</code></td>
+<td><code>None</code></td>
 <td>Tarifa inválida</td>
 </tr>
 </tbody></table></div>
@@ -1005,7 +1128,8 @@ def mostrar_resumen(aceptadas, invalidas, criticas, promedio):
 
 def procesar_mediciones(cantidad):
     if cantidad &lt; 0:
-        raise ValueError(&quot;Cantidad inválida&quot;)
+        print(&quot;Cantidad inválida&quot;)
+        return
 
     aceptadas = 0
     invalidas = 0
@@ -1028,17 +1152,14 @@ def procesar_mediciones(cantidad):
 
 
 cantidad = int(input())
-try:
-    procesar_mediciones(cantidad)
-except ValueError as error:
-    print(error)
+procesar_mediciones(cantidad)
 </code></pre>
 <h4>Explicación de la implementación</h4>
 <p><strong>Predicados.</strong> <code>es_medicion_valida</code> retorna el resultado de una comparación encadenada. <code>es_critica</code> reutiliza ese predicado para garantizar que una medición superior a 100 no se considere crítica. Ambos pueden comprobarse sin teclado ni consola.</p>
 <p><strong>Procesamiento.</strong> <code>procesar_mediciones</code> inicializa sus contadores locales al comenzar cada llamada. Al detectar un dato inválido, incrementar <code>invalidas</code> y ejecutar <code>continue</code> impide actualizar la suma y los demás contadores. El ciclo sigue consumiendo exactamente una lectura por iteración.</p>
 <p><strong>Promedio.</strong> El contrato de <code>calcular_promedio</code> presupone una cantidad no negativa de mediciones aceptadas y su suma correspondiente. Retornar <code>None</code> para cero aceptadas evita dividir entre cero. No confundir la ausencia de promedio con un promedio igual a cero: si todas las mediciones válidas son cero, el promedio es <code>0.0</code>.</p>
 <p><strong>Presentación.</strong> <code>mostrar_resumen</code> comprueba <code>promedio is None</code>. El operador <code>is</code> permite comprobar la identidad con el objeto especial <code>None</code>; no sustituye a <code>==</code> en comparaciones numéricas. El formato de dos decimales pertenece a la presentación, no al cálculo.</p>
-<p><strong>Coordinación.</strong> El código principal obtiene la cantidad e invoca el procesamiento. La gestión de excepciones permite mostrar el mensaje de cantidad inválida. El formato numérico está garantizado por el enunciado; no se exige recuperación de texto no convertible.</p>
+<p><strong>Coordinación.</strong> El código principal obtiene la cantidad e invoca el procesamiento. La condición inicial muestra el mensaje de cantidad inválida y el retorno anticipado impide leer mediciones. El formato numérico está garantizado por el enunciado; no se exige recuperación de texto no convertible.</p>
 <h4>Traza de ejecución</h4>
 <p>Para cinco mediciones: 20, -5, 90, 101 y 100.</p>
 <div class="table-scroll"><table>
@@ -1175,7 +1296,7 @@ Promedio: 70.00
 <p>Guardar el bloque completo en un archivo local denominado <code>resumen_mediciones.py</code> y ejecutar <code>python3 resumen_mediciones.py</code> o <code>py resumen_mediciones.py</code> en Windows. Este nombre es una propuesta de archivo para la demostración, no una referencia a un recurso preexistente del repositorio.</p>
 <p><a id="ejercicios"></a></p>
 <h2>3. Ejercicios prácticos</h2>
-<p>Resolver los ejercicios de forma progresiva. Implementar las funciones solicitadas y comprobarlas mediante llamadas directas con los argumentos indicados. Presuponer tipos correctos y números reales finitos, salvo indicación contraria. Cuando se solicite rechazar un dominio, lanzar <code>ValueError</code> desde la función y gestionar la excepción en el código de prueba cuando sea necesario. No utilizar listas, diccionarios, recursividad ni variables globales modificables. Registrar al menos una comprobación adicional por ejercicio, preferentemente de frontera cuando exista.</p>
+<p>Resolver los ejercicios de forma progresiva. Implementar las funciones solicitadas y comprobarlas mediante llamadas directas con los argumentos indicados. Presuponer tipos correctos y números reales finitos, salvo indicación contraria. Cuando se solicite rechazar un dominio en una función de cálculo, retornar <code>None</code> y mostrar un mensaje descriptivo desde el código llamador. Comprobar <code>is None</code> antes de utilizar un retorno en otra operación. En funciones de coordinación o presentación, mostrar el mensaje y finalizar con <code>return</code> cuando corresponda. No utilizar listas, diccionarios, recursividad ni variables globales modificables. Registrar al menos una comprobación adicional por ejercicio, preferentemente de frontera cuando exista.</p>
 <p>Las tablas muestran valores retornados, salvo que se especifique una salida de presentación. Los argumentos separados por comas corresponden a una misma llamada. No incluir el código de comprobación dentro de las funciones de cálculo.</p>
 <p><a id="faciles"></a></p>
 <h3>Nivel fácil</h3>
@@ -1302,6 +1423,29 @@ Promedio: 70.00
 <td align="right">0</td>
 </tr>
 </tbody></table></div>
+<h4>3.05.1 · Fácil · Mensaje configurable</h4>
+<p><strong>Enunciado.</strong> Definir <code>mostrar_mensaje(nombre, saludo=&quot;Hola&quot;, despedida=False)</code> para mostrar un saludo seguido del nombre. Si <code>despedida</code> es verdadera, mostrar una segunda línea con <code>Hasta pronto</code>. Comprobar llamadas con los valores predeterminados, argumentos posicionales y argumentos por nombre. Omitir el saludo en una llamada que active la despedida.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Llamada</th>
+<th>Salida esperada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mostrar_mensaje(&quot;Ana&quot;)</code></td>
+<td>Hola Ana</td>
+</tr>
+<tr>
+<td><code>mostrar_mensaje(&quot;Luis&quot;, &quot;Bienvenido&quot;)</code></td>
+<td>Bienvenido Luis</td>
+</tr>
+<tr>
+<td><code>mostrar_mensaje(&quot;Ana&quot;, despedida=True)</code></td>
+<td>Hola Ana / Hasta pronto</td>
+</tr>
+</tbody></table></div>
+<p>La barra <code>/</code> separa líneas de salida.</p>
 <p><a id="guiados"></a></p>
 <h3>Nivel guiado</h3>
 <h4>3.06 · Guiado · Suma de un intervalo</h4>
@@ -1328,7 +1472,7 @@ Promedio: 70.00
 </tr>
 <tr>
 <td>6, 3</td>
-<td><code>ValueError</code></td>
+<td><code>None</code></td>
 </tr>
 </tbody></table></div>
 <h4>3.07 · Guiado · Factorial validado</h4>
@@ -1359,7 +1503,7 @@ Promedio: 70.00
 </tr>
 <tr>
 <td>-2</td>
-<td><code>ValueError</code></td>
+<td><code>None</code></td>
 </tr>
 </tbody></table></div>
 <h4>3.08 · Guiado · Contar divisores positivos</h4>
@@ -1390,12 +1534,12 @@ Promedio: 70.00
 </tr>
 <tr>
 <td>0</td>
-<td><code>ValueError</code></td>
+<td><code>None</code></td>
 </tr>
 </tbody></table></div>
 <h4>3.09 · Guiado · Composición de costos y descuentos</h4>
-<p><strong>Enunciado.</strong> Definir <code>costo(cantidad, precio)</code> y <code>aplicar_descuento(total, porcentaje)</code>. La primera retorna el subtotal de una cantidad entera no negativa y un precio real no negativo. La segunda retorna el importe después de aplicar un porcentaje en [0,100] a un total no negativo. Rechazar cualquier valor fuera de esos dominios. Definir <code>mostrar_total(total)</code> para presentar el importe con dos decimales.</p>
-<p><strong>Guía de construcción.</strong> Comprobar primero cada función de forma independiente y luego utilizar el retorno de la primera como entrada de la segunda. Mantener el formato únicamente en la función de presentación.</p>
+<p><strong>Enunciado.</strong> Definir <code>costo(cantidad, precio)</code> y <code>aplicar_descuento(total, porcentaje=0)</code>. Comprobar también una llamada que omita el porcentaje. La primera retorna el subtotal de una cantidad entera no negativa y un precio real no negativo. La segunda retorna el importe después de aplicar un porcentaje en [0,100] a un total no negativo. Rechazar cualquier valor fuera de esos dominios. Definir <code>mostrar_total(total)</code> para presentar el importe con dos decimales.</p>
+<p><strong>Guía de construcción.</strong> Comprobar primero cada función de forma independiente y luego utilizar el retorno de la primera como entrada de la segunda. Mantener el formato únicamente en la función de presentación. Si el subtotal es <code>None</code>, mostrar <code>Cantidad o precio inválido</code> y no invocar el descuento. Si el descuento retorna <code>None</code>, mostrar <code>Porcentaje inválido</code> y no presentar un importe.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1421,11 +1565,11 @@ Promedio: 70.00
 </tr>
 <tr>
 <td>3, 10, 101</td>
-<td><code>ValueError</code></td>
+<td>Porcentaje inválido</td>
 </tr>
 <tr>
 <td>-1, 10, 0</td>
-<td><code>ValueError</code></td>
+<td>Cantidad o precio inválido</td>
 </tr>
 </tbody></table></div>
 <h4>3.10 · Guiado · Potencia mediante iteración</h4>
@@ -1456,13 +1600,13 @@ Promedio: 70.00
 </tr>
 <tr>
 <td>2, -1</td>
-<td><code>ValueError</code></td>
+<td><code>None</code></td>
 </tr>
 </tbody></table></div>
 <p><a id="autonomos"></a></p>
 <h3>Nivel autónomo</h3>
 <h4>3.11 · Autónomo · Número perfecto</h4>
-<p><strong>Enunciado.</strong> Un entero positivo es perfecto cuando equivale a la suma de sus divisores positivos propios, es decir, los menores que él. Diseñar <code>sumar_divisores_propios(numero)</code> y <code>es_perfecto(numero)</code>; reutilizar la primera en la segunda. Retornar un entero y un booleano, respectivamente. Rechazar valores menores que 1. No utilizar funciones de agregación.</p>
+<p><strong>Enunciado.</strong> Un entero positivo es perfecto cuando equivale a la suma de sus divisores positivos propios, es decir, los menores que él. Diseñar <code>sumar_divisores_propios(numero)</code> y <code>es_perfecto(numero)</code>; reutilizar la primera en la segunda. Retornar un entero y un booleano, respectivamente, para entradas válidas. Rechazar valores menores que 1 retornando <code>None</code> en ambas funciones; comprobar el resultado de la primera antes de compararlo. No utilizar funciones de agregación.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1493,8 +1637,8 @@ Promedio: 70.00
 </tr>
 <tr>
 <td>0</td>
-<td align="right">—</td>
-<td><code>ValueError</code></td>
+<td align="right"><code>None</code></td>
+<td><code>None</code></td>
 </tr>
 </tbody></table></div>
 <h4>3.12 · Autónomo · Máximo común divisor</h4>
@@ -1532,7 +1676,7 @@ Promedio: 70.00
 </tr>
 </tbody></table></div>
 <h4>3.13 · Autónomo · Consumo de energía por tramos</h4>
-<p><strong>Enunciado.</strong> Calcular el importe de un consumo entero no negativo de energía mediante una tarifa progresiva simulada: los primeros 100 kWh a 0.10 por unidad, los siguientes 100 a 0.15 y los que excedan 200 a 0.20. Sumar un cargo fijo de 3.00 incluso cuando el consumo sea cero. Definir <code>costo_consumo(kwh)</code>, <code>total_factura(kwh)</code> y una función de presentación. Rechazar consumos negativos. Aplicar cada tarifa solo a las unidades que pertenecen a su tramo. No redondear resultados intermedios; mostrar el total con dos decimales.</p>
+<p><strong>Enunciado.</strong> Calcular el importe de un consumo entero no negativo de energía mediante una tarifa progresiva simulada: los primeros 100 kWh a 0.10 por unidad, los siguientes 100 a 0.15 y los que excedan 200 a 0.20. Sumar un cargo fijo de 3.00 incluso cuando el consumo sea cero. Definir <code>costo_consumo(kwh)</code>, <code>total_factura(kwh)</code> y una función de presentación. Rechazar consumos negativos retornando <code>None</code> en ambas funciones de cálculo y mostrar <code>Consumo inválido</code> desde la presentación. No sumar el cargo fijo si el costo variable es <code>None</code>. Aplicar cada tarifa solo a las unidades que pertenecen a su tramo. No redondear resultados intermedios; mostrar el total con dos decimales.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1568,8 +1712,8 @@ Promedio: 70.00
 </tr>
 <tr>
 <td align="right">-1</td>
-<td align="right"><code>ValueError</code></td>
-<td align="right">—</td>
+<td align="right"><code>None</code></td>
+<td align="right">Consumo inválido</td>
 </tr>
 </tbody></table></div>
 <h4>3.14 · Autónomo · Control de calidad de lotes</h4>
@@ -1690,7 +1834,7 @@ Promedio: 70.00
 <tr>
 <td><code>contar_primos(inicio, fin)</code></td>
 <td>Dos enteros</td>
-<td>Retornar la cantidad de primos del intervalo inclusivo. Lanzar <code>ValueError(&quot;Intervalo inválido&quot;)</code> si <code>inicio &gt; fin</code>.</td>
+<td>Retornar la cantidad de primos del intervalo inclusivo. Retornar <code>None</code> si <code>inicio &gt; fin</code>.</td>
 </tr>
 <tr>
 <td><code>mostrar_resultado(cantidad)</code></td>
@@ -1698,7 +1842,7 @@ Promedio: 70.00
 <td>Mostrar <code>Cantidad de primos: N</code>; retornar <code>None</code>.</td>
 </tr>
 </tbody></table></div>
-<p>Leer dos enteros, uno por línea. Presuponer formato entero correcto. Invocar la función de conteo, presentar su resultado mediante la función correspondiente y gestionar un intervalo invertido mostrando únicamente <code>Intervalo inválido</code>. No volver a solicitar datos.</p>
+<p>Leer dos enteros, uno por línea. Presuponer formato entero correcto. Invocar la función de conteo, presentar su resultado mediante la función correspondiente y comprobar si el retorno es <code>None</code> y, en ese caso, mostrar únicamente <code>Intervalo inválido</code>. No volver a solicitar datos.</p>
 <h3>Restricciones de implementación</h3>
 <ul>
 <li>Resolver en Python, de acuerdo con el lenguaje de este material. La versión Java del tema, si corresponde, constituye una alternativa independiente.</li>
@@ -1707,6 +1851,7 @@ Promedio: 70.00
 <li>Reutilizar <code>es_primo</code> desde <code>contar_primos</code>; no duplicar la regla de primalidad.</li>
 <li>No utilizar listas, matrices, diccionarios, recursividad ni bibliotecas que resuelvan directamente la primalidad.</li>
 <li>No utilizar variables globales modificables ni efectuar lecturas o impresiones dentro de las funciones de cálculo.</li>
+<li>Si el conteo retorna <code>None</code>, mostrar <code>Intervalo inválido</code> desde el código principal y no invocar <code>mostrar_resultado</code>.</li>
 <li>Comprobar el intervalo antes de recorrerlo y no tratar como inválidos sus extremos negativos cuando estén ordenados.</li>
 </ul>
 <h3>Casos de aceptación</h3>
@@ -1735,7 +1880,7 @@ Promedio: 70.00
 </tr>
 <tr>
 <td>10, 2</td>
-<td><code>ValueError</code></td>
+<td><code>None</code></td>
 <td>Intervalo inválido</td>
 </tr>
 <tr>
@@ -1796,7 +1941,7 @@ python3 solucion.py
 <li>Un contrato especifica entradas, precondiciones, resultados, efectos y tratamiento de incumplimientos. Las anotaciones de tipos no validan automáticamente.</li>
 <li>Los ciclos acumuladores suelen retornar después de finalizar; las búsquedas pueden retornar anticipadamente cuando existe evidencia suficiente.</li>
 <li>Separar cálculo, validación, coordinación y presentación según las responsabilidades del problema.</li>
-<li>Comprobar casos normales, fronteras, errores y llamadas repetidas. Utilizar excepciones para validaciones obligatorias y <code>assert</code> para comprobaciones docentes.</li>
+<li>Comprobar casos normales, fronteras, errores y llamadas repetidas. Utilizar condiciones para validar dominios y comparar resultados esperados. Retornar <code>None</code> ante un cálculo inválido cuando el contrato lo indique.</li>
 </ul>
 <p><a id="referencias"></a></p>
 <h2>Referencias técnicas</h2>
@@ -1807,7 +1952,6 @@ python3 solucion.py
 <li><a href="https://docs.python.org/3.14/tutorial/controlflow.html#keyword-arguments">Python: argumentos por nombre</a>.</li>
 <li><a href="https://docs.python.org/3.14/reference/executionmodel.html#naming-and-binding">Python: modelo de ejecución y resolución de nombres</a>.</li>
 <li><a href="https://docs.python.org/3.14/reference/simple_stmts.html#the-return-statement">Python: instrucción return</a>.</li>
-<li><a href="https://docs.python.org/3.14/tutorial/errors.html">Python: errores y excepciones</a>.</li>
 <li><a href="https://docs.python.org/3.14/library/">Python: biblioteca estándar</a>.</li>
 </ul>
 <p><a href="../../3.04-iteracion/python/material.html">Anterior: Iteración</a> · <a href="../../3.06-cadenas/python/material.html">Siguiente: Cadenas</a></p>
