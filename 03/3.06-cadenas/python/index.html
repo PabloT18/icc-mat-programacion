@@ -24,51 +24,1182 @@
 </head><body><a class="skip" href="#contenido">Ir al material</a><main class="page" id="contenido"><nav class="article-nav" aria-label="Recursos del contenido"><a href="../../../index.html" target="_top">Índice del curso</a><a href="../../3.05-funciones/python/index.html">Anterior</a><a href="../../3.07-listas/python/index.html">Siguiente</a></nav><h1>Programación</h1>
 <p><img src="../../../assets/logos/ups-computacion.png" alt="UPS · Carrera de Computación"></p>
 <h2>3.06 · Cadenas y procesamiento de texto · Python</h2>
-<p><strong>Autor:</strong> Ing. Pablo Torres, Mgtr.<br><strong>Unidad 3:</strong> Lenguaje de Programación  </p>
-<p> <a href="../../3.05-funciones/python/material.html">Anterior</a> · <a href="../../3.07-listas/python/material.html">Siguiente</a></p>
-<p><a href="#concepto-1">Conceptos</a> · <a href="#demostracion">Demostración</a> · <a href="#pc">Práctica de clase</a> · <a href="#esencial">Lo esencial</a></p>
-<p><strong>Contexto.</strong> Normalizar nombres y extraer información de mensajes requiere tratar el texto como una secuencia. Definir qué cuenta como letra, vocal o palabra evita que dos programas aparentemente correctos resuelvan problemas diferentes.</p>
-<p><strong>Prerrequisitos.</strong> Funciones, ciclos y decisiones.</p>
+<p><strong>Universidad Politécnica Salesiana</strong> · Ingeniería en Ciencias de la Computación · Cuenca<br><strong>Unidad 3:</strong> Lenguaje de Programación<br><strong>Docente:</strong> Ing. Pablo Torres, Mgtr.<br><strong>Contacto:</strong> <a href="mailto:ptorresp@ups.edu.ec">ptorresp@ups.edu.ec</a></p>
+<ul>
+<li><a href="#concepto-1">Conceptos</a></li>
+<li><a href="#demostracion">Demostraciones</a></li>
+<li><a href="#ejercicios">Ejercicios</a></li>
+<li><a href="#pc">Práctica de clase</a></li>
+<li><a href="#esencial">Lo esencial</a></li>
+</ul>
+<p><a id="descripcion"></a></p>
+<h2>Descripción general</h2>
+<p>Los programas no procesan únicamente cantidades numéricas. Los nombres, mensajes, identificadores, direcciones y códigos ingresados mediante el teclado también contienen información que necesita ser examinada, transformada y validada. Una cadena permite representar estos datos como una secuencia ordenada de elementos de texto.</p>
+<p>Por ejemplo, un sistema de registro puede recibir <code>&quot;  ab123  &quot;</code> como código. Antes de aceptar el dato, necesita eliminar los espacios externos, comprobar la longitud, distinguir letras de dígitos y generar una representación uniforme. Cada operación responde a una regla diferente: normalizar no equivale a validar, y localizar un fragmento no demuestra que todo el texto tenga un formato correcto.</p>
+<p>Este tema integra las decisiones, los ciclos y las funciones estudiados anteriormente para construir algoritmos de procesamiento de texto. La finalidad es comprender cómo recorrer una secuencia, acceder a sus posiciones, reconocer patrones sencillos y producir nuevos valores sin modificar el original. Estas capacidades constituyen una base para el procesamiento de registros, listas y archivos.</p>
+<p><strong>Prerrequisitos:</strong> variables, tipos de datos, operadores, conversiones, entrada y salida, f-strings, condiciones, operadores lógicos, ciclos <code>for</code> y <code>while</code>, contadores, acumuladores, funciones, parámetros, retorno y contratos. No se requieren listas como estructura de trabajo, diccionarios, matrices, expresiones regulares ni archivos. <code>split()</code> introduce de manera limitada una colección de fragmentos, cuyo estudio formal corresponde al tema siguiente. Implementar las validaciones mediante condiciones, indicadores booleanos, mensajes y retornos anticipados, sin lanzamiento ni manejo de excepciones.</p>
+<h3>Objetivos de aprendizaje</h3>
+<ul>
+<li>Representar cadenas y distinguir texto de valores numéricos.</li>
+<li>Interpretar longitud, índices positivos y negativos, cortes e inmutabilidad.</li>
+<li>Recorrer cadenas y construir resultados mediante contadores y acumuladores.</li>
+<li>Seleccionar métodos de búsqueda, clasificación, sustitución y normalización.</li>
+<li>Diferenciar caracteres ASCII, puntos de código Unicode y unidades visuales.</li>
+<li>Diseñar funciones de transformación y validación con contratos explícitos.</li>
+<li>Comprobar entradas vacías, límites de longitud y formatos inválidos.</li>
+</ul>
+<h2>Índice</h2>
+<ul>
+<li><a href="#descripcion">Descripción general</a></li>
+<li><a href="#conceptos">1. Conceptos y ejemplos</a><ul>
+<li><a href="#concepto-1">1.1 Representación de cadenas y secuencias</a></li>
+<li><a href="#indices">1.2 Longitud e indexación</a></li>
+<li><a href="#cortes">1.3 Segmentación mediante slicing</a></li>
+<li><a href="#inmutabilidad">1.4 Inmutabilidad, concatenación y repetición</a></li>
+<li><a href="#busqueda">1.5 Comparación y búsqueda</a></li>
+<li><a href="#concepto-2">1.6 Normalización y sustitución</a></li>
+<li><a href="#unicode">1.7 ASCII, Unicode y clasificación</a></li>
+<li><a href="#concepto-3">1.8 Recorrido y conteo</a></li>
+<li><a href="#construccion">1.9 Construcción de cadenas y procesamiento por estados</a></li>
+<li><a href="#concepto-4">1.10 Separación y unión</a></li>
+<li><a href="#contratos">1.11 Contratos de formato y validación</a></li>
+<li><a href="#conversiones">1.12 Conversiones y validación de entradas numéricas</a></li>
+<li><a href="#errores">1.13 Errores frecuentes y buenas prácticas</a></li>
+<li><a href="#sintesis">Síntesis visual</a></li>
+</ul>
+</li>
+<li><a href="#demostracion">2. Demostraciones guiadas</a><ul>
+<li><a href="#demo-1">2.1 Normalizar un nombre y contar vocales</a></li>
+<li><a href="#demo-2">2.2 Procesar un mensaje de registro</a></li>
+</ul>
+</li>
+<li><a href="#ejercicios">3. Ejercicios prácticos</a></li>
+<li><a href="#pc">4. PC3.06 · Práctica de clase</a></li>
+<li><a href="#esencial">Lo esencial</a></li>
+<li><a href="#referencias">Referencias técnicas</a></li>
+</ul>
+<p><a id="conceptos"></a>
+<a id="concepto-1"></a></p>
 <h2>1. Conceptos y ejemplos</h2>
-<p><a id="concepto-1"></a></p>
-<h3>1.1. Secuencias e inmutabilidad</h3>
-<p>Una cadena es una secuencia de elementos de texto. Su longitud, índices y reglas de comparación dependen del lenguaje. Las cadenas son inmutables: una transformación produce otro valor. Definir si espacios, tildes y mayúsculas son significativos. Un carácter visible puede requerir varios puntos de código, por lo que “cantidad de letras” no siempre coincide con una longitud técnica.</p>
-<p><strong>Aplicar en Python.</strong> Los índices de str seleccionan puntos de código Unicode. len cuenta esos puntos de código, no grafemas visibles. Usar texto[0] solo cuando no esté vacío. Un índice negativo cuenta desde el final. Asignar texto[0] = &quot;A&quot; produce TypeError.</p>
+<h3>1.1 Representación de cadenas y secuencias</h3>
+<h4>Definición y propósito</h4>
+<p>Una cadena de caracteres es una secuencia ordenada de texto. En Python se representa mediante el tipo <code>str</code>. Cada elemento ocupa una posición y puede examinarse individualmente, independientemente de que forme parte de una palabra, un número escrito o un signo de puntuación.</p>
+<p>Una secuencia se caracteriza por conservar el orden de sus elementos. Por ello, <code>&quot;abc&quot;</code> y <code>&quot;cba&quot;</code> son cadenas diferentes, aunque contienen los mismos caracteres. También admite elementos repetidos y puede estar vacía.</p>
+<p>Una analogía útil es una fila de casillas numeradas: cada casilla contiene un elemento de texto y su posición permite localizarlo. A diferencia de una fila de casillas editables, una cadena de Python no permite reemplazar directamente el contenido de una posición.</p>
+<h4>Literales y creación</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;Cuenca&quot;</code></td>
+<td>Literal delimitado por comillas dobles</td>
+</tr>
+<tr>
+<td><code>&#39;Cuenca&#39;</code></td>
+<td>Literal delimitado por comillas simples</td>
+</tr>
+<tr>
+<td><code>&quot;&quot;</code></td>
+<td>Cadena vacía</td>
+</tr>
+<tr>
+<td><code>&quot; &quot;</code></td>
+<td>Cadena con un espacio</td>
+</tr>
+<tr>
+<td><code>str(123)</code></td>
+<td>Conversión del entero a texto</td>
+</tr>
+<tr>
+<td><code>input()</code></td>
+<td>Lectura de una línea como texto</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-python">ciudad = &quot;Cuenca&quot;
+codigo = &quot;00123&quot;
+numero = 123
+print(type(codigo).__name__)
+print(codigo, numero)
+print(codigo == str(numero))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">str
+00123 123
+False
+</code></pre>
+<p>El código conserva sus ceros iniciales porque representa un identificador, no una cantidad. Convertirlo a entero eliminaría esa información. Python no tiene un tipo independiente <code>char</code>: un elemento obtenido mediante indexación es también una cadena de longitud uno.</p>
+<h4>Secuencias de escape y texto multilínea</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Secuencia</th>
+<th>Representación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>\n</code></td>
+<td>Salto de línea</td>
+</tr>
+<tr>
+<td><code>\t</code></td>
+<td>Tabulación</td>
+</tr>
+<tr>
+<td><code>\\</code></td>
+<td>Barra invertida</td>
+</tr>
+<tr>
+<td><code>\&quot;</code></td>
+<td>Comilla doble dentro de un literal</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-python">mensaje = &quot;Nombre: Ana\nCódigo: A12&quot;
+print(mensaje)
+print(len(&quot;A\nB&quot;))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">Nombre: Ana
+Código: A12
+3
+</code></pre>
+<p>La secuencia escrita <code>\n</code> representa un solo punto de código de salto de línea. Las comillas triples permiten escribir literales distribuidos en varias líneas; los saltos y espacios incluidos forman parte del valor.</p>
+<p><a id="indices"></a></p>
+<h3>1.2 Longitud e indexación</h3>
+<p>La función <code>len()</code> obtiene la cantidad de puntos de código de una cadena. Los índices positivos comienzan en cero y los negativos permiten contar desde el extremo derecho.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Carácter</th>
+<th>C</th>
+<th>u</th>
+<th>e</th>
+<th>n</th>
+<th>c</th>
+<th>a</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Índice positivo</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Índice negativo</td>
+<td>-6</td>
+<td>-5</td>
+<td>-4</td>
+<td>-3</td>
+<td>-2</td>
+<td>-1</td>
+</tr>
+</tbody></table></div>
+<p>Para una cadena no vacía de longitud <code>n</code>, los índices válidos abarcan desde <code>0</code> hasta <code>n - 1</code>, o desde <code>-n</code> hasta <code>-1</code>. El índice <code>n</code> no existe.</p>
 <pre><code class="language-python">texto = &quot;Cuenca&quot;
-print(len(texto), texto[0], texto[-1])
+print(len(texto))
+print(texto[0], texto[2], texto[-1])
+print(texto[len(texto) - 1])
 </code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">6
+C e a
+a
+</code></pre>
+<p>Acceder a una posición inexistente produce <code>IndexError</code>. Esto incluye acceder a la primera o última posición de una cadena vacía.</p>
+<pre><code class="language-python">def mostrar_extremos(texto):
+    if len(texto) == 0:
+        print(&quot;Cadena vacía&quot;)
+        return
+    print(texto[0], texto[-1])
+
+mostrar_extremos(&quot;&quot;)
+mostrar_extremos(&quot;A&quot;)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">Cadena vacía
+A A
+</code></pre>
+<p>Una cadena de longitud uno tiene el mismo carácter en ambos extremos. Comprobar la longitud antes de indexar permite tratar ambas fronteras correctamente.</p>
+<p><a id="cortes"></a></p>
+<h3>1.3 Segmentación mediante slicing</h3>
+<h4>Definición y sintaxis</h4>
+<p>Un corte permite extraer una subsecuencia sin recorrer explícitamente cada posición. La sintaxis conceptual es <code>texto[inicio:fin:paso]</code>. El límite inicial se incluye y el final se excluye. El paso determina la separación y dirección de los índices seleccionados.</p>
+<pre><code class="language-python">texto = &quot;ABCDEFG&quot;
+print(texto[1:4])
+print(texto[:3])
+print(texto[4:])
+print(texto[::2])
+print(texto[::-1])
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">BCD
+ABC
+EFG
+ACEG
+GFEDCBA
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Interpretación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>texto[:3]</code></td>
+<td>Desde el inicio hasta antes del índice 3</td>
+</tr>
+<tr>
+<td><code>texto[-3:]</code></td>
+<td>Últimos tres elementos, o todos si hay menos</td>
+</tr>
+<tr>
+<td><code>texto[:]</code></td>
+<td>Valor completo</td>
+</tr>
+<tr>
+<td><code>texto[2:2]</code></td>
+<td>Cadena vacía</td>
+</tr>
+<tr>
+<td><code>texto[100:]</code></td>
+<td>Cadena vacía si la longitud no alcanza ese índice</td>
+</tr>
+<tr>
+<td><code>texto[::-1]</code></td>
+<td>Recorrido inverso</td>
+</tr>
+</tbody></table></div>
+<p>A diferencia de la indexación directa, los cortes ajustan los límites que exceden la longitud. Un paso igual a cero produce <code>ValueError</code>. Con un paso negativo, los valores predeterminados de inicio y fin corresponden al recorrido desde la derecha hacia la izquierda.</p>
+<h4>Ejemplo aplicado: extraer componentes de un código</h4>
+<pre><code class="language-python">def mostrar_componentes(codigo):
+    if len(codigo) != 7:
+        print(&quot;Longitud inválida&quot;)
+        return
+    print(f&quot;Prefijo: {codigo[:3]}&quot;)
+    print(f&quot;Número: {codigo[3:]}&quot;)
+
+mostrar_componentes(&quot;EST0042&quot;)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">Prefijo: EST
+Número: 0042
+</code></pre>
+<p>La comprobación de longitud protege el contrato estructural, pero no garantiza que el prefijo contenga letras o el sufijo dígitos. Esa validación requiere reglas adicionales.</p>
+<p><a id="inmutabilidad"></a></p>
+<h3>1.4 Inmutabilidad, concatenación y repetición</h3>
+<p>Una cadena es inmutable: después de crear su valor, no es posible modificar sus elementos directamente. Las transformaciones producen valores de texto; una asignación puede enlazar un nombre al resultado, sin alterar el valor anterior.</p>
+<pre><code class="language-python">original = &quot;casa&quot;
+texto = original
+texto = &quot;C&quot; + texto[1:]
+print(original)
+print(texto)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">casa
+Casa
+</code></pre>
+<p>La expresión <code>original[0] = &quot;C&quot;</code> produciría <code>TypeError</code>. La solución consiste en construir otro valor utilizando el prefijo deseado y el resto de la cadena.</p>
+<h4>Operadores de construcción</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Operación</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>+</code></td>
+<td>Concatenación</td>
+<td><code>&quot;A&quot; + &quot;12&quot;</code> → <code>&quot;A12&quot;</code></td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Repetición</td>
+<td><code>&quot;-&quot; * 5</code> → <code>&quot;-----&quot;</code></td>
+</tr>
+<tr>
+<td><code>+=</code></td>
+<td>Concatenar y reasignar</td>
+<td><code>texto += &quot;!&quot;</code></td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-python">codigo = &quot;EST-&quot; + str(42).zfill(4)
+print(codigo)
+print(&quot;-&quot; * len(codigo))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">EST-0042
+--------
+</code></pre>
+<p><code>zfill(4)</code> completa una cadena numérica con ceros a la izquierda hasta alcanzar al menos cuatro posiciones. La concatenación exige operandos compatibles: <code>&quot;Edad: &quot; + 18</code> genera un error de tipo. Utilizar <code>str(18)</code> o una f-string.</p>
+<p>La concatenación sucesiva resulta adecuada para ejercicios pequeños. En textos extensos puede ocasionar múltiples construcciones y copias; la unión de fragmentos mediante <code>join()</code> constituye una alternativa cuando se dispone de una colección.</p>
+<p><a id="busqueda"></a></p>
+<h3>1.5 Comparación y búsqueda</h3>
+<p>Las cadenas se comparan por su contenido. <code>==</code> exige igualdad completa; <code>in</code> determina si una subcadena aparece dentro de otra. Las comparaciones de orden son lexicográficas según los puntos de código Unicode, no según reglas de ordenamiento lingüístico o valor numérico.</p>
+<pre><code class="language-python">print(&quot;Aula&quot; == &quot;aula&quot;)
+print(&quot;aula&quot; in &quot;aula virtual&quot;)
+print(&quot;20&quot; &lt; &quot;3&quot;)
+print(&quot;&quot; in &quot;abc&quot;)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">False
+True
+True
+True
+</code></pre>
+<p>La cadena vacía es subcadena de cualquier cadena. Cuando un criterio de búsqueda debe ser no vacío, validarlo antes de utilizar <code>in</code>.</p>
+<h4>Métodos de búsqueda</h4>
+<p>Un método es una operación asociada a un objeto. La notación <code>texto.metodo(argumentos)</code> invoca dicha operación sobre el valor referenciado por <code>texto</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fragmento in texto</code></td>
+<td>Booleano de pertenencia</td>
+</tr>
+<tr>
+<td><code>texto.find(fragmento)</code></td>
+<td>Primera posición o <code>-1</code> si no existe</td>
+</tr>
+<tr>
+<td><code>texto.rfind(fragmento)</code></td>
+<td>Última posición o <code>-1</code></td>
+</tr>
+<tr>
+<td><code>texto.index(fragmento)</code></td>
+<td>Primera posición; <code>ValueError</code> si no existe</td>
+</tr>
+<tr>
+<td><code>texto.count(fragmento)</code></td>
+<td>Cantidad de apariciones no superpuestas</td>
+</tr>
+<tr>
+<td><code>texto.startswith(prefijo)</code></td>
+<td>Booleano de coincidencia inicial</td>
+</tr>
+<tr>
+<td><code>texto.endswith(sufijo)</code></td>
+<td>Booleano de coincidencia final</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-python">texto = &quot;A12-A12&quot;
+print(texto.find(&quot;A12&quot;), texto.rfind(&quot;A12&quot;))        # 0 4  
+print(texto.find(&quot;B&quot;))      # -1  
+print(texto.count(&quot;A12&quot;))       # 2  
+print(texto.startswith(&quot;A&quot;), texto.endswith(&quot;12&quot;))      # True True  
+print(&quot;aaaa&quot;.count(&quot;aa&quot;))       # 2  
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">0 4
+-1
+2
+True True
+2
+</code></pre>
+<p>No utilizar <code>if texto.find(fragmento):</code> para comprobar presencia. Una coincidencia en la posición cero se interpreta como falsa y el resultado <code>-1</code> se interpreta como verdadero. Comparar explícitamente con <code>-1</code> o utilizar <code>in</code>.</p>
+<h4>Ejemplo aplicado: identificar una extensión</h4>
+<pre><code class="language-python">archivo = &quot;Informe.PDF&quot;
+print(archivo.lower().endswith(&quot;.pdf&quot;))
+print(&quot;.pdf&quot; in &quot;informe.pdf.exe&quot;)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">True
+True
+</code></pre>
+<p>La segunda operación localiza una subcadena, pero no comprueba el sufijo. Comprobar una extensión tampoco demuestra que el contenido real de un archivo corresponda a ese formato.</p>
 <p><a id="concepto-2"></a></p>
-<h3>1.2. Recorte, búsqueda y normalización</h3>
-<p>Normalizar significa aplicar transformaciones acordadas, no eliminar arbitrariamente información. Quitar espacios externos no quita todos los espacios interiores. Buscar una subcadena puede servir para clasificar, pero no demuestra que un texto cumpla un formato completo. Conservar el original cuando se necesite mostrar exactamente lo recibido.</p>
-<p><strong>Aplicar en Python.</strong> strip elimina espacios en extremos. lower o casefold sirven para comparaciones sin distinguir mayúsculas, con diferencias Unicode. in comprueba pertenencia de una subcadena. El corte [inicio:fin] excluye fin y no modifica el texto.</p>
-<pre><code class="language-python">texto = &quot;  Aula A  &quot;
-limpio = texto.strip().lower()
-print(limpio, &quot;aula&quot; in limpio)
+<h3>1.6 Normalización y sustitución</h3>
+<p>Normalizar consiste en transformar una entrada a una representación acordada. Su finalidad puede ser comparar nombres, unificar códigos o reducir diferencias de escritura que el problema considera irrelevantes. No implica que toda transformación sea apropiada: eliminar espacios internos de un identificador inválido podría aceptar silenciosamente un dato que debía rechazarse.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Comportamiento</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>strip()</code></td>
+<td>Eliminar caracteres de espacio en ambos extremos</td>
+</tr>
+<tr>
+<td><code>lstrip()</code> / <code>rstrip()</code></td>
+<td>Eliminar espacios de un extremo</td>
+</tr>
+<tr>
+<td><code>lower()</code> / <code>upper()</code></td>
+<td>Transformar mayúsculas y minúsculas según Unicode</td>
+</tr>
+<tr>
+<td><code>casefold()</code></td>
+<td>Normalización de caja más agresiva para comparación</td>
+</tr>
+<tr>
+<td><code>capitalize()</code></td>
+<td>Capitalizar el primer carácter y pasar el resto a minúsculas</td>
+</tr>
+<tr>
+<td><code>title()</code></td>
+<td>Aplicar capitalización según reglas de texto de Python</td>
+</tr>
+<tr>
+<td><code>replace(viejo, nuevo)</code></td>
+<td>Sustituir apariciones de una subcadena</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-python">original = &quot;  Aula A  &quot;
+limpio = original.strip().lower()
+print(repr(original))
+print(repr(limpio))
+print(limpio.replace(&quot; &quot;, &quot;-&quot;))
 </code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">&#39;  Aula A  &#39;
+&#39;aula a&#39;
+aula-a
+</code></pre>
+<p><code>repr()</code> permite observar una representación del texto con delimitadores y caracteres escapados; resulta útil para identificar espacios o saltos de línea durante las pruebas. No forma parte del dato original.</p>
+<h4>Ejemplo comparativo de métodos de formato</h4>
+<pre><code class="language-python">texto = &quot;pYTHON y programación&quot;
+print(texto.lower())
+print(texto.upper())
+print(texto.capitalize())
+print(texto.title())
+print(texto.replace(&quot;y&quot;, &quot;con&quot;, 1))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">python y programación
+PYTHON Y PROGRAMACIÓN
+Python y programación
+Python Y Programación
+pYTHON con programación
+</code></pre>
+<p><code>replace()</code> distingue mayúsculas de minúsculas; el tercer argumento limita la cantidad de sustituciones. <code>title()</code> aplica reglas generales de capitalización, no reglas lingüísticas específicas para nombres propios.</p>
+<h4>Recortar no equivale a reemplazar</h4>
+<pre><code class="language-python">texto = &quot;  A  B  &quot;
+print(repr(texto.strip()))
+print(repr(texto.replace(&quot; &quot;, &quot;&quot;)))
+print(repr(&quot;ABBA&quot;.strip(&quot;AB&quot;)))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">&#39;A  B&#39;
+&#39;AB&#39;
+&#39;&#39;
+</code></pre>
+<p>Cuando <code>strip()</code> recibe un argumento, lo interpreta como un conjunto de caracteres individuales que se eliminan repetidamente de los extremos, no como un prefijo o sufijo exacto. Para eliminar un prefijo exacto existe <code>removeprefix()</code>; para un sufijo, <code>removesuffix()</code>.</p>
+<h4>Comparación sin distinguir mayúsculas</h4>
+<pre><code class="language-python">print(&quot;Straße&quot;.lower() == &quot;STRASSE&quot;.lower())
+print(&quot;Straße&quot;.casefold() == &quot;STRASSE&quot;.casefold())
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">False
+True
+</code></pre>
+<p><code>casefold()</code> resulta apropiado para algunas comparaciones Unicode sin distinción de caja. No elimina tildes ni garantiza por sí solo equivalencia entre todas las representaciones Unicode. Transformaciones como <code>upper()</code> pueden cambiar la longitud: <code>&quot;ß&quot;.upper()</code> produce <code>&quot;SS&quot;</code>. Para códigos estrictamente ASCII, validar los caracteres antes de transformar la caja.</p>
+<p><a id="unicode"></a></p>
+<h3>1.7 ASCII, Unicode y clasificación de caracteres</h3>
+<p>ASCII define un repertorio de 128 valores, incluyendo letras inglesas, dígitos, signos y caracteres de control. Unicode permite representar texto de numerosos sistemas de escritura. Python utiliza cadenas Unicode; un punto de código identifica una unidad de ese repertorio, no necesariamente un carácter visual completo.</p>
+<pre><code class="language-python">print(ord(&quot;A&quot;), ord(&quot;a&quot;), ord(&quot;0&quot;))
+print(chr(65))
+print(len(&quot;á&quot;), len(&quot;a\u0301&quot;))
+print(&quot;á&quot; == &quot;a\u0301&quot;)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">65 97 48
+A
+1 2
+False
+</code></pre>
+<p><code>ord()</code> obtiene el valor numérico de un punto de código y exige una cadena de longitud uno. <code>chr()</code> realiza la conversión inversa para un valor Unicode válido. La vocal precompuesta <code>á</code> y la secuencia de una <code>a</code> seguida por un acento combinante pueden verse iguales, pero tienen representaciones diferentes. Un grafema es una unidad visual percibida; <code>len()</code> no cuenta grafemas ni bytes.</p>
+<h4>Métodos de clasificación</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Criterio</th>
+<th>Ejemplo verdadero</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>isalpha()</code></td>
+<td>Todos los elementos son letras según Unicode; cadena no vacía</td>
+<td><code>&quot;ñ&quot;</code></td>
+</tr>
+<tr>
+<td><code>isdecimal()</code></td>
+<td>Todos son dígitos decimales Unicode; no vacía</td>
+<td><code>&quot;٣&quot;</code></td>
+</tr>
+<tr>
+<td><code>isdigit()</code></td>
+<td>Dígitos Unicode, incluyendo algunos superíndices; no vacía</td>
+<td><code>&quot;²&quot;</code></td>
+</tr>
+<tr>
+<td><code>isalnum()</code></td>
+<td>Letras o caracteres numéricos Unicode; no vacía</td>
+<td><code>&quot;á12&quot;</code></td>
+</tr>
+<tr>
+<td><code>isspace()</code></td>
+<td>Todos son caracteres de espacio; no vacía</td>
+<td><code>&quot;\t&quot;</code></td>
+</tr>
+<tr>
+<td><code>isascii()</code></td>
+<td>Todos pertenecen a ASCII; también admite vacío</td>
+<td><code>&quot;A1&quot;</code></td>
+</tr>
+<tr>
+<td><code>isupper()</code> / <code>islower()</code></td>
+<td>Al menos un carácter con caja y todos los que tienen caja en la forma indicada</td>
+<td><code>&quot;A12&quot;</code> / <code>&quot;a12&quot;</code></td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-python">for caracter in &quot;Aá3٣² &quot;:
+    print(repr(caracter), caracter.isalpha(), caracter.isdigit(), caracter.isascii())
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">&#39;A&#39; True False True
+&#39;á&#39; True False False
+&#39;3&#39; False True True
+&#39;٣&#39; False True False
+&#39;²&#39; False True False
+&#39; &#39; False False True
+</code></pre>
+<p><code>isdigit()</code> no significa exclusivamente <code>0</code> a <code>9</code>, ni garantiza que <code>int()</code> acepte todos los caracteres reconocidos. Asimismo, <code>isalnum()</code> no restringe la entrada a ASCII.</p>
+<h4>Predicados explícitos para códigos ASCII</h4>
+<pre><code class="language-python">def es_letra_ascii(caracter):
+    return len(caracter) == 1 and (
+        &quot;A&quot; &lt;= caracter &lt;= &quot;Z&quot; or &quot;a&quot; &lt;= caracter &lt;= &quot;z&quot;
+    )
+
+
+def es_digito_ascii(caracter):
+    return len(caracter) == 1 and &quot;0&quot; &lt;= caracter &lt;= &quot;9&quot;
+
+
+print(es_letra_ascii(&quot;ñ&quot;), es_letra_ascii(&quot;A&quot;))
+print(es_digito_ascii(&quot;٣&quot;), es_digito_ascii(&quot;3&quot;))
+print(es_digito_ascii(&quot;&quot;), es_letra_ascii(&quot;AB&quot;))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">False True
+False True
+False False
+</code></pre>
+<p>El contrato de cada predicado exige exactamente un punto de código. La comprobación de longitud evita aceptar accidentalmente una cadena de varios caracteres mediante una comparación lexicográfica. También es posible utilizar <code>caracter.isascii() and caracter.isalpha()</code> junto con la misma restricción de longitud.</p>
 <p><a id="concepto-3"></a></p>
-<h3>1.3. Recorrido y conteo</h3>
-<p>Procesar texto carácter por carácter permite contar vocales, detectar símbolos o construir una versión transformada. Inicializar un acumulador, evaluar cada elemento y definir qué hacer con los no reconocidos. Si el problema cuenta solo a, e, i, o, u, las vocales acentuadas no se incluyen a menos que el contrato lo indique. Probar cadena vacía y texto compuesto únicamente por separadores.</p>
-<p><strong>Aplicar en Python.</strong> for letra in texto recorre caracteres. Para conservar claridad, empezar con un contador explícito. La concatenación repetida puede ser costosa en textos grandes; reunir partes y unirlas será útil después de listas.</p>
-<pre><code class="language-python">cantidad = 0
-for letra in &quot;Aula&quot;.lower():
-    if letra in &quot;aeiou&quot;:
-        cantidad += 1
-print(cantidad)
+<h3>1.8 Recorrido y conteo</h3>
+<p>Un recorrido procesa sucesivamente los elementos de una secuencia. A diferencia de un corte, permite ejecutar reglas diferentes para cada elemento: incrementar contadores, identificar posiciones o decidir qué fragmentos conservar.</p>
+<h4>Recorrido directo y por índices</h4>
+<pre><code class="language-python">texto = &quot;SOL&quot;
+for caracter in texto:
+    print(caracter)
 </code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">S
+O
+L
+</code></pre>
+<pre><code class="language-python">texto = &quot;SOL&quot;
+for indice in range(len(texto)):
+    print(indice, texto[indice])
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">0 S
+1 O
+2 L
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Estrategia</th>
+<th>Seleccionar cuando</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>for caracter in texto</code></td>
+<td>Solo se necesita el valor de cada elemento</td>
+</tr>
+<tr>
+<td><code>for indice in range(len(texto))</code></td>
+<td>Se necesita la posición, comparar vecinos o recorrer por pasos</td>
+</tr>
+<tr>
+<td><code>while indice &lt; len(texto)</code></td>
+<td>El avance o la terminación dependen de condiciones adicionales</td>
+</tr>
+</tbody></table></div>
+<h4>Recorrido con <code>while</code></h4>
+<pre><code class="language-python">texto = &quot;Python&quot;
+indice = 0
+while indice &lt; len(texto):
+    print(indice, texto[indice])
+    indice += 1
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">0 P
+1 y
+2 t
+3 h
+4 o
+5 n
+</code></pre>
+<p>La condición evita acceder a la posición <code>len(texto)</code>. Actualizar el índice en cada iteración; si se utiliza <code>continue</code>, garantizar que el avance ocurra antes de omitir el resto del cuerpo. Una cadena vacía no ejecuta el ciclo.</p>
+<h4>Conteo condicionado</h4>
+<pre><code class="language-python">def contar_vocales(texto):
+    cantidad = 0
+    for caracter in texto:
+        if caracter in &quot;AEIOUaeiou&quot;:
+            cantidad += 1
+    return cantidad
+
+print(contar_vocales(&quot;Aula&quot;))
+print(contar_vocales(&quot;&quot;))
+print(contar_vocales(&quot;Árbol&quot;))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">3
+0
+1
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Iteración</th>
+<th>Carácter de <code>Aula</code></th>
+<th>¿Vocal ASCII?</th>
+<th>Cantidad antes</th>
+<th>Cantidad después</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>A</td>
+<td>Sí</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>u</td>
+<td>Sí</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>l</td>
+<td>No</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>a</td>
+<td>Sí</td>
+<td>2</td>
+<td>3</td>
+</tr>
+</tbody></table></div>
+<p>El acumulador representa el número de vocales encontradas en el prefijo ya procesado. La cadena vacía no ejecuta el cuerpo y conserva el valor inicial. La vocal <code>Á</code> no cumple el contrato ASCII de este ejemplo.</p>
+<h4>Búsqueda de una primera posición mediante ciclo</h4>
+<pre><code class="language-python">def primer_digito(texto):
+    for indice in range(len(texto)):
+        if &quot;0&quot; &lt;= texto[indice] &lt;= &quot;9&quot;:
+            return indice
+    return -1
+
+print(primer_digito(&quot;AB3C9&quot;))
+print(primer_digito(&quot;ABC&quot;))
+print(primer_digito(&quot;7A&quot;))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">2
+-1
+0
+</code></pre>
+<p>El retorno dentro de la condición finaliza la búsqueda únicamente al encontrar un dígito. Colocar <code>return -1</code> dentro del ciclo impediría examinar los elementos restantes. El valor <code>-1</code> representa ausencia según el contrato; no utilizarlo como índice sin comprobarlo, porque seleccionaría el último carácter.</p>
+<p><a id="construccion"></a></p>
+<h3>1.9 Construcción de cadenas y procesamiento por estados</h3>
+<p>Un acumulador textual comienza normalmente con <code>&quot;&quot;</code> y recibe fragmentos durante el recorrido. Cada actualización conserva o transforma información según la regla establecida.</p>
+<h4>Filtrado y transformación selectiva</h4>
+<pre><code class="language-python">def enmascarar_vocales(texto):
+    resultado = &quot;&quot;
+    for caracter in texto:
+        if caracter in &quot;AEIOUaeiou&quot;:
+            resultado += &quot;*&quot;
+        else:
+            resultado += caracter
+    return resultado
+
+print(enmascarar_vocales(&quot;Sol 12&quot;))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">S*l 12
+</code></pre>
+<p>La transformación añade exactamente un carácter por iteración, por lo que conserva la longitud. Un filtro, en cambio, puede omitir elementos y reducirla. Por ejemplo, al conservar únicamente dígitos, <code>&quot;A12-B3&quot;</code> se convierte en <code>&quot;123&quot;</code>.</p>
+<h4>Inversión mediante acumulador</h4>
+<pre><code class="language-python">def invertir(texto):
+    resultado = &quot;&quot;
+    for caracter in texto:
+        resultado = caracter + resultado
+    return resultado
+
+print(invertir(&quot;sol&quot;))
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>los</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Carácter</th>
+<th>Resultado anterior</th>
+<th>Resultado nuevo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>s</td>
+<td><code>&quot;&quot;</code></td>
+<td><code>&quot;s&quot;</code></td>
+</tr>
+<tr>
+<td>o</td>
+<td><code>&quot;s&quot;</code></td>
+<td><code>&quot;os&quot;</code></td>
+</tr>
+<tr>
+<td>l</td>
+<td><code>&quot;os&quot;</code></td>
+<td><code>&quot;los&quot;</code></td>
+</tr>
+</tbody></table></div>
+<p>Anteponer el elemento invierte el orden; agregarlo al final reconstruye el texto original. Esta inversión opera sobre puntos de código, no sobre grafemas completos.</p>
+<h4>Reconocer transiciones entre palabras</h4>
+<p>Una palabra se define aquí como una secuencia máxima de caracteres que no son espacios según <code>isspace()</code>. La puntuación no separa palabras por sí sola. Contar espacios y sumar uno no funciona para entradas vacías ni separadores consecutivos.</p>
+<pre><code class="language-python">def contar_palabras(texto):
+    cantidad = 0
+    dentro_palabra = False
+    for caracter in texto:
+        if caracter.isspace():
+            dentro_palabra = False
+        elif not dentro_palabra:
+            cantidad += 1
+            dentro_palabra = True
+    return cantidad
+
+print(contar_palabras(&quot;  uno   dos &quot;))
+print(contar_palabras(&quot; \t &quot;))
+print(contar_palabras(&quot;uno,dos&quot;))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">2
+0
+1
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Elemento de <code> a  b</code></th>
+<th>Estado anterior</th>
+<th>Estado nuevo</th>
+<th>Conteo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>espacio</td>
+<td>Fuera</td>
+<td>Fuera</td>
+<td>0</td>
+</tr>
+<tr>
+<td>a</td>
+<td>Fuera</td>
+<td>Dentro</td>
+<td>1</td>
+</tr>
+<tr>
+<td>espacio</td>
+<td>Dentro</td>
+<td>Fuera</td>
+<td>1</td>
+</tr>
+<tr>
+<td>espacio</td>
+<td>Fuera</td>
+<td>Fuera</td>
+<td>1</td>
+</tr>
+<tr>
+<td>b</td>
+<td>Fuera</td>
+<td>Dentro</td>
+<td>2</td>
+</tr>
+</tbody></table></div>
+<p>La variable booleana conserva información de la iteración anterior. El contador aumenta únicamente al entrar en una palabra, no al procesar todos sus caracteres. El mismo patrón permite obtener iniciales, reconocer grupos de dígitos o comprimir separadores.</p>
 <p><a id="concepto-4"></a></p>
-<h3>1.4. Separación, unión y contratos de formato</h3>
-<p>Dividir un texto en palabras y volver a unirlo son operaciones distintas. Definir qué ocurre con separadores repetidos, espacios vacíos y signos. Una salida sin corchetes ni comas debe construirse desde los elementos, no desde la representación de una colección. Estas operaciones preparan el procesamiento de filas y archivos.</p>
-<p><strong>Aplicar en Python.</strong> split sin argumento agrupa espacios consecutivos y omite vacíos en extremos. split(&quot;,&quot;) conserva campos vacíos entre comas. join requiere elementos str. No confundir replace con una modificación del mismo objeto.</p>
-<pre><code class="language-python">print(&quot; | &quot;.join(&quot;rojo azul&quot;.split()))
+<h3>1.10 Separación y unión</h3>
+<p><code>split()</code> divide una cadena en fragmentos y retorna una lista. En este tema se utiliza únicamente como resultado intermedio para operaciones textuales; la administración de listas se desarrolla en 3.07.</p>
+<pre><code class="language-python">print(&quot;  uno   dos\ttres &quot;.split())
+print(&quot;a,,b,&quot;.split(&quot;,&quot;))
+print(&quot;&quot;.split())
+print(&quot;&quot;.split(&quot;,&quot;))
 </code></pre>
-<p>Los bloques breves anteriores ilustran una operación y pueden requerir variables o imports del contexto. Utilizar la demostración siguiente como programa completo.</p>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[&#39;uno&#39;, &#39;dos&#39;, &#39;tres&#39;]
+[&#39;a&#39;, &#39;&#39;, &#39;b&#39;, &#39;&#39;]
+[]
+[&#39;&#39;]
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Separadores consecutivos</th>
+<th>Extremos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>split()</code></td>
+<td>Agrupar espacios consecutivos</td>
+<td>Omitir fragmentos vacíos</td>
+</tr>
+<tr>
+<td><code>split(&quot;,&quot;)</code></td>
+<td>Conservar campos vacíos</td>
+<td>Conservar campos vacíos delimitados</td>
+</tr>
+</tbody></table></div>
+<p>La diferencia es importante al interpretar registros: en <code>&quot;Ana,,Cuenca&quot;</code>, el campo intermedio vacío puede representar un dato faltante y no debe desaparecer accidentalmente. El argumento <code>maxsplit</code> permite limitar la cantidad de divisiones; un separador explícito vacío produce <code>ValueError</code>.</p>
+<h4>Unión mediante <code>join()</code></h4>
+<pre><code class="language-python">texto = &quot;  uno   dos\ttres &quot;
+normalizado = &quot; &quot;.join(texto.split())
+print(normalizado)
+print(&quot; | &quot;.join(&quot;rojo azul&quot;.split()))
+print(&quot;-&quot;.join(&quot;ABC&quot;))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">uno dos tres
+rojo | azul
+A-B-C
+</code></pre>
+<p>El objeto situado antes de <code>.join()</code> determina el separador. Los elementos recibidos deben ser cadenas. Al pasar directamente una cadena, cada uno de sus caracteres se convierte en un elemento de la unión. La representación de una lista mediante <code>print()</code> no es equivalente a construir texto con <code>join()</code>.</p>
+<h4>Selección de alternativas</h4>
+<p>Para comprimir espacios, <code>&quot; &quot;.join(texto.split())</code> expresa directamente la transformación. Para practicar estados y acumuladores, construir la operación mediante un ciclo. La elección depende del propósito del algoritmo y no únicamente de la cantidad de líneas.</p>
+<p><a id="contratos"></a></p>
+<h3>1.11 Contratos de formato y validación</h3>
+<p>Un contrato de texto especifica qué se recibe, qué normalizaciones se admiten, qué caracteres son válidos, qué estructura se exige y qué se retorna. Una entrada puede ser una cadena correctamente representada y, aun así, incumplir el formato del dominio.</p>
+<p>Por ejemplo, un código de registro con dos letras ASCII y tres dígitos exige cinco posiciones exactas. No basta encontrar una letra y un dígito en cualquier posición, porque eso no comprueba el orden.</p>
+<pre><code class="language-python">def validar_referencia(texto):
+    limpio = texto.strip()
+    if len(limpio) != 5:
+        return False
+    for indice in range(len(limpio)):
+        caracter = limpio[indice]
+        if indice &lt; 2:
+            if not (&quot;A&quot; &lt;= caracter &lt;= &quot;Z&quot; or &quot;a&quot; &lt;= caracter &lt;= &quot;z&quot;):
+                return False
+        elif not (&quot;0&quot; &lt;= caracter &lt;= &quot;9&quot;):
+            return False
+    return True
+
+print(validar_referencia(&quot; ab123 &quot;))
+print(validar_referencia(&quot;a123b&quot;))
+print(validar_referencia(&quot;áB123&quot;))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">True
+False
+False
+</code></pre>
+<p>La función distingue posiciones reservadas para letras y dígitos. El retorno <code>False</code> comunica que el texto no cumple la regla, sin especificar el motivo. Cuando el contrato necesita un diagnóstico concreto, separar la comprobación de reglas de la transformación. Una función de diagnóstico puede retornar un mensaje o <code>None</code> cuando no hay error; una función de transformación puede retornar el texto válido o <code>None</code> cuando no es posible producirlo. La presentación interpreta esos resultados.</p>
+<h4>Ejemplo aplicado: diagnóstico y retorno anticipado</h4>
+<p>Validar una etiqueta de uno a seis caracteres ASCII alfanuméricos. Permitir configurar la longitud máxima mediante un parámetro opcional entero positivo. Separar la identificación del incumplimiento, la transformación y la presentación.</p>
+<pre><code class="language-python">def diagnosticar_etiqueta(texto, maximo=6):
+    limpio = texto.strip()
+    if not 1 &lt;= len(limpio) &lt;= maximo:
+        return &quot;Longitud inválida&quot;
+    for caracter in limpio:
+        if not caracter.isascii() or not caracter.isalnum():
+            return &quot;Carácter inválido&quot;
+    return None
+
+
+def normalizar_etiqueta(texto, maximo=6):
+    if diagnosticar_etiqueta(texto, maximo) is not None:
+        return None
+    return texto.strip().upper()
+
+
+def mostrar_etiqueta(texto, maximo=6):
+    resultado = normalizar_etiqueta(texto, maximo)
+    if resultado is None:
+        print(diagnosticar_etiqueta(texto, maximo))
+        return
+    print(resultado)
+
+
+mostrar_etiqueta(&quot; ab12 &quot;)
+mostrar_etiqueta(&quot;a-2&quot;)
+mostrar_etiqueta(&quot;abcdefg&quot;)
+mostrar_etiqueta(&quot;abcdefg&quot;, maximo=8)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">AB12
+Carácter inválido
+Longitud inválida
+ABCDEFG
+</code></pre>
+<p>El retorno dentro del ciclo termina toda la función cuando se detecta un carácter prohibido. Si se utilizara <code>break</code>, sería necesario conservar el diagnóstico en una variable y comprobarla después del ciclo. El retorno final <code>None</code> del diagnóstico solo se alcanza cuando todas las comprobaciones han sido satisfactorias. En la función de presentación, <code>print()</code> seguido de <code>return</code> evita mostrar un resultado inexistente. La función de diagnóstico se vuelve a invocar únicamente en el camino inválido; no se duplican las reglas de validación.</p>
+<h4>Orden de operaciones</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Responsabilidad</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Entrada</td>
+<td>Obtener texto original</td>
+<td><code>input()</code></td>
+</tr>
+<tr>
+<td>Normalización permitida</td>
+<td>Eliminar diferencias irrelevantes</td>
+<td><code>strip()</code></td>
+</tr>
+<tr>
+<td>Validación</td>
+<td>Verificar longitud, repertorio y estructura</td>
+<td>Condiciones y recorridos</td>
+</tr>
+<tr>
+<td>Transformación final</td>
+<td>Producir representación canónica</td>
+<td><code>upper()</code></td>
+</tr>
+<tr>
+<td>Presentación</td>
+<td>Mostrar resultado o error</td>
+<td><code>print()</code></td>
+</tr>
+</tbody></table></div>
+<p>El orden depende del contrato. Para una restricción ASCII, validar antes de convertir a mayúsculas evita que un carácter no admitido se transforme en uno o varios caracteres ASCII aceptables.</p>
+<h4>Pruebas de frontera y prioridad</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Error que permite detectar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cadena vacía o solo espacios</td>
+<td>Acceso fuera de rango y ausencia de contenido</td>
+</tr>
+<tr>
+<td>Longitud mínima y máxima</td>
+<td>Uso incorrecto de <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> o <code>&gt;=</code></td>
+</tr>
+<tr>
+<td>Carácter inválido al inicio o final</td>
+<td>Recorrido incompleto</td>
+</tr>
+<tr>
+<td>Letra con tilde, dígito no ASCII</td>
+<td>Repertorio demasiado permisivo</td>
+</tr>
+<tr>
+<td>Espacio interno</td>
+<td>Normalización que elimina información prohibida</td>
+</tr>
+<tr>
+<td>Varios incumplimientos simultáneos</td>
+<td>Prioridad de errores indefinida</td>
+</tr>
+</tbody></table></div>
+<p>Para contratos de tipo <code>str</code>, una cadena vacía es un valor válido del tipo y puede ser inválida para el dominio. <code>None</code> es otro tipo de valor y no equivale a <code>&quot;&quot;</code>. Las anotaciones de tipo documentan el contrato, pero no realizan validación automática.</p>
+<p><a id="conversiones"></a></p>
+<h3>1.12 Conversiones y validación de entradas numéricas</h3>
+<p><code>input()</code> retorna una cadena, aunque el usuario escriba únicamente dígitos. Convertir cambia el tipo del dato; no equivale a normalizarlo. Un identificador como <code>&quot;0042&quot;</code> debe conservarse como texto cuando los ceros iniciales formen parte de su formato.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Resultado</th>
+<th>Consideración</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>str(42)</code></td>
+<td><code>&quot;42&quot;</code></td>
+<td>Representación textual.</td>
+</tr>
+<tr>
+<td><code>int(&quot;0042&quot;)</code></td>
+<td><code>42</code></td>
+<td>Pierde los ceros iniciales.</td>
+</tr>
+<tr>
+<td><code>float(&quot;12.5&quot;)</code></td>
+<td><code>12.5</code></td>
+<td>Admite formato decimal con punto.</td>
+</tr>
+<tr>
+<td><code>&quot;12&quot; + &quot;3&quot;</code></td>
+<td><code>&quot;123&quot;</code></td>
+<td>Concatenación, no suma.</td>
+</tr>
+<tr>
+<td><code>int(&quot;12&quot;) + int(&quot;3&quot;)</code></td>
+<td><code>15</code></td>
+<td>Suma numérica.</td>
+</tr>
+</tbody></table></div>
+<h4>Ejemplo: leer una edad dentro de un intervalo configurable</h4>
+<p>Definir un formato de uno a tres dígitos ASCII después del recorte. Admitir ceros iniciales. Validar el formato antes de convertir y comprobar el dominio después de convertir. Los límites son enteros no negativos y ordenados.</p>
+<pre><code class="language-python">def convertir_edad(texto, minimo=0, maximo=120):
+    limpio = texto.strip()
+    if not 1 &lt;= len(limpio) &lt;= 3:
+        return None
+    if not limpio.isascii() or not limpio.isdecimal():
+        return None
+    edad = int(limpio)
+    if not minimo &lt;= edad &lt;= maximo:
+        return None
+    return edad
+
+
+def mostrar_edad(texto, minimo=0, maximo=120):
+    edad = convertir_edad(texto, minimo, maximo)
+    if edad is None:
+        print(&quot;Edad inválida&quot;)
+        return
+    print(f&quot;Edad: {edad}&quot;)
+
+
+mostrar_edad(&quot; 019 &quot;)
+mostrar_edad(&quot;0&quot;)
+mostrar_edad(&quot;²&quot;)
+mostrar_edad(&quot;17&quot;, minimo=18)
+mostrar_edad(&quot;65&quot;, maximo=65)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">Edad: 19
+Edad: 0
+Edad inválida
+Edad inválida
+Edad: 65
+</code></pre>
+<p>El parámetro <code>texto</code> es obligatorio; <code>minimo</code> y <code>maximo</code> son opcionales. La comprobación <code>is None</code> conserva el cero como resultado válido. No utilizar solamente <code>isdigit()</code> antes de convertir: algunos caracteres reconocidos por ese método, como <code>²</code>, no son dígitos decimales convertibles. El límite de tres posiciones también evita conversiones de entradas excesivamente largas en este contrato.</p>
+<p>El formato de este ejemplo no admite signos, puntos ni notación científica. Para otros dominios, establecer reglas específicas antes de efectuar la conversión.</p>
+<p><a id="errores"></a></p>
+<h3>1.13 Errores frecuentes y buenas prácticas</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Causa</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>texto[len(texto)]</code></td>
+<td>El índice final válido es longitud menos uno</td>
+<td>Comprobar longitud y utilizar <code>texto[-1]</code></td>
+</tr>
+<tr>
+<td><code>texto[0] = &quot;A&quot;</code></td>
+<td><code>str</code> es inmutable</td>
+<td>Construir otra cadena</td>
+</tr>
+<tr>
+<td><code>texto.strip()</code> sin conservar el resultado</td>
+<td>No modifica el valor original</td>
+<td>Asignar <code>texto = texto.strip()</code></td>
+</tr>
+<tr>
+<td><code>if texto.find(&quot;A&quot;):</code></td>
+<td>Confundir posición con booleano</td>
+<td>Utilizar <code>&quot;A&quot; in texto</code></td>
+</tr>
+<tr>
+<td><code>texto.isdigit()</code> como prueba ASCII</td>
+<td>Acepta dígitos Unicode adicionales</td>
+<td>Verificar el repertorio ASCII</td>
+</tr>
+<tr>
+<td><code>texto.count(&quot; &quot;) + 1</code> para palabras</td>
+<td>Supone un único espacio entre palabras</td>
+<td>Procesar transiciones o utilizar <code>split()</code></td>
+</tr>
+<tr>
+<td><code>return False</code> dentro de un recorrido antes de examinar todos los datos</td>
+<td>Terminar la función prematuramente</td>
+<td>Retornar en el punto que corresponda a la regla</td>
+</tr>
+<tr>
+<td><code>texto.replace(&quot; &quot;, &quot;&quot;)</code> para validar un código</td>
+<td>Elimina espacios internos prohibidos</td>
+<td>Recortar extremos y rechazar espacios internos</td>
+</tr>
+<tr>
+<td><code>&quot;A&quot; + 12</code></td>
+<td>Tipos incompatibles para concatenación</td>
+<td>Convertir o utilizar f-string</td>
+</tr>
+<tr>
+<td><code>texto.upper()</code> antes de validar ASCII</td>
+<td>Puede transformar caracteres no admitidos</td>
+<td>Validar primero el repertorio</td>
+</tr>
+</tbody></table></div>
+<p>Separar las funciones de cálculo, validación y presentación. Utilizar nombres que expresen el contrato, conservar el original cuando se requiera trazabilidad y evitar normalizaciones no solicitadas. Comprobar los valores retornados por las operaciones de búsqueda antes de emplearlos como índices. Elegir un método incorporado cuando resuelva exactamente el contrato; utilizar ciclos explícitos cuando el objetivo académico sea desarrollar el algoritmo.</p>
+<p><a id="sintesis"></a></p>
 <h3>Síntesis visual</h3>
 <p><img src="../assets/infografia.svg" alt="Infografía técnica del tema"></p>
+<pre><code class="language-text">Texto original
+     |
+     v
+Normalización permitida
+     |
+     v
+Longitud y repertorio ---- inválido ---&gt; Diagnóstico
+     |
+     v
+Recorrido / búsqueda / transformación
+     |
+     v
+Resultado retornado
+     |
+     v
+Presentación
+</code></pre>
+<p>El esquema representa responsabilidades posibles, no una secuencia obligatoria para todo procesamiento. Por ejemplo, un contador puede operar directamente sobre el texto original si así lo requiere su contrato.</p>
 <p><a id="demostracion"></a></p>
-<h2>2. Demostración guiada</h2>
-<p><strong>Problema.</strong> Quitar espacios externos del nombre Cuenca y contar sus vocales ASCII sin distinguir mayúsculas.</p>
-<p><strong>Contrato de esta demostración.</strong> Recibir una cadena no nula. Contar únicamente a, e, i, o, u después de normalizar mayúsculas. Retornar cero para la cadena vacía. No contar vocales con tilde en este contrato. Mostrar nombre normalizado y conteo.</p>
-<p><strong>Fuente:</strong> <a href="ejemplos/demo.py">ejemplos/demo.py</a>.</p>
+<h2>2. Demostraciones guiadas</h2>
+<p><a id="demo-1"></a></p>
+<h3>2.1 Normalizar un nombre y contar vocales</h3>
+<h4>Problema y contrato</h4>
+<p>Procesar un nombre recibido como cadena. Eliminar espacios externos mediante <code>strip()</code>, conservar su escritura interior y contar las vocales ASCII sin distinguir mayúsculas. No incluir vocales acentuadas. Retornar cero para el texto vacío. Separar el cálculo de la presentación.</p>
+<h4>Análisis</h4>
+<p>La normalización elimina únicamente los separadores externos. El conteo requiere examinar cada carácter, determinar si pertenece al conjunto de vocales y actualizar un acumulador. No es necesario guardar los caracteres encontrados ni convertir el nombre completo a otra caja.</p>
+<p><strong>Fuente original:</strong> <a href="ejemplos/demo.py">ejemplos/demo.py</a>. El bloque siguiente conserva el comportamiento de la demostración original.</p>
 <!-- example: demo.py -->
 <pre><code class="language-python">def contar_vocales(texto):
     cantidad = 0
@@ -81,134 +1212,1007 @@ nombre = &quot;  Cuenca  &quot;.strip()
 print(nombre)
 print(f&quot;Vocales: {contar_vocales(nombre)}&quot;)
 </code></pre>
-<h3>Ejecutar</h3>
-<p>Abrir una terminal dentro de <code>03/3.06-cadenas/python/ejemplos/</code> y ejecutar:</p>
-<pre><code class="language-bash">python3 demo.py
-</code></pre>
-<p>En Windows, usar <code>py</code> en lugar de <code>python3</code> si esa es la instalación disponible. Comprobar primero su versión.</p>
-<h3>Salida esperada</h3>
+<h4>Interpretación</h4>
+<p><code>strip()</code> retorna <code>Cuenca</code>, sin alterar los espacios internos que pudieran existir. Dentro de <code>contar_vocales</code>, el ciclo examina <code>cuenca</code>. Las letras <code>u</code>, <code>e</code> y <code>a</code> incrementan el contador, mientras que las consonantes no lo modifican. El <code>return</code> situado fuera del ciclo entrega el resultado acumulado.</p>
+<p>La conversión <code>lower()</code> aplica reglas Unicode. Para exigir estrictamente que cada punto de código original sea una vocal ASCII, utilizar la comparación directa con <code>&quot;AEIOUaeiou&quot;</code> presentada en 1.8; así se evita depender de transformaciones Unicode que pueden expandir caracteres. En esta demostración se conserva la regla original de contar después de convertir a minúsculas.</p>
+<p><strong>Salida esperada:</strong></p>
 <pre><code class="language-text">Cuenca
 Vocales: 3
 </code></pre>
-<p><strong>Interpretación.</strong> Seguir las asignaciones y los bloques en orden, identificar qué instrucción produce cada línea y contrastar con el contrato. Modificar un dato por vez y anticipar el resultado antes de ejecutar. La salida de referencia es una expectativa; el registro de verificaciones indica qué ejecuciones se realizaron.</p>
-<p><a id="ejercicios"></a></p>
-<h3>Ejercicios prácticos progresivos</h3>
-<p>Resolver los siguientes ejercicios en orden. Entregar enunciado, fuente y resultado propio. Los casos mostrados permiten comprobar el contrato y no sustituyen una prueba adicional de frontera.</p>
-<h4>Ejercicio 01. Longitud y extremos</h4>
-<p>Para “Cuenca” mostrar longitud, primer y último carácter. Definir cómo evitar acceso a extremos de cadena vacía.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">6 C a
-</code></pre>
-<h4>Ejercicio 02. Normalización básica</h4>
-<p>Quitar espacios externos de “  Aula  ” y convertir a mayúsculas.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">AULA
-</code></pre>
-<h4>Ejercicio 03. Conteo de vocales</h4>
-<p>Contar vocales aeiou sin distinguir mayúsculas en “Educacion”.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">5
-</code></pre>
-<h4>Ejercicio 04. Conteo de dígitos ASCII</h4>
-<p>Contar caracteres 0 a 9 en “A2B45”. No aceptar dígitos de otros alfabetos.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">3
-</code></pre>
-<h4>Ejercicio 05. Inversión</h4>
-<p>Invertir “sol” mediante recorrido, sin slicing inverso.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">los
-</code></pre>
-<h4>Ejercicio 06. Palíndromo</h4>
-<p>Comprobar “Anita lava la tina” ignorando espacios ASCII y mayúsculas. No eliminar otros símbolos.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">True
-</code></pre>
-<h4>Ejercicio 07. Comprimir espacios</h4>
-<p>Convertir “  uno   dos  tres ” en “uno dos tres”.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">uno dos tres
-</code></pre>
-<h4>Ejercicio 08. Máscara selectiva</h4>
-<p>Reemplazar cada vocal ASCII de “programar” por * y conservar los demás caracteres.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">pr*gr*m*r
-</code></pre>
-<h4>Ejercicio 09. Iniciales</h4>
-<p>Obtener iniciales en mayúsculas de “  ana maria torres ”, ignorando espacios repetidos.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">AMT
-</code></pre>
-<h4>Ejercicio 10. Contraseña básica</h4>
-<p>Validar longitud mínima de ocho, al menos una mayúscula ASCII, una minúscula ASCII y un dígito. Rechazar espacios. Probar “Clave123”. No presentar estas reglas como una política de seguridad completa.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">True
-</code></pre>
-<p><a id="pc"></a></p>
-<h2>3. PC3.06 · Práctica de clase</h2>
-<p>Definir analizar_codigo(texto): quitar espacios externos, aceptar de 3 a 8 caracteres ASCII alfanuméricos y exigir al menos una letra y un dígito. Retornar una versión en mayúsculas cuando sea válido; lanzar un error concreto cuando no lo sea. No aceptar espacios internos, tildes ni símbolos. Separar validación y presentación.</p>
-<h3>Requisitos y restricciones</h3>
-<ul>
-<li>Resolver en una sola versión, Python o Java.</li>
-<li>Mantener nombres y responsabilidades indicados; explicar cualquier adaptación idiomática.</li>
-<li>Aplicar únicamente los conceptos ya introducidos.</li>
-<li>Conservar las entradas cuando el enunciado lo exija.</li>
-<li>Distinguir valores fuera de contrato de errores que el programa debe gestionar.</li>
-</ul>
-<h3>Casos de aceptación de la PC</h3>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>Entrada / escenario</th>
+<th>Entrada original</th>
+<th>Nombre normalizado</th>
+<th align="right">Vocales</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;  Cuenca  &quot;</code></td>
+<td><code>Cuenca</code></td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td><code>&quot;AULA&quot;</code></td>
+<td><code>AULA</code></td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td><code>&quot;Árbol&quot;</code></td>
+<td><code>Árbol</code></td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td><code>&quot;  Ana María  &quot;</code></td>
+<td><code>Ana María</code></td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td><code>&quot;   &quot;</code></td>
+<td><code>&quot;&quot;</code></td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><code>&quot;&quot;</code></td>
+<td><code>&quot;&quot;</code></td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<h4>Ejecución</h4>
+<p>Abrir una terminal en <code>03/3.06-cadenas/python/ejemplos/</code> y ejecutar:</p>
+<pre><code class="language-bash">python3 demo.py
+</code></pre>
+<p>En Windows, utilizar <code>py demo.py</code> si corresponde a la instalación disponible. Comprobar la versión mediante <code>python3 --version</code> o <code>py --version</code>. Contrastar el contenido del archivo asociado con el bloque antes de ejecutar.</p>
+<p><a id="demo-2"></a></p>
+<h3>2.2 Procesar un mensaje de registro</h3>
+<h4>Problema</h4>
+<p>Un sistema recibe mensajes breves de un dispositivo. Generar una versión con espacios uniformes, contar palabras y dígitos ASCII, y determinar la posición de la primera aparición de un dígito en el mensaje normalizado. Presentar el informe sin perder el original.</p>
+<h4>Contrato</h4>
+<ul>
+<li>Recibir una cadena <code>str</code>, posiblemente vacía.</li>
+<li>Considerar separador cualquier carácter reconocido por <code>isspace()</code>.</li>
+<li>Eliminar separadores externos y sustituir cada grupo interno por un espacio ASCII.</li>
+<li>Conservar todos los caracteres que no sean separadores, incluyendo tildes, puntuación y mayúsculas.</li>
+<li>Considerar palabra cada grupo no vacío de caracteres no separadores.</li>
+<li>Contar exclusivamente dígitos <code>0</code> a <code>9</code>.</li>
+<li>Retornar <code>-1</code> cuando no exista un dígito; presentar «Sin dígitos» para esa situación.</li>
+<li>No utilizar listas, <code>split()</code>, <code>join()</code> ni expresiones regulares en esta demostración.</li>
+</ul>
+<h4>Análisis y descomposición</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Entrada</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>normalizar_espacios</code></td>
+<td>Texto original</td>
+<td>Texto uniforme</td>
+</tr>
+<tr>
+<td><code>contar_palabras</code></td>
+<td>Texto normalizado</td>
+<td>Cantidad de palabras</td>
+</tr>
+<tr>
+<td><code>contar_digitos</code></td>
+<td>Texto normalizado</td>
+<td>Cantidad de dígitos ASCII</td>
+</tr>
+<tr>
+<td><code>primer_digito</code></td>
+<td>Texto normalizado</td>
+<td>Índice o <code>-1</code></td>
+</tr>
+<tr>
+<td><code>mostrar_informe</code></td>
+<td>Texto original</td>
+<td>Presentación de los resultados</td>
+</tr>
+</tbody></table></div>
+<p>La normalización utiliza un acumulador textual y un indicador de separador pendiente. No agrega un espacio inmediatamente al encontrar un separador: espera el siguiente carácter no separador. Esto evita introducir espacios al inicio o al final.</p>
+<h4>Implementación completa</h4>
+<pre><code class="language-python">def normalizar_espacios(texto):
+    resultado = &quot;&quot;
+    separador_pendiente = False
+    for caracter in texto:
+        if caracter.isspace():
+            if resultado != &quot;&quot;:
+                separador_pendiente = True
+        else:
+            if separador_pendiente:
+                resultado += &quot; &quot;
+                separador_pendiente = False
+            resultado += caracter
+    return resultado
+
+
+def contar_palabras(texto):
+    # Precondición: texto normalizado por normalizar_espacios.
+    if texto == &quot;&quot;:
+        return 0
+    return texto.count(&quot; &quot;) + 1
+
+
+def contar_digitos(texto):
+    cantidad = 0
+    for caracter in texto:
+        if &quot;0&quot; &lt;= caracter &lt;= &quot;9&quot;:
+            cantidad += 1
+    return cantidad
+
+
+def primer_digito(texto):
+    for indice in range(len(texto)):
+        if &quot;0&quot; &lt;= texto[indice] &lt;= &quot;9&quot;:
+            return indice
+    return -1
+
+
+def mostrar_informe(original):
+    limpio = normalizar_espacios(original)
+    posicion = primer_digito(limpio)
+    print(f&quot;Original: {repr(original)}&quot;)
+    print(f&quot;Normalizado: {repr(limpio)}&quot;)
+    print(f&quot;Palabras: {contar_palabras(limpio)}&quot;)
+    print(f&quot;Dígitos ASCII: {contar_digitos(limpio)}&quot;)
+    if posicion == -1:
+        print(&quot;Sin dígitos&quot;)
+    else:
+        print(f&quot;Primer dígito en índice: {posicion}&quot;)
+
+
+mostrar_informe(&quot;  Sensor   A12\tactivo  &quot;)
+</code></pre>
+<h4>Explicación de la implementación</h4>
+<p><code>normalizar_espacios()</code> conserva el prefijo procesado sin espacios externos. Al encontrar un separador después de contenido, activa <code>separador_pendiente</code>. Los separadores consecutivos no generan nuevas inserciones. Cuando aparece otro carácter, agrega un único espacio antes de incorporarlo. Si la entrada termina con separadores, el indicador puede permanecer activo, pero no se agrega ningún espacio.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Carácter de <code>A  B</code></th>
+<th>Resultado</th>
+<th>Separador pendiente</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>espacio</td>
+<td><code>&quot;&quot;</code></td>
+<td>False</td>
+</tr>
+<tr>
+<td>A</td>
+<td><code>&quot;A&quot;</code></td>
+<td>False</td>
+</tr>
+<tr>
+<td>espacio</td>
+<td><code>&quot;A&quot;</code></td>
+<td>True</td>
+</tr>
+<tr>
+<td>espacio</td>
+<td><code>&quot;A&quot;</code></td>
+<td>True</td>
+</tr>
+<tr>
+<td>B</td>
+<td><code>&quot;A B&quot;</code></td>
+<td>False</td>
+</tr>
+<tr>
+<td>espacio</td>
+<td><code>&quot;A B&quot;</code></td>
+<td>True</td>
+</tr>
+</tbody></table></div>
+<p><code>contar_palabras()</code> puede utilizar <code>count(&quot; &quot;) + 1</code> porque recibe exclusivamente texto normalizado y trata el vacío por separado. Sin esa precondición, el cálculo sería incorrecto. <code>contar_digitos()</code> examina cada elemento y evita aceptar dígitos Unicode no ASCII. <code>primer_digito()</code> utiliza índices porque su resultado necesita representar una posición; termina al encontrar la primera coincidencia.</p>
+<p><code>mostrar_informe()</code> compone las funciones y realiza las operaciones de salida. No modifica el original y evita interpretar <code>-1</code> como un índice real. Las posiciones corresponden al texto normalizado, no al original.</p>
+<h4>Salida esperada</h4>
+<pre><code class="language-text">Original: &#39;  Sensor   A12\tactivo  &#39;
+Normalizado: &#39;Sensor A12 activo&#39;
+Palabras: 3
+Dígitos ASCII: 2
+Primer dígito en índice: 8
+</code></pre>
+<h4>Casos de comprobación</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Normalizado</th>
+<th align="right">Palabras</th>
+<th align="right">Dígitos ASCII</th>
+<th align="right">Primer índice</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;  Sensor   A12\tactivo  &quot;</code></td>
+<td><code>Sensor A12 activo</code></td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">8</td>
+</tr>
+<tr>
+<td><code>&quot;&quot;</code></td>
+<td><code>&quot;&quot;</code></td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">-1</td>
+</tr>
+<tr>
+<td><code>&quot; \t &quot;</code></td>
+<td><code>&quot;&quot;</code></td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">-1</td>
+</tr>
+<tr>
+<td><code>&quot;7&quot;</code></td>
+<td><code>7</code></td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><code>&quot;A٣  B2&quot;</code></td>
+<td><code>A٣ B2</code></td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td><code>&quot;uno,dos&quot;</code></td>
+<td><code>uno,dos</code></td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="right">-1</td>
+</tr>
+</tbody></table></div>
+<h4>Ejecución</h4>
+<p>Guardar el bloque completo en un archivo local denominado <code>demo_registro.py</code> y ejecutar <code>python3 demo_registro.py</code> o <code>py demo_registro.py</code> en Windows. Cambiar el argumento de <code>mostrar_informe()</code> para comprobar cada fila. Las secuencias escapadas de las tablas representan los valores reales de Python.</p>
+<p><a id="ejercicios"></a></p>
+<h2>3. Ejercicios prácticos</h2>
+<p>Resolver en orden y entregar enunciado, código fuente y resultados propios. Implementar funciones que retornen valores, salvo cuando se solicite expresamente presentación. Admitir cadenas <code>str</code>; no exigir comprobaciones de tipos adicionales. No utilizar expresiones regulares, diccionarios ni listas como estructuras de trabajo. Utilizar <code>split()</code> y <code>join()</code> únicamente donde se autoricen expresamente. En funciones de cálculo o transformación, retornar <code>None</code> cuando el contrato indique rechazo; comprobar <code>is None</code> antes de usar el resultado. Mostrar los diagnósticos desde el llamador. No confundir <code>None</code> con <code>&quot;&quot;</code>, <code>0</code> o <code>False</code>. Cada fila representa una comprobación independiente; las comillas delimitan cadenas y no forman parte de sus valores. Registrar un caso adicional normal y uno de frontera por ejercicio.</p>
+<h4>3.01 · Longitud y extremos</h4>
+<p><strong>Enunciado.</strong> Definir <code>mostrar_extremos(texto)</code> para mostrar la longitud, el primer y el último carácter, separados por un espacio. Para una cadena vacía, mostrar únicamente <code>Cadena vacía</code>. Conservar los espacios originales.</p>
+<p><strong>Orientación.</strong> Comprobar la longitud antes de acceder a posiciones.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Salida esperada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;Cuenca&quot;</code></td>
+<td><code>6 C a</code></td>
+</tr>
+<tr>
+<td><code>&quot;X&quot;</code></td>
+<td><code>1 X X</code></td>
+</tr>
+<tr>
+<td><code>&quot;&quot;</code></td>
+<td><code>Cadena vacía</code></td>
+</tr>
+</tbody></table></div>
+<h4>3.02 · Normalización básica</h4>
+<p><strong>Enunciado.</strong> Definir <code>normalizar_etiqueta(texto)</code> para eliminar espacios externos y convertir el resultado a mayúsculas. Conservar espacios interiores y signos. Retornar la cadena resultante.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Retorno esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;  Aula  &quot;</code></td>
+<td><code>&quot;AULA&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot; a  b-2 &quot;</code></td>
+<td><code>&quot;A  B-2&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;   &quot;</code></td>
+<td><code>&quot;&quot;</code></td>
+</tr>
+</tbody></table></div>
+<h4>3.03 · Construir un nombre completo</h4>
+<p><strong>Enunciado.</strong> Definir <code>nombre_completo(nombre, apellido, separador=&quot; &quot;)</code> para recortar los extremos de ambos campos y concatenarlos mediante el separador indicado. Retornar <code>None</code> si alguno de los campos queda vacío. Conservar la caja original.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Llamada</th>
+<th>Retorno esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>nombre_completo(&quot; Ana &quot;, &quot;López&quot;)</code></td>
+<td><code>&quot;Ana López&quot;</code></td>
+</tr>
+<tr>
+<td><code>nombre_completo(&quot;Ana&quot;, &quot;López&quot;, &quot;-&quot;)</code></td>
+<td><code>&quot;Ana-López&quot;</code></td>
+</tr>
+<tr>
+<td><code>nombre_completo(&quot;&quot;, &quot;López&quot;)</code></td>
+<td><code>None</code></td>
+</tr>
+</tbody></table></div>
+<h4>3.04 · Sustituir y contar coincidencias</h4>
+<p><strong>Enunciado.</strong> Definir <code>contar_coincidencias(texto, fragmento)</code> y <code>sustituir(texto, fragmento, nuevo, limite=-1)</code>. Utilizar <code>count()</code> y <code>replace()</code>, respectivamente. Contar coincidencias no superpuestas y distinguir mayúsculas. Retornar <code>None</code> si el fragmento es vacío. Admitir <code>-1</code> como sustitución ilimitada o un límite entero no negativo; rechazar otros límites.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Texto, fragmento, nuevo, límite</th>
+<th align="right">Coincidencias</th>
+<th>Retorno de sustitución</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;sol sol&quot;, &quot;sol&quot;, &quot;luna&quot;, 1</code></td>
+<td align="right">2</td>
+<td><code>&quot;luna sol&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;aaaa&quot;, &quot;aa&quot;, &quot;X&quot;, -1</code></td>
+<td align="right">2</td>
+<td><code>&quot;XX&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;ABC&quot;, &quot;a&quot;, &quot;X&quot;, 0</code></td>
+<td align="right">0</td>
+<td><code>&quot;ABC&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;abc&quot;, &quot;&quot;, &quot;X&quot;, -1</code></td>
+<td align="right"><code>None</code></td>
+<td><code>None</code></td>
+</tr>
+</tbody></table></div>
+<h4>3.05 · Extraer segmentos</h4>
+<p><strong>Enunciado.</strong> Definir <code>ocultar_codigo(texto)</code> para conservar los últimos cuatro caracteres y sustituir los anteriores por asteriscos. Si la longitud es menor o igual a cuatro, retornar el texto completo. Utilizar cortes, longitud y repetición.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Retorno esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;AB123456&quot;</code></td>
+<td><code>&quot;****3456&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;12345&quot;</code></td>
+<td><code>&quot;*2345&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;A12&quot;</code></td>
+<td><code>&quot;A12&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;&quot;</code></td>
+<td><code>&quot;&quot;</code></td>
+</tr>
+</tbody></table></div>
+<h4>3.06 · Conteo de vocales</h4>
+<p><strong>Enunciado.</strong> Definir <code>contar_vocales(texto)</code> para contar exclusivamente <code>AEIOUaeiou</code> mediante un ciclo. No incluir vocales acentuadas ni utilizar una suma de llamadas a <code>count()</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th align="right">Retorno esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;Educacion&quot;</code></td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td><code>&quot;ÁÉÍóú&quot;</code></td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><code>&quot;Aula&quot;</code></td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td><code>&quot;&quot;</code></td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<h4>3.07 · Conteo de dígitos ASCII</h4>
+<p><strong>Enunciado.</strong> Definir <code>contar_digitos_ascii(texto)</code> para contar los caracteres de <code>0</code> a <code>9</code> mediante un recorrido. No convertir el texto completo a entero ni admitir otros caracteres numéricos Unicode.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th align="right">Retorno esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;A2B45&quot;</code></td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td><code>&quot;٣²5&quot;</code></td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td><code>&quot;abc&quot;</code></td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><code>&quot;&quot;</code></td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<h4>3.08 · Mostrar posiciones y consonantes</h4>
+<p><strong>Enunciado.</strong> Definir <code>mostrar_posiciones(texto)</code> utilizando <code>for</code> con índices y <code>extraer_consonantes(texto)</code> utilizando <code>while</code>. Para la segunda función, admitir únicamente consonantes del alfabeto ASCII, conservar su caja y orden, y excluir dígitos, símbolos y letras no ASCII.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Posiciones mostradas, separadas por <code>/</code></th>
+<th>Consonantes retornadas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;A2b&quot;</code></td>
+<td><code>0 A / 1 2 / 2 b</code></td>
+<td><code>&quot;b&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;Sol&quot;</code></td>
+<td><code>0 S / 1 o / 2 l</code></td>
+<td><code>&quot;Sl&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;&quot;</code></td>
+<td>Sin líneas</td>
+<td><code>&quot;&quot;</code></td>
+</tr>
+</tbody></table></div>
+<h4>3.09 · Validar una cantidad textual</h4>
+<p><strong>Enunciado.</strong> Definir <code>convertir_cantidad(texto, maximo=9999)</code> para admitir de uno a cuatro dígitos ASCII después de recortar extremos. Retornar el entero si pertenece a [0, maximo], o <code>None</code> en otro caso. Presuponer un máximo entero no negativo. Mostrar el diagnóstico desde el llamador.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Llamada</th>
+<th>Retorno esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>convertir_cantidad(&quot; 0042 &quot;)</code></td>
+<td>42</td>
+</tr>
+<tr>
+<td><code>convertir_cantidad(&quot;0&quot;)</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>convertir_cantidad(&quot;²&quot;)</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>convertir_cantidad(&quot;51&quot;, maximo=50)</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>convertir_cantidad(&quot;-1&quot;)</code></td>
+<td><code>None</code></td>
+</tr>
+</tbody></table></div>
+<h4>3.10 · Cambiar el separador de un registro</h4>
+<p><strong>Enunciado.</strong> Definir <code>cambiar_separador(texto, origen=&quot;,&quot;, destino=&quot;-&quot;)</code> mediante <code>split()</code> y <code>join()</code>. Admitir un separador de origen no vacío y conservar campos vacíos, espacios y orden. Retornar <code>None</code> si el separador de origen está vacío. No interpretar comillas ni escapes de CSV real.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Llamada</th>
+<th>Retorno esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>cambiar_separador(&quot;a,b,c,d&quot;)</code></td>
+<td><code>&quot;a-b-c-d&quot;</code></td>
+</tr>
+<tr>
+<td><code>cambiar_separador(&quot;a,,b,&quot;)</code></td>
+<td><code>&quot;a--b-&quot;</code></td>
+</tr>
+<tr>
+<td><code>cambiar_separador(&quot;a;b&quot;, origen=&quot;;&quot;, destino=&quot;/&quot;)</code></td>
+<td><code>&quot;a/b&quot;</code></td>
+</tr>
+<tr>
+<td><code>cambiar_separador(&quot;abc&quot;, origen=&quot;&quot;)</code></td>
+<td><code>None</code></td>
+</tr>
+</tbody></table></div>
+<h4>3.11 · Inversión mediante recorrido</h4>
+<p><strong>Enunciado.</strong> Definir <code>invertir(texto)</code> para retornar los puntos de código en orden inverso. Conservar mayúsculas, espacios y signos. No utilizar slicing inverso ni <code>reversed()</code>.</p>
+<p><strong>Guía de construcción.</strong> Inicializar un acumulador vacío, recorrer los caracteres, determinar en qué extremo incorporar cada uno y retornar al finalizar el recorrido.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Retorno esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;sol&quot;</code></td>
+<td><code>&quot;los&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;A b!&quot;</code></td>
+<td><code>&quot;!b A&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;X&quot;</code></td>
+<td><code>&quot;X&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;&quot;</code></td>
+<td><code>&quot;&quot;</code></td>
+</tr>
+</tbody></table></div>
+<h4>3.12 · Palíndromo</h4>
+<p><strong>Enunciado.</strong> Definir <code>es_palindromo(texto)</code> para comprobar si el texto se lee igual en ambos sentidos después de eliminar únicamente espacios ASCII y convertir a minúsculas. Conservar tildes, puntuación y otros separadores. Considerar palíndromo el resultado vacío.</p>
+<p><strong>Guía de construcción.</strong> Separar normalización y comparación. Reutilizar una función de inversión o comparar posiciones opuestas.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Retorno esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;Anita lava la tina&quot;</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>&quot;Aba!&quot;</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>&quot;aá&quot;</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>&quot;   &quot;</code></td>
+<td><code>True</code></td>
+</tr>
+</tbody></table></div>
+<h4>3.13 · Comprimir espacios</h4>
+<p><strong>Enunciado.</strong> Definir <code>comprimir_espacios(texto)</code> para eliminar separadores externos y convertir cada grupo interno de espacios Unicode en un único espacio ASCII. Conservar los restantes caracteres.</p>
+<p><strong>Guía de construcción.</strong> Implementar una versión con recorrido y estado. Construir una segunda versión con <code>split()</code> y <code>join()</code> y comparar ambas salidas. Explicar por qué un único <code>replace(&quot;  &quot;, &quot; &quot;)</code> no garantiza resolver grupos de cualquier longitud.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Retorno esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;  uno   dos  tres &quot;</code></td>
+<td><code>&quot;uno dos tres&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;A\t\nB&quot;</code></td>
+<td><code>&quot;A B&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;   &quot;</code></td>
+<td><code>&quot;&quot;</code></td>
+</tr>
+</tbody></table></div>
+<h4>3.14 · Máscara selectiva</h4>
+<p><strong>Enunciado.</strong> Definir <code>enmascarar(texto)</code> para reemplazar cada vocal ASCII por <code>*</code>, conservando el resto de caracteres y su orden. No modificar tildes ni espacios.</p>
+<p><strong>Guía de construcción.</strong> Determinar qué carácter agregar al acumulador en cada iteración. Comprobar que la longitud del resultado coincida con la original.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Retorno esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;programar&quot;</code></td>
+<td><code>&quot;pr*gr*m*r&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;Aé 12&quot;</code></td>
+<td><code>&quot;*é 12&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;xyz&quot;</code></td>
+<td><code>&quot;xyz&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;&quot;</code></td>
+<td><code>&quot;&quot;</code></td>
+</tr>
+</tbody></table></div>
+<h4>3.15 · Iniciales de un nombre</h4>
+<p><strong>Enunciado.</strong> Definir <code>obtener_iniciales(texto)</code> para retornar el primer carácter de cada grupo no vacío separado por espacios Unicode, convertido a mayúsculas. No incluir separadores en el resultado. Presuponer que los nombres contienen letras del alfabeto español y separadores.</p>
+<p><strong>Guía de construcción.</strong> Detectar el inicio de cada palabra mediante un estado booleano. Agregar la inicial únicamente cuando se produzca esa transición. No utilizar listas ni <code>split()</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Retorno esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;  ana maria torres &quot;</code></td>
+<td><code>&quot;AMT&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;élena\tñusta&quot;</code></td>
+<td><code>&quot;ÉÑ&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;Ana&quot;</code></td>
+<td><code>&quot;A&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;  &quot;</code></td>
+<td><code>&quot;&quot;</code></td>
+</tr>
+</tbody></table></div>
+<h4>3.16 · Validación básica de una clave</h4>
+<p><strong>Enunciado.</strong> Definir <code>validar_clave(texto)</code> para retornar un booleano. Exigir al menos ocho puntos de código, una letra mayúscula ASCII, una minúscula ASCII y un dígito ASCII. Rechazar cualquier carácter reconocido por <code>isspace()</code>. Admitir otros símbolos y caracteres Unicode, pero no utilizarlos para satisfacer los tres requisitos ASCII. No recortar la entrada.</p>
+<p>Esta regla es una simulación de validación, no una política completa de seguridad ni una recomendación para almacenar contraseñas.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Retorno esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;Clave123&quot;</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>&quot;clave123&quot;</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>&quot;Clave12&quot;</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>&quot;Clave 123&quot;</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>&quot;Ábcdefg1&quot;</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>&quot;Abcdefg٣&quot;</code></td>
+<td><code>False</code></td>
+</tr>
+</tbody></table></div>
+<h4>3.17 · Grupos de caracteres consecutivos</h4>
+<p><strong>Enunciado.</strong> Definir <code>contar_grupos_digitos(texto)</code> para contar grupos máximos de uno o más dígitos ASCII consecutivos. Una letra, un símbolo, un espacio o un dígito no ASCII interrumpe el grupo. Retornar cero si no existen grupos. Diseñar una estrategia que no requiera almacenar los grupos.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th align="right">Retorno esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;AB12-C003D7&quot;</code></td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td><code>&quot;12345&quot;</code></td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td><code>&quot;1٣2&quot;</code></td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td><code>&quot;ABC&quot;</code></td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><code>&quot;&quot;</code></td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<h4>3.18 · Validar y normalizar una referencia</h4>
+<p><strong>Enunciado.</strong> Definir <code>normalizar_referencia(texto)</code> para aceptar referencias con exactamente dos letras ASCII, un guion y cuatro dígitos ASCII. Eliminar espacios externos, validar todas las posiciones y retornar la referencia en mayúsculas. Retornar <code>None</code> ante cualquier incumplimiento y mostrar <code>Referencia inválida</code> desde el código llamador. Conservar ceros iniciales y no aceptar separadores internos adicionales.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Resultado esperado o diagnóstico mostrado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot; ab-0042 &quot;</code></td>
+<td><code>&quot;AB-0042&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;AZ-0000&quot;</code></td>
+<td><code>&quot;AZ-0000&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;A1-1234&quot;</code></td>
+<td><code>Referencia inválida</code></td>
+</tr>
+<tr>
+<td><code>&quot;AB-12٣4&quot;</code></td>
+<td><code>Referencia inválida</code></td>
+</tr>
+<tr>
+<td><code>&quot;AB-12345&quot;</code></td>
+<td><code>Referencia inválida</code></td>
+</tr>
+</tbody></table></div>
+<h4>3.19 · Comprimir repeticiones consecutivas</h4>
+<p><strong>Enunciado.</strong> Definir <code>comprimir_repeticiones(texto)</code> para representar cada grupo máximo de caracteres iguales mediante el carácter seguido de su cantidad decimal, incluso cuando la cantidad sea uno. Admitir exclusivamente letras ASCII sin distinguirlas como equivalentes por caja: <code>A</code> y <code>a</code> son caracteres diferentes. Retornar vacío para una entrada vacía. Retornar <code>None</code> cuando exista otro carácter y mostrar <code>Carácter inválido</code> desde el código llamador.</p>
+<p>No utilizar listas, diccionarios ni <code>count()</code> para sustituir el procesamiento de grupos consecutivos. Justificar el tratamiento del último grupo.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Resultado esperado o diagnóstico mostrado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;AAAbbC&quot;</code></td>
+<td><code>&quot;A3b2C1&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;AaA&quot;</code></td>
+<td><code>&quot;A1a1A1&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;aaaaaaaaaaaa&quot;</code></td>
+<td><code>&quot;a12&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;&quot;</code></td>
+<td><code>&quot;&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;A2&quot;</code></td>
+<td><code>Carácter inválido</code></td>
+</tr>
+</tbody></table></div>
+<h4>3.20 · Analizar un registro de texto</h4>
+<p><strong>Enunciado.</strong> Procesar un registro con formato <code>NOMBRE;CODIGO</code>, sin utilizar listas ni <code>split()</code>. Exigir exactamente un punto y coma. Recortar espacios externos de ambos campos. El nombre debe contener al menos una letra y admitir únicamente letras Unicode según <code>isalpha()</code> y espacios ASCII interiores. El código debe contener exactamente cuatro dígitos ASCII. Normalizar el nombre comprimiendo los espacios ASCII internos y convirtiéndolo a mayúsculas. Conservar el código como texto.</p>
+<p>Definir funciones independientes para validar el nombre, validar el código y procesar el registro. Retornar <code>NOMBRE | CODIGO</code>. Retornar <code>None</code> si el registro es inválido. Definir una función <code>diagnosticar_registro(texto)</code> que retorne <code>None</code> para registros válidos o el mensaje correspondiente, en orden de prioridad: <code>Separador inválido</code>, <code>Nombre inválido</code>, <code>Código inválido</code>. Mostrar el diagnóstico desde el código llamador cuando el procesamiento retorne <code>None</code>. No eliminar signos para convertir entradas inválidas en válidas.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Resultado esperado o diagnóstico mostrado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot; ana  maría ; 0042 &quot;</code></td>
+<td><code>&quot;ANA MARÍA | 0042&quot;</code></td>
+</tr>
+<tr>
+<td><code>&quot;Ana;1234;&quot;</code></td>
+<td><code>Separador inválido</code></td>
+</tr>
+<tr>
+<td><code>&quot;;1234&quot;</code></td>
+<td><code>Nombre inválido</code></td>
+</tr>
+<tr>
+<td><code>&quot;Ana2;1234&quot;</code></td>
+<td><code>Nombre inválido</code></td>
+</tr>
+<tr>
+<td><code>&quot;Ana;12٣4&quot;</code></td>
+<td><code>Código inválido</code></td>
+</tr>
+<tr>
+<td><code>&quot;Ana;0000&quot;</code></td>
+<td><code>&quot;ANA | 0000&quot;</code></td>
+</tr>
+</tbody></table></div>
+<p><a id="pc"></a></p>
+<h2>4. PC3.06 · Práctica de clase</h2>
+<h3>Contexto y enunciado</h3>
+<p>Un sistema de registro utiliza identificadores breves para reconocer recursos. Los códigos pueden ingresarse con diferencias de caja o espacios externos. Antes de almacenarlos, es necesario verificar que cumplan un formato común y producir una representación uniforme, sin aceptar caracteres no autorizados.</p>
+<p>Implementar <code>analizar_codigo(texto)</code> para recibir una cadena, eliminar espacios externos, comprobar sus reglas y retornar el código en mayúsculas cuando sea válido. Retornar <code>None</code> cuando el código sea inválido. Obtener el mensaje exacto mediante una función de diagnóstico independiente. Separar la validación de la presentación de resultados.</p>
+<h3>Requisitos funcionales y contrato</h3>
+<ul>
+<li>Recibir una cadena <code>str</code>, incluyendo la posibilidad de que esté vacía.</li>
+<li>Eliminar espacios externos mediante <code>strip()</code>; conservar los internos para validarlos.</li>
+<li>Exigir entre tres y ocho caracteres, ambos límites incluidos, después del recorte.</li>
+<li>Admitir exclusivamente letras ASCII <code>A-Z</code>, <code>a-z</code> y dígitos ASCII <code>0-9</code>.</li>
+<li>Exigir al menos una letra y al menos un dígito, en cualquier orden.</li>
+<li>Rechazar símbolos, espacios internos, tildes y caracteres Unicode no ASCII.</li>
+<li>Validar el repertorio antes de convertir a mayúsculas.</li>
+<li>Retornar la versión en mayúsculas, sin imprimir dentro de la función de análisis.</li>
+<li>Definir <code>diagnosticar_codigo(texto)</code> para retornar el primer mensaje de incumplimiento según la prioridad establecida, o <code>None</code> cuando el código sea válido.</li>
+<li>Reutilizar <code>diagnosticar_codigo</code> desde <code>analizar_codigo</code> para evitar duplicar las reglas.</li>
+<li>Definir <code>mostrar_resultado(texto)</code> para invocar <code>analizar_codigo</code>, comprobar su retorno y mostrar el código normalizado o el diagnóstico correspondiente. Finalizar mediante <code>return</code> después de mostrar un error.</li>
+<li>Leer una cadena con <code>input()</code> e invocar la función de presentación una sola vez.</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Entrada</th>
+<th>Retorno o efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>diagnosticar_codigo</code></td>
+<td>Cadena original</td>
+<td>Mensaje de error o <code>None</code> si es válida.</td>
+</tr>
+<tr>
+<td><code>analizar_codigo</code></td>
+<td>Cadena original</td>
+<td>Código normalizado o <code>None</code> si es inválida.</td>
+</tr>
+<tr>
+<td><code>mostrar_resultado</code></td>
+<td>Cadena original</td>
+<td>Mostrar exactamente una línea; retornar <code>None</code>.</td>
+</tr>
+</tbody></table></div>
+<p>El significado de <code>None</code> depende del contrato de cada función: ausencia de error en el diagnóstico y ausencia de código válido en el análisis. La presentación puede volver a invocar el diagnóstico únicamente si el análisis retorna <code>None</code>; las reglas permanecen centralizadas.</p>
+<h3>Prioridad de errores</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th align="right">Prioridad</th>
+<th>Incumplimiento</th>
+<th>Mensaje exacto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td>Longitud fuera de [3,8] después del recorte</td>
+<td><code>longitud inválida</code></td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>Existencia de un carácter no permitido</td>
+<td><code>carácter inválido</code></td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>Ausencia de letras ASCII</td>
+<td><code>falta letra</code></td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>Ausencia de dígitos ASCII</td>
+<td><code>falta dígito</code></td>
+</tr>
+</tbody></table></div>
+<p>Si una entrada incumple varias reglas, comunicar únicamente la de mayor prioridad. Por ejemplo, <code>&quot;á1&quot;</code> tiene longitud insuficiente y contiene un carácter inválido; comunicar <code>longitud inválida</code>.</p>
+<h3>Restricciones de implementación</h3>
+<p>Resolver en Python para esta versión del material. Aplicar funciones, condiciones, ciclos, contadores o indicadores booleanos y métodos de cadenas estudiados. No utilizar expresiones regulares, listas, diccionarios, bibliotecas de validación ni manejo de excepciones. No convertir todo el código a entero. No eliminar caracteres internos para corregir automáticamente el formato. Mantener el nombre <code>analizar_codigo</code> y justificar la descomposición elegida.</p>
+<h3>Casos de aceptación</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada original</th>
 <th>Resultado esperado</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>ab3</td>
-<td>AB3</td>
+<td><code>&quot;  ab3  &quot;</code></td>
+<td><code>AB3</code></td>
 </tr>
 <tr>
-<td>abc</td>
-<td>falta dígito</td>
+<td><code>&quot;abc&quot;</code></td>
+<td><code>falta dígito</code></td>
 </tr>
 <tr>
-<td>123</td>
-<td>falta letra</td>
+<td><code>&quot;123&quot;</code></td>
+<td><code>falta letra</code></td>
 </tr>
 <tr>
-<td>a 1</td>
-<td>carácter inválido</td>
+<td><code>&quot;a 1&quot;</code></td>
+<td><code>carácter inválido</code></td>
 </tr>
 <tr>
-<td>a1</td>
-<td>longitud inválida</td>
+<td><code>&quot;a1&quot;</code></td>
+<td><code>longitud inválida</code></td>
 </tr>
 <tr>
-<td>á12</td>
-<td>carácter inválido</td>
+<td><code>&quot;á12&quot;</code></td>
+<td><code>carácter inválido</code></td>
+</tr>
+<tr>
+<td><code>&quot;1a2&quot;</code></td>
+<td><code>1A2</code></td>
+</tr>
+<tr>
+<td><code>&quot;a1234567&quot;</code></td>
+<td><code>A1234567</code></td>
+</tr>
+<tr>
+<td><code>&quot;a12345678&quot;</code></td>
+<td><code>longitud inválida</code></td>
+</tr>
+<tr>
+<td><code>&quot;&quot;</code></td>
+<td><code>longitud inválida</code></td>
+</tr>
+<tr>
+<td><code>&quot;   &quot;</code></td>
+<td><code>longitud inválida</code></td>
+</tr>
+<tr>
+<td><code>&quot;a٣2&quot;</code></td>
+<td><code>carácter inválido</code></td>
+</tr>
+<tr>
+<td><code>&quot;ß12&quot;</code></td>
+<td><code>carácter inválido</code></td>
+</tr>
+<tr>
+<td><code>&quot;á1&quot;</code></td>
+<td><code>longitud inválida</code></td>
+</tr>
+<tr>
+<td><code>&quot;12-&quot;</code></td>
+<td><code>carácter inválido</code></td>
+</tr>
+<tr>
+<td><code>&quot;\tab3\n&quot;</code></td>
+<td><code>AB3</code></td>
 </tr>
 </tbody></table></div>
-<h3>Probar y registrar evidencia</h3>
-<p>Crear una carpeta personal <code>PC3.06</code> separada de las demostraciones. Guardar cada caso con entrada, resultado esperado y resultado real. Ejecutar <code>python3 solucion.py</code> desde esa carpeta. Para entradas de teclado, guardar <code>casos/entrada-01.txt</code> y redirigirla con <code>&lt; casos/entrada-01.txt</code>. Para funciones, crear llamadas con los datos de la tabla.</p>
+<p>Las filas muestran la salida de presentación. Para las entradas inválidas, <code>analizar_codigo()</code> retorna <code>None</code> y <code>diagnosticar_codigo()</code> retorna el mensaje de la tabla. Para las válidas, el análisis retorna el código y el diagnóstico retorna <code>None</code>. Ejecutar cada caso de manera independiente.</p>
+<h3>Entregables y evidencias</h3>
+<p>Crear una carpeta personal <code>PC3.06</code> separada de las demostraciones. Guardar la implementación en <code>solucion.py</code>. Registrar el contrato, la descomposición y los resultados de las comprobaciones. Ejecutar <code>python3 solucion.py</code> desde dicha carpeta o <code>py solucion.py</code> en Windows. Para entradas por teclado, guardar casos en <code>casos/entrada-01.txt</code> y utilizar redirección con <code>python3 solucion.py &lt; casos/entrada-01.txt</code> en una terminal compatible, como Bash o CMD con el comando de Python correspondiente. Para funciones, crear llamadas con los datos exactos de la tabla; utilizar llamadas directas para casos que contengan saltos de línea.</p>
 <ul>
-<li>Registrar <code>evidencias/PC3.06.md</code> con comandos, versión real, salidas y explicación.</li>
+<li>Registrar <code>evidencias/PC3.06.md</code> con comandos, versión real, entradas, resultados esperados, resultados reales y explicación.</li>
 <li>Crear un commit funcional como <code>feat(pc3.06): implementar-regla-principal</code>.</li>
 <li>Obtener el hash real con <code>git rev-parse HEAD</code> y anotarlo en la evidencia.</li>
-<li>Revisar el cambio con <code>git show HASH</code> y comparar avances con <code>git diff HASH_ANTERIOR HASH_ACTUAL</code>. Sustituir los marcadores por hashes reales.</li>
+<li>Revisar el cambio mediante <code>git show HASH</code> y comparar avances mediante <code>git diff HASH_ANTERIOR HASH_ACTUAL</code>. Sustituir los marcadores por hashes reales.</li>
 <li>Agregar una prueba de frontera distinta de las incluidas y justificar qué error detectaría.</li>
 </ul>
 <p>No se requiere proyecto acumulativo ni rúbrica individual de esta PC.</p>
 <p><a id="esencial"></a></p>
 <h2>Lo esencial</h2>
 <ul>
-<li>Acordar qué caracteres se aceptan.</li>
-<li>Conservar el original cuando importe.</li>
-<li>Separar transformación, validación y salida.</li>
+<li><code>str</code> representa una secuencia Unicode inmutable; <code>len()</code> cuenta puntos de código, no necesariamente unidades visuales ni bytes.</li>
+<li>La indexación comienza en cero; los cortes excluyen el límite final y admiten pasos positivos o negativos.</li>
+<li>Las transformaciones retornan valores; conservar el resultado de los métodos cuando se necesite utilizarlo.</li>
+<li>Comparar igualdad, buscar una subcadena y validar un formato completo son operaciones distintas.</li>
+<li><code>strip()</code> elimina separadores externos; <code>replace()</code> sustituye subcadenas; <code>split()</code> y <code>join()</code> separan y reúnen fragmentos.</li>
+<li>Los métodos de clasificación Unicode no equivalen a restricciones ASCII.</li>
+<li>Los recorridos directos permiten procesar valores; los recorridos por índices permiten trabajar con posiciones.</li>
+<li>Utilizar contadores, acumuladores e indicadores de estado para analizar y construir texto.</li>
+<li>Definir el repertorio, la normalización admitida, la longitud, las reglas estructurales y la prioridad de errores antes de implementar validaciones.</li>
+<li>Probar cadenas vacías, límites exactos, separadores repetidos, caracteres Unicode y combinaciones de errores.</li>
+<li>Separar transformación, validación y presentación mediante funciones con responsabilidades precisas.</li>
 </ul>
+<p><a id="referencias"></a></p>
 <h2>Referencias técnicas</h2>
 <ul>
-<li><a href="https://docs.python.org/3.14/tutorial/">Tutorial oficial de Python</a></li>
-<li><a href="https://docs.python.org/3.14/library/">Biblioteca estándar de Python</a></li>
+<li><a href="https://docs.python.org/3.14/tutorial/">Tutorial oficial de Python 3.14</a>.</li>
+<li><a href="https://docs.python.org/3.14/tutorial/introduction.html#text">Python: texto y cadenas</a>.</li>
+<li><a href="https://docs.python.org/3.14/library/stdtypes.html#text-sequence-type-str">Python: tipo de secuencia de texto, str</a>.</li>
+<li><a href="https://docs.python.org/3.14/library/stdtypes.html#string-methods">Python: métodos de cadenas</a>.</li>
+<li><a href="https://docs.python.org/3.14/howto/unicode.html">Python: Unicode HOWTO</a>.</li>
+<li><a href="https://docs.python.org/3.14/library/functions.html">Python: funciones incorporadas</a>.</li>
+<li><a href="https://docs.python.org/3.14/library/">Biblioteca estándar de Python</a>.</li>
 </ul>
-<p> <a href="../../3.05-funciones/python/material.html">Anterior</a> · <a href="../../3.07-listas/python/material.html">Siguiente</a></p>
+<p><a href="../../3.05-funciones/python/material.html">Anterior: Funciones</a> · <a href="../../3.07-listas/python/material.html">Siguiente: Listas</a></p>
 <nav class="article-nav" aria-label="Recursos del contenido"><a href="../../../index.html" target="_top">Índice del curso</a><a href="../../3.05-funciones/python/index.html">Anterior</a><a href="../../3.07-listas/python/index.html">Siguiente</a></nav></main><script>if(parent!==window)parent.postMessage({type:'course-resource',id:"3.06-python"},'*');</script></body></html>

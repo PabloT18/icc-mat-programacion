@@ -8,3 +8,9 @@ def contar_vocales(texto):
 nombre = "  Cuenca  ".strip()
 print(nombre)
 print(f"Vocales: {contar_vocales(nombre)}")
+
+
+print("Aula" == "aula")
+print("aula" in "aula virtual")
+print("20" < "3")
+print("" in "abc")
