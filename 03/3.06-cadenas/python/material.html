@@ -65,7 +65,6 @@
 <li><a href="#contratos">1.11 Contratos de formato y validación</a></li>
 <li><a href="#conversiones">1.12 Conversiones y validación de entradas numéricas</a></li>
 <li><a href="#errores">1.13 Errores frecuentes y buenas prácticas</a></li>
-<li><a href="#sintesis">Síntesis visual</a></li>
 </ul>
 </li>
 <li><a href="#demostracion">2. Demostraciones guiadas</a><ul>
@@ -1170,27 +1169,6 @@ Edad: 65
 </tr>
 </tbody></table></div>
 <p>Separar las funciones de cálculo, validación y presentación. Utilizar nombres que expresen el contrato, conservar el original cuando se requiera trazabilidad y evitar normalizaciones no solicitadas. Comprobar los valores retornados por las operaciones de búsqueda antes de emplearlos como índices. Elegir un método incorporado cuando resuelva exactamente el contrato; utilizar ciclos explícitos cuando el objetivo académico sea desarrollar el algoritmo.</p>
-<p><a id="sintesis"></a></p>
-<h3>Síntesis visual</h3>
-<p><img src="../assets/infografia.svg" alt="Infografía técnica del tema"></p>
-<pre><code class="language-text">Texto original
-     |
-     v
-Normalización permitida
-     |
-     v
-Longitud y repertorio ---- inválido ---&gt; Diagnóstico
-     |
-     v
-Recorrido / búsqueda / transformación
-     |
-     v
-Resultado retornado
-     |
-     v
-Presentación
-</code></pre>
-<p>El esquema representa responsabilidades posibles, no una secuencia obligatoria para todo procesamiento. Por ejemplo, un contador puede operar directamente sobre el texto original si así lo requiere su contrato.</p>
 <p><a id="demostracion"></a></p>
 <h2>2. Demostraciones guiadas</h2>
 <p><a id="demo-1"></a></p>

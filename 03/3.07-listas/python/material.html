@@ -24,183 +24,2403 @@
 </head><body><a class="skip" href="#contenido">Ir al material</a><main class="page" id="contenido"><nav class="article-nav" aria-label="Recursos del contenido"><a href="../../../index.html" target="_top">Índice del curso</a><a href="../../3.06-cadenas/python/index.html">Anterior</a><a href="../../3.08-listas-recorridos/python/index.html">Siguiente</a></nav><h1>Programación</h1>
 <p><img src="../../../assets/logos/ups-computacion.png" alt="UPS · Carrera de Computación"></p>
 <h2>3.07 · Vectores y listas · Python</h2>
-<p><strong>Autor:</strong> Ing. Pablo Torres, Mgtr.<br><strong>Unidad 3:</strong> Lenguaje de Programación  </p>
-<p> <a href="../../3.06-cadenas/python/material.html">Anterior</a> · <a href="../../3.08-listas-recorridos/python/material.html">Siguiente</a></p>
-<p><a href="#concepto-1">Conceptos</a> · <a href="#demostracion">Demostración</a> · <a href="#pc">Práctica de clase</a> · <a href="#esencial">Lo esencial</a></p>
-<p><strong>Contexto.</strong> Guardar varias mediciones permite consultarlas y transformarlas sin crear una variable por observación. Elegir una estructura según su tamaño y mutabilidad, y distinguir una copia de otro nombre para la misma colección.</p>
-<p><strong>Prerrequisitos.</strong> Cadenas, funciones y ciclos.</p>
+<p><strong>Universidad Politécnica Salesiana</strong> · Ingeniería en Ciencias de la Computación · Cuenca<br><strong>Unidad 3:</strong> Lenguaje de Programación<br><strong>Docente:</strong> Ing. Pablo Torres, Mgtr.<br><strong>Contacto:</strong> <a href="mailto:ptorresp@ups.edu.ec">ptorresp@ups.edu.ec</a></p>
+<ul>
+<li><a href="#concepto-1">Conceptos</a></li>
+<li><a href="#demostracion">Demostraciones</a></li>
+<li><a href="#ejercicios">Ejercicios</a></li>
+<li><a href="#pc">Práctica de clase</a></li>
+<li><a href="#esencial">Lo esencial</a></li>
+</ul>
+<p><a id="descripcion"></a></p>
+<h2>Descripción general</h2>
+<p>Una aplicación que registra cinco calificaciones podría utilizar cinco variables independientes. Sin embargo, cuando la cantidad de calificaciones cambia, esa representación obliga a modificar la estructura del programa. Una colección permite reunir valores relacionados bajo un mismo nombre y acceder a ellos mediante posiciones.</p>
+<p>Los vectores y las listas permiten representar secuencias de mediciones, calificaciones, productos o identificadores. En Python, el tipo incorporado <code>list</code> proporciona una secuencia ordenada, mutable y de longitud variable. A diferencia de una cadena, una lista permite reemplazar elementos, insertar nuevos valores y eliminar los existentes sin construir necesariamente otro contenedor.</p>
+<p>La mutabilidad introduce una responsabilidad adicional: determinar si una operación debe modificar la colección recibida o producir una nueva. Dos variables pueden referirse a la misma lista; una modificación realizada desde una de ellas puede observarse desde la otra. Comprender este comportamiento resulta indispensable para diseñar funciones que preserven sus entradas cuando el contrato lo requiera.</p>
+<p><strong>Prerrequisitos:</strong> variables, tipos de datos, operadores, condiciones, ciclos <code>for</code> y <code>while</code>, funciones, parámetros obligatorios y opcionales, retornos, contratos, cadenas, indexación y slicing. No se requieren matrices, diccionarios, conjuntos, clases, recursividad ni bibliotecas externas. Implementar validaciones mediante condiciones y retornos anticipados, sin lanzamiento ni manejo de excepciones. El procesamiento sistemático mediante recorridos, búsquedas y acumuladores se profundiza en 3.08.</p>
+<h3>Objetivos de aprendizaje</h3>
+<ul>
+<li>Diferenciar el concepto de vector unidimensional y el tipo <code>list</code> de Python.</li>
+<li>Crear listas y acceder a sus elementos mediante índices y cortes.</li>
+<li>Aplicar operaciones de inserción, reemplazo, consulta y eliminación.</li>
+<li>Distinguir operaciones mutadoras de operaciones que retornan nuevas listas.</li>
+<li>Interpretar referencias, identidad, igualdad y copias superficiales.</li>
+<li>Establecer contratos que definan la conservación o modificación de una colección.</li>
+<li>Comprobar índices, colecciones vacías, duplicados y casos de frontera.</li>
+</ul>
+<h2>Índice</h2>
+<ul>
+<li><a href="#descripcion">Descripción general</a></li>
+<li><a href="#conceptos">1. Conceptos y ejemplos</a><ul>
+<li><a href="#concepto-1">1.1 Vectores, listas y modelo de secuencia</a></li>
+<li><a href="#creacion">1.2 Creación, longitud y tipos de elementos</a></li>
+<li><a href="#indices">1.3 Indexación y acceso seguro</a></li>
+<li><a href="#cortes">1.4 Segmentación mediante slicing</a></li>
+<li><a href="#mutabilidad">1.5 Mutabilidad y reemplazo</a></li>
+<li><a href="#concepto-2">1.6 Agregar, insertar y extender</a></li>
+<li><a href="#eliminar">1.7 Eliminar elementos</a></li>
+<li><a href="#consulta">1.8 Consultar, buscar y comparar</a></li>
+<li><a href="#operaciones">1.9 Concatenación, repetición y recorridos básicos</a></li>
+<li><a href="#concepto-3">1.10 Referencias, alias, identidad y copia</a></li>
+<li><a href="#concepto-4">1.11 Ordenamiento, inversión y operaciones sobre listas vacías</a></li>
+<li><a href="#contratos">1.12 Funciones, contratos y parámetros opcionales</a></li>
+<li><a href="#errores">1.13 Errores frecuentes y buenas prácticas</a></li>
+</ul>
+</li>
+<li><a href="#demostracion">2. Demostraciones guiadas</a><ul>
+<li><a href="#demo-1">2.1 Copiar y ampliar mediciones</a></li>
+<li><a href="#demo-2">2.2 Gestionar una lista de productos</a></li>
+</ul>
+</li>
+<li><a href="#ejercicios">3. Ejercicios prácticos</a></li>
+<li><a href="#pc">4. PC3.07 · Práctica de clase</a></li>
+<li><a href="#esencial">Lo esencial</a></li>
+<li><a href="#referencias">Referencias técnicas</a></li>
+</ul>
+<p><a id="conceptos"></a>
+<a id="concepto-1"></a></p>
 <h2>1. Conceptos y ejemplos</h2>
-<p><a id="concepto-1"></a></p>
-<h3>1.1. Modelo de secuencia e índices</h3>
-<p>Un vector organiza elementos mediante posiciones. Una lista ofrece una secuencia cuyo tamaño puede cambiar. El primer índice suele ser cero y el último válido es longitud menos uno. Separar posición y valor: buscar la medición 20 no equivale a consultar la posición 20. Antes de acceder, comprobar que la colección tenga elementos y que el índice pertenezca al dominio.</p>
-<p><strong>Aplicar en Python.</strong> list es una secuencia mutable y dinámica de referencias. Puede contener tipos distintos, pero usar elementos homogéneos simplifica el contrato de estos ejercicios. Los índices negativos cuentan desde el final; los positivos fuera de rango producen IndexError.</p>
+<h3>1.1 Vectores, listas y modelo de secuencia</h3>
+<h4>Definición y propósito</h4>
+<p>En programación introductoria, un vector representa una colección unidimensional cuyos elementos se organizan mediante posiciones. En otros lenguajes suele implementarse mediante arreglos de tamaño fijo y elementos de un mismo tipo. Una lista de Python permite representar esa organización, pero no equivale exactamente a un arreglo estático: admite cambios de longitud y contiene referencias a objetos.</p>
+<p>Una secuencia conserva el orden, admite posiciones y puede contener valores repetidos. El valor de un elemento no determina su posición. Por ejemplo, en <code>[20, 8, 20]</code> el valor 20 aparece en las posiciones 0 y 2.</p>
+<p><strong>Analogía.</strong> Una fila de casilleros numerados permite guardar y consultar objetos. El número del casillero corresponde al índice y el objeto almacenado al valor. En una lista dinámica, insertar un casillero entre otros desplaza las posiciones posteriores; el índice no constituye un identificador permanente del objeto.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Arreglo fijo típico</th>
+<th>Lista de Python</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dimensión estudiada</td>
+<td>Una</td>
+<td>Una</td>
+</tr>
+<tr>
+<td>Tamaño</td>
+<td>Fijo tras su creación</td>
+<td>Variable</td>
+</tr>
+<tr>
+<td>Tipos</td>
+<td>Habitualmente homogéneos</td>
+<td>Pueden ser diferentes</td>
+</tr>
+<tr>
+<td>Acceso por índice</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Reemplazo de elementos</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Inserción y eliminación</td>
+<td>Requieren gestión adicional</td>
+<td>Métodos incorporados</td>
+</tr>
+</tbody></table></div>
+<p>La comparación describe un arreglo fijo típico, no todas las implementaciones de vectores. Python también dispone de otras estructuras especializadas, cuyo estudio no se requiere en este tema.</p>
 <pre><code class="language-python">notas = [7, 9, 8]
+print(notas)
 print(notas[0], len(notas))
 </code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[7, 9, 8]
+7 3
+</code></pre>
+<p>La lista contiene tres elementos. El índice cero identifica el primero, cuyo valor es 7. La longitud es 3, no el último índice.</p>
+<p><a id="creacion"></a></p>
+<h3>1.2 Creación, longitud y tipos de elementos</h3>
+<h4>Literales y constructor</h4>
+<p>Los corchetes delimitan un literal de lista. Las comas separan sus elementos. El constructor <code>list()</code> crea una lista vacía o construye una lista a partir de un objeto iterable, como una cadena o un rango.</p>
+<pre><code class="language-python">vacia = []
+notas = [8, 9, 10]
+nombres = [&quot;Ana&quot;, &quot;Luis&quot;, &quot;Eva&quot;]
+letras = list(&quot;UPS&quot;)
+numeros = list(range(1, 5))
+print(vacia)
+print(notas)
+print(nombres)
+print(letras)
+print(numeros)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[]
+[8, 9, 10]
+[&#39;Ana&#39;, &#39;Luis&#39;, &#39;Eva&#39;]
+[&#39;U&#39;, &#39;P&#39;, &#39;S&#39;]
+[1, 2, 3, 4]
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Resultado</th>
+<th align="right">Longitud</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[]</code></td>
+<td>Lista vacía</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><code>[0]</code></td>
+<td>Lista con un entero</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td><code>[&quot;&quot;]</code></td>
+<td>Lista con una cadena vacía</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td><code>[&quot;UPS&quot;]</code></td>
+<td>Lista con una cadena</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td><code>list(&quot;UPS&quot;)</code></td>
+<td>Lista de tres cadenas de longitud uno</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td><code>[1, 1, 1]</code></td>
+<td>Lista con duplicados</td>
+<td align="right">3</td>
+</tr>
+</tbody></table></div>
+<p>Una lista vacía no equivale a una lista que contiene cero o una cadena vacía. <code>len()</code> cuenta elementos, independientemente del contenido de cada uno.</p>
+<h4>Homogeneidad y contrato</h4>
+<pre><code class="language-python">mixta = [&quot;Ana&quot;, 20, True]
+calificaciones = [8.5, 9.0, 7.5]
+print(type(mixta).__name__)
+print(type(mixta[1]).__name__)
+print(len(calificaciones))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">list
+int
+3
+</code></pre>
+<p>Python permite mezclar tipos, pero una colección homogénea simplifica operaciones como comparar, ordenar o calcular. En los ejercicios, utilizar el tipo de elemento indicado en el contrato. Una lista de productos puede contener nombres; una lista de calificaciones puede contener números. No confundir el tipo de la colección con el tipo de sus elementos.</p>
+<h4>Crear una lista desde texto</h4>
+<pre><code class="language-python">texto = &quot;Ana,Luis,Eva&quot;
+nombres = texto.split(&quot;,&quot;)
+print(nombres)
+print(&quot; - &quot;.join(nombres))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[&#39;Ana&#39;, &#39;Luis&#39;, &#39;Eva&#39;]
+Ana - Luis - Eva
+</code></pre>
+<p><code>split()</code> retorna una lista de cadenas. No convierte automáticamente fragmentos numéricos en enteros. <code>join()</code> exige elementos de tipo cadena. Para mostrar números separados por espacios, utilizar <code>print(*datos)</code>; el asterisco en esta llamada distribuye los elementos como argumentos de <code>print()</code>. No es necesario utilizar comprensiones ni expresiones generadoras.</p>
+<p><a id="indices"></a></p>
+<h3>1.3 Indexación y acceso seguro</h3>
+<h4>Índices positivos y negativos</h4>
+<p>Para una lista de longitud <code>n</code>, los índices positivos o cero válidos pertenecen a <code>[0, n-1]</code>. Los índices negativos válidos pertenecen a <code>[-n, -1]</code>. Una lista vacía no posee índices válidos.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Valor</th>
+<th align="right">10</th>
+<th align="right">20</th>
+<th align="right">30</th>
+<th align="right">40</th>
+<th align="right">50</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Índice no negativo</td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>Índice negativo</td>
+<td align="right">-5</td>
+<td align="right">-4</td>
+<td align="right">-3</td>
+<td align="right">-2</td>
+<td align="right">-1</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-python">datos = [10, 20, 30, 40, 50]
+print(datos[0])
+print(datos[2])
+print(datos[-1])
+print(datos[-len(datos)])
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">10
+30
+50
+10
+</code></pre>
+<p>La expresión <code>datos[len(datos)]</code> está fuera de rango. La última posición no negativa es <code>len(datos) - 1</code>. El valor 20 se encuentra en la posición 1; consultar <code>datos[20]</code> no busca ese valor.</p>
+<h4>Acceso con contrato de índices no negativos</h4>
+<pre><code class="language-python">def consultar(datos, posicion):
+    if not 0 &lt;= posicion &lt; len(datos):
+        return None
+    return datos[posicion]
+
+print(consultar([4, 7, 9], 1))
+print(consultar([4, 7, 9], 3))
+print(consultar([], 0))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">7
+None
+None
+</code></pre>
+<p>El contrato admite listas de enteros y posiciones enteras no negativas. Aunque Python admite índices negativos, esta función los rechaza deliberadamente. <code>None</code> no se confunde con un elemento válido porque la lista solo contiene enteros.</p>
+<h4>Acceso configurable</h4>
+<pre><code class="language-python">def consultar_extremo(datos, ultimo=False):
+    if len(datos) == 0:
+        return None
+    if ultimo:
+        return datos[-1]
+    return datos[0]
+
+print(consultar_extremo([5, 8, 2]))
+print(consultar_extremo([5, 8, 2], ultimo=True))
+print(consultar_extremo([]))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">5
+2
+None
+</code></pre>
+<p>El parámetro obligatorio <code>datos</code> identifica la colección. El parámetro opcional <code>ultimo</code> determina qué extremo consultar. La validación precede a cualquier acceso.</p>
+<p><a id="cortes"></a></p>
+<h3>1.4 Segmentación mediante slicing</h3>
+<p>La expresión <code>datos[inicio:fin:paso]</code> selecciona elementos de una secuencia y retorna una nueva lista. El extremo final es exclusivo. El paso predeterminado es 1; un paso negativo permite recorrer posiciones en sentido inverso. El paso no puede ser cero.</p>
+<pre><code class="language-python">datos = [10, 20, 30, 40, 50, 60]
+print(datos[1:4])
+print(datos[:3])
+print(datos[3:])
+print(datos[::2])
+print(datos[::-1])
+print(datos[4:100])
+print(datos[4:2])
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[20, 30, 40]
+[10, 20, 30]
+[40, 50, 60]
+[10, 30, 50]
+[60, 50, 40, 30, 20, 10]
+[50, 60]
+[]
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Corte</th>
+<th>Posiciones seleccionadas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[1:4]</code></td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td><code>[:3]</code></td>
+<td>0, 1, 2</td>
+</tr>
+<tr>
+<td><code>[3:]</code></td>
+<td>3, 4, 5</td>
+</tr>
+<tr>
+<td><code>[::2]</code></td>
+<td>0, 2, 4</td>
+</tr>
+<tr>
+<td><code>[::-1]</code></td>
+<td>5, 4, 3, 2, 1, 0</td>
+</tr>
+</tbody></table></div>
+<p>A diferencia del acceso individual, los límites de un corte se ajustan al rango disponible. Un corte puede retornar una lista vacía sin indicar un error. Cuando el contrato exige límites estrictos, comprobarlos antes de aplicar el corte.</p>
+<pre><code class="language-python">def seleccionar(datos, inicio=0, fin=None):
+    if fin is None:
+        fin = len(datos)
+    if not 0 &lt;= inicio &lt;= fin &lt;= len(datos):
+        return None
+    return datos[inicio:fin]
+
+print(seleccionar([10, 20, 30, 40], 1, 3))
+print(seleccionar([10, 20, 30, 40], inicio=2))
+print(seleccionar([], 0, 0))
+print(seleccionar([10], 0, 2))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[20, 30]
+[30, 40]
+[]
+None
+</code></pre>
+<p>Aquí <code>[]</code> representa una selección válida sin elementos y <code>None</code> un intervalo inválido. El valor predeterminado <code>None</code> permite calcular el extremo final a partir de la longitud real en cada llamada.</p>
+<p><a id="mutabilidad"></a></p>
+<h3>1.5 Mutabilidad y reemplazo</h3>
+<p>Una lista es mutable: puede cambiar su contenido conservando su identidad. Una cadena es inmutable: no admite asignar directamente un carácter mediante su índice. Reemplazar un elemento de una lista no cambia su longitud.</p>
+<pre><code class="language-python">datos = [5, 6, 7]
+datos[1] = 20
+print(datos)
+print(len(datos))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[5, 20, 7]
+3
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Estado</th>
+<th align="right">Índice 0</th>
+<th align="right">Índice 1</th>
+<th align="right">Índice 2</th>
+<th align="right">Longitud</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inicial</td>
+<td align="right">5</td>
+<td align="right">6</td>
+<td align="right">7</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>Después de reemplazar</td>
+<td align="right">5</td>
+<td align="right">20</td>
+<td align="right">7</td>
+<td align="right">3</td>
+</tr>
+</tbody></table></div>
+<p>La asignación reemplaza la referencia almacenada en la posición 1. No modifica el objeto entero 6; los enteros son inmutables.</p>
+<h4>Reemplazo de un segmento</h4>
+<pre><code class="language-python">datos = [1, 2, 3, 4]
+datos[1:3] = [8, 9, 10]
+print(datos)
+</code></pre>
+<p><strong>Salida esperada:</strong> <code>[1, 8, 9, 10, 4]</code>.</p>
+<p>La asignación a un corte modifica la lista y puede cambiar su longitud si la cantidad de elementos de reemplazo difiere de la cantidad seleccionada. Distinguir <code>parte = datos[1:3]</code>, que crea otra lista, de <code>datos[1:3] = ...</code>, que modifica el contenedor original.</p>
 <p><a id="concepto-2"></a></p>
-<h3>1.2. Agregar, consultar y eliminar</h3>
-<p>Cada operación tiene efectos diferentes. Agregar aumenta el tamaño, reemplazar conserva el tamaño y eliminar desplaza las posiciones posteriores. Al borrar por valor puede haber duplicados y solo eliminarse la primera aparición. Definir si ausencia de un elemento es error o resultado normal. No modificar mientras se recorre hasta comprender cómo cambian los índices.</p>
-<p><strong>Aplicar en Python.</strong> append agrega al final, insert inserta, pop elimina y devuelve por índice, remove elimina la primera coincidencia. Estos métodos mutadores generalmente no devuelven la lista. No escribir lista = lista.append(x), porque append devuelve None.</p>
+<h3>1.6 Agregar, insertar y extender</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Operación</th>
+<th>Retorno</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>append(valor)</code></td>
+<td>Agregar un elemento al final</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>insert(indice, valor)</code></td>
+<td>Insertar antes de una posición</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>extend(iterable)</code></td>
+<td>Agregar individualmente los elementos de otra secuencia</td>
+<td><code>None</code></td>
+</tr>
+</tbody></table></div>
 <pre><code class="language-python">datos = [2, 4]
 datos.append(6)
-datos[0] = 3
-print(datos.pop())
+print(datos)
+datos.insert(1, 3)
+print(datos)
+datos.extend([8, 10])
+print(datos)
 </code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[2, 4, 6]
+[2, 3, 4, 6]
+[2, 3, 4, 6, 8, 10]
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Operación</th>
+<th align="right">Longitud anterior</th>
+<th align="right">Longitud posterior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>append(6)</code></td>
+<td align="right">2</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td><code>insert(1, 3)</code></td>
+<td align="right">3</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td><code>extend([8, 10])</code></td>
+<td align="right">4</td>
+<td align="right">6</td>
+</tr>
+</tbody></table></div>
+<p><code>append()</code> agrega un único objeto. <code>extend()</code> agrega cada elemento del iterable recibido. Si se proporciona una cadena, <code>extend()</code> agrega sus caracteres individualmente.</p>
+<pre><code class="language-python">a = [&quot;A&quot;]
+b = [&quot;A&quot;]
+a.append(&quot;BC&quot;)
+b.extend(&quot;BC&quot;)
+print(a)
+print(b)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[&#39;A&#39;, &#39;BC&#39;]
+[&#39;A&#39;, &#39;B&#39;, &#39;C&#39;]
+</code></pre>
+<p>Agregar una lista mediante <code>append()</code> produciría un elemento que a su vez es una lista. Este tema trabaja con colecciones unidimensionales; utilizar <code>extend()</code> cuando se necesite incorporar los elementos por separado.</p>
+<h4>Inserción validada</h4>
+<p>Python ajusta automáticamente índices extremos en <code>insert()</code>: un índice muy grande inserta al final y uno suficientemente negativo al inicio. Un contrato puede exigir una regla más estricta.</p>
+<pre><code class="language-python">def insertar_copia(datos, posicion, valor):
+    if not 0 &lt;= posicion &lt;= len(datos):
+        return None
+    copia = datos.copy()
+    copia.insert(posicion, valor)
+    return copia
+
+print(insertar_copia([1, 2, 3], 2, 9))
+print(insertar_copia([1, 2, 3], 3, 9))
+print(insertar_copia([], 0, 9))
+print(insertar_copia([1], 2, 9))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[1, 2, 9, 3]
+[1, 2, 3, 9]
+[9]
+None
+</code></pre>
+<p>Para insertar, admitir la posición igual a la longitud. Para consultar, reemplazar o eliminar por índice, exigir una posición estrictamente menor que la longitud.</p>
+<p><a id="eliminar"></a></p>
+<h3>1.7 Eliminar elementos</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Criterio</th>
+<th>Retorno</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pop()</code></td>
+<td>Último elemento</td>
+<td>Elemento eliminado</td>
+</tr>
+<tr>
+<td><code>pop(indice)</code></td>
+<td>Posición</td>
+<td>Elemento eliminado</td>
+</tr>
+<tr>
+<td><code>remove(valor)</code></td>
+<td>Primera coincidencia por valor</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>del datos[indice]</code></td>
+<td>Posición</td>
+<td>No es una expresión con retorno</td>
+</tr>
+<tr>
+<td><code>del datos[inicio:fin]</code></td>
+<td>Segmento</td>
+<td>No es una expresión con retorno</td>
+</tr>
+<tr>
+<td><code>clear()</code></td>
+<td>Todos los elementos</td>
+<td><code>None</code></td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-python">datos = [5, 6, 7, 6]
+eliminado = datos.pop(1)
+print(eliminado, datos)
+datos.remove(6)
+print(datos)
+del datos[0]
+print(datos)
+datos.clear()
+print(datos)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">6 [5, 7, 6]
+[5, 7]
+[7]
+[]
+</code></pre>
+<p>Después de eliminar un elemento, las posiciones posteriores se desplazan una unidad hacia el inicio. <code>remove()</code> elimina únicamente la primera coincidencia, incluso si existen duplicados. <code>pop()</code> es un método mutador que, a diferencia de <code>append()</code>, retorna un dato útil.</p>
+<h4>Eliminar por valor de forma segura</h4>
+<pre><code class="language-python">def quitar_primero(datos, valor):
+    if valor not in datos:
+        return False
+    datos.remove(valor)
+    return True
+
+numeros = [2, 4, 2, 8]
+print(quitar_primero(numeros, 2), numeros)
+print(quitar_primero(numeros, 9), numeros)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">True [4, 2, 8]
+False [4, 2, 8]
+</code></pre>
+<p>La función modifica intencionalmente la lista recibida cuando encuentra el valor. El retorno booleano indica si realizó la eliminación. Comprobar pertenencia antes de invocar <code>remove()</code> y comprobar longitud e índice antes de invocar <code>pop()</code>.</p>
+<h4>Eliminar por posición y conservar el original</h4>
+<pre><code class="language-python">def eliminar_copia(datos, posicion):
+    if not 0 &lt;= posicion &lt; len(datos):
+        return None
+    copia = datos.copy()
+    copia.pop(posicion)
+    return copia
+
+print(eliminar_copia([5, 6, 7], 1))
+print(eliminar_copia([5], 0))
+print(eliminar_copia([], 0))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[5, 7]
+[]
+None
+</code></pre>
+<p>La lista vacía es un resultado válido cuando se elimina el único elemento. No utilizar <code>if not resultado</code> para distinguirla de <code>None</code>.</p>
+<p><a id="consulta"></a></p>
+<h3>1.8 Consultar, buscar y comparar</h3>
+<h4>Pertenencia, frecuencia y posición</h4>
+<pre><code class="language-python">datos = [4, 8, 4, 2]
+print(4 in datos)
+print(9 not in datos)
+print(datos.count(4))
+print(datos.index(4))
+print(datos.index(4, 1))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">True
+True
+2
+0
+2
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Resultado</th>
+<th>Si el valor no existe</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>valor in datos</code></td>
+<td>Booleano</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>datos.count(valor)</code></td>
+<td>Cantidad de coincidencias</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>datos.index(valor)</code></td>
+<td>Índice de la primera coincidencia</td>
+<td>Produce un error de ejecución</td>
+</tr>
+</tbody></table></div>
+<p><code>index(valor, inicio, fin)</code> permite limitar la búsqueda a un intervalo con extremo final exclusivo. A diferencia de <code>str.find()</code>, las listas no poseen un método <code>find()</code> que retorne -1 cuando el valor está ausente.</p>
+<pre><code class="language-python">def buscar_posicion(datos, valor):
+    if valor not in datos:
+        return None
+    return datos.index(valor)
+
+print(buscar_posicion([4, 8, 4], 4))
+print(buscar_posicion([4, 8, 4], 9))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">0
+None
+</code></pre>
+<p>El índice 0 es válido. Comprobar <code>is None</code> para detectar ausencia. Esta implementación puede recorrer la colección dos veces; el tema 3.08 profundiza en búsquedas mediante un solo recorrido.</p>
+<h4>Igualdad y orden</h4>
+<pre><code class="language-python">print([1, 2, 3] == [1, 2, 3])
+print([1, 2, 3] == [3, 2, 1])
+print([1, 2] == [1, 2, 2])
+print([1, 5] &lt; [2, 0])
+print([1, 2] &lt; [1, 2, 0])
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">True
+False
+False
+True
+True
+</code></pre>
+<p>La igualdad compara elementos correspondientes y longitud. El orden lexicográfico compara los primeros elementos diferentes; si una lista es prefijo de otra, la más corta precede a la más larga. Presuponer elementos comparables para las operaciones de orden. Comparar listas no equivale a comparar sus sumas ni sus conjuntos de valores.</p>
+<p><a id="operaciones"></a></p>
+<h3>1.9 Concatenación, repetición y recorridos básicos</h3>
+<pre><code class="language-python">a = [1, 2]
+b = [3, 4]
+c = a + b
+print(c)
+print(a)
+print([0] * 4)
+print([1, 2] * 2)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[1, 2, 3, 4]
+[1, 2]
+[0, 0, 0, 0]
+[1, 2, 1, 2]
+</code></pre>
+<p>La concatenación <code>+</code> crea una nueva lista y conserva las entradas. La repetición <code>*</code> repite las referencias a los elementos; no multiplica cada valor. Con enteros y cadenas inmutables, resulta apropiada para inicializar una colección de valores repetidos. No interpretar la repetición como una copia profunda de objetos mutables.</p>
+<pre><code class="language-python">a = [1, 2]
+alias = a
+a = a + [3]
+print(a, alias)
+a = alias
+a += [4]
+print(a, alias)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[1, 2, 3] [1, 2]
+[1, 2, 4] [1, 2, 4]
+</code></pre>
+<p>Para listas, <code>+=</code> extiende el objeto existente, mientras que <code>a = a + ...</code> crea otro contenedor y reasigna el nombre. Esta diferencia es observable cuando existen alias.</p>
+<h4>Recorrido por valores y por posiciones</h4>
+<pre><code class="language-python">datos = [18, 21, 19]
+for valor in datos:
+    print(valor)
+for i in range(len(datos)):
+    print(f&quot;Posición {i}: {datos[i]}&quot;)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">18
+21
+19
+Posición 0: 18
+Posición 1: 21
+Posición 2: 19
+</code></pre>
+<p>Utilizar el recorrido directo cuando solo se necesite el valor. Utilizar índices cuando la posición forme parte de la operación. No insertar ni eliminar elementos de la misma lista durante estos recorridos: los desplazamientos pueden omitir elementos o invalidar posiciones. El diseño de algoritmos de recorrido se desarrolla en el tema siguiente.</p>
 <p><a id="concepto-3"></a></p>
-<h3>1.3. Alias, copia y mutabilidad</h3>
-<p>Asignar una colección a otra variable puede compartir el mismo objeto. Una copia superficial crea un contenedor nuevo, pero puede compartir elementos internos. Con números inmutables basta para muchas transformaciones. Con listas anidadas, copiar solo el contenedor externo no aísla las filas. Definir expresamente si una función puede modificar la entrada.</p>
-<p><strong>Aplicar en Python.</strong> copia = datos.copy() o datos[:] crea una copia superficial. alias = datos comparte la misma lista. is compara identidad y == compara valores de listas. En matrices será necesario copiar cada fila para independizar su estructura.</p>
+<h3>1.10 Referencias, alias, identidad y copia</h3>
+<h4>Asignación y alias</h4>
+<p>Una variable de Python es un nombre enlazado a un objeto. Asignar una lista a otro nombre no crea una copia automática. Ambos nombres pueden identificar el mismo contenedor.</p>
+<pre><code class="language-python">original = [2, 4]
+alias = original
+alias.append(6)
+print(original)
+print(alias)
+print(original is alias)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[2, 4, 6]
+[2, 4, 6]
+True
+</code></pre>
+<p>Representación conceptual:</p>
+<pre><code class="language-text">original ──┐
+           ├──► [2, 4, 6]
+alias ─────┘
+</code></pre>
+<p>La operación <code>append()</code> modifica el objeto compartido. Reasignar <code>alias = [9]</code> separaría el nombre del objeto anterior, sin modificar la lista identificada por <code>original</code>.</p>
+<h4>Copia superficial</h4>
 <pre><code class="language-python">original = [2, 4]
 copia = original.copy()
 copia[0] = 9
 print(original, copia)
+print(original is copia)
+print(original == copia)
 </code></pre>
-<p><a id="concepto-4"></a></p>
-<h3>1.4. Operaciones y casos vacíos</h3>
-<p>Una colección vacía es una entrada legítima en muchos problemas. La suma vacía puede definirse como cero, mientras que un mínimo sin datos requiere un error o un resultado de ausencia. El ordenamiento cambia el orden, por lo que puede destruir una correspondencia con posiciones originales. Decidir si el algoritmo debe conservar orden, duplicados y valores de entrada.</p>
-<p><strong>Aplicar en Python.</strong> sorted devuelve una lista nueva; sort ordena la existente y devuelve None. min y max fallan sobre una secuencia vacía sin valor predeterminado. Slices permiten seleccionar rangos sin lanzar IndexError por un extremo superior grande.</p>
-<pre><code class="language-python">datos = [9, 2, 5]
-print(sorted(datos))
-print(datos)
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[2, 4] [9, 4]
+False
+False
 </code></pre>
-<p>Los bloques breves anteriores ilustran una operación y pueden requerir variables o imports del contexto. Utilizar la demostración siguiente como programa completo.</p>
-<h3>Síntesis visual</h3>
-<p><img src="../assets/infografia.svg" alt="Infografía técnica del tema"></p>
-<p><a id="demostracion"></a></p>
-<h2>2. Demostración guiada</h2>
-<p><strong>Problema.</strong> Copiar las mediciones [18,21,19], agregar 22 a la copia y mostrar ambas colecciones.</p>
-<p><strong>Contrato de esta demostración.</strong> Construir un contenedor nuevo. Conservar los tres elementos originales y su orden. Agregar el cuarto elemento solo a la copia. Mostrar elementos separados por espacios y distinguir Original de Copia.</p>
-<p><strong>Fuente:</strong> <a href="ejemplos/demo.py">ejemplos/demo.py</a>.</p>
-<!-- example: demo.py -->
-<pre><code class="language-python">mediciones = [18, 21, 19]
-copia = mediciones.copy()
-copia.append(22)
-print(&quot;Original:&quot;, &quot; &quot;.join(str(x) for x in mediciones))
-print(&quot;Copia:&quot;, &quot; &quot;.join(str(x) for x in copia))
+<pre><code class="language-text">original ──► [2, 4]
+copia ─────► [9, 4]
 </code></pre>
-<h3>Ejecutar</h3>
-<p>Abrir una terminal dentro de <code>03/3.07-listas/python/ejemplos/</code> y ejecutar:</p>
-<pre><code class="language-bash">python3 demo.py
-</code></pre>
-<p>En Windows, usar <code>py</code> en lugar de <code>python3</code> si esa es la instalación disponible. Comprobar primero su versión.</p>
-<h3>Salida esperada</h3>
-<pre><code class="language-text">Original: 18 21 19
-Copia: 18 21 19 22
-</code></pre>
-<p><strong>Interpretación.</strong> Seguir las asignaciones y los bloques en orden, identificar qué instrucción produce cada línea y contrastar con el contrato. Modificar un dato por vez y anticipar el resultado antes de ejecutar. La salida de referencia es una expectativa; el registro de verificaciones indica qué ejecuciones se realizaron.</p>
-<p><a id="ejercicios"></a></p>
-<h3>Ejercicios prácticos progresivos</h3>
-<p>Resolver los siguientes ejercicios en orden. Entregar enunciado, fuente y resultado propio. Los casos mostrados permiten comprobar el contrato y no sustituyen una prueba adicional de frontera.</p>
-<h4>Ejercicio 01. Consulta inicial</h4>
-<p>Crear [4,7,9] y mostrar su longitud y primer elemento.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">3 4
-</code></pre>
-<h4>Ejercicio 02. Agregar al final</h4>
-<p>Agregar 8 a [2,4] y mostrar elementos separados por espacios.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">2 4 8
-</code></pre>
-<h4>Ejercicio 03. Reemplazo</h4>
-<p>Reemplazar la posición 1 de [5,6,7] por 20.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">5 20 7
-</code></pre>
-<h4>Ejercicio 04. Eliminar por posición</h4>
-<p>Eliminar posición 1 de [5,6,7] y mostrar elemento eliminado y lista final.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">6
-5 7
-</code></pre>
-<h4>Ejercicio 05. Copia independiente</h4>
-<p>Copiar [1,2], agregar 3 solo a la copia y mostrar ambas.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">1 2
-1 2 3
-</code></pre>
-<h4>Ejercicio 06. Selección de rango</h4>
-<p>Extraer posiciones 1, 2 y 3 de [10,20,30,40,50] sin modificarla.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">20 30 40
-</code></pre>
-<h4>Ejercicio 07. Orden conservado</h4>
-<p>Obtener una versión ordenada de [8,2,5] conservando el original.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">2 5 8
-8 2 5
-</code></pre>
-<h4>Ejercicio 08. Rotación simple</h4>
-<p>Mover el último elemento de [1,2,3,4] al inicio. Admitir vacía sin error y devolver una colección nueva.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">4 1 2 3
-</code></pre>
-<h4>Ejercicio 09. Inserción validada</h4>
-<p>Insertar 9 en posición 2 de [1,2,3]. Exigir índice entre 0 y longitud inclusive, sin usar tolerancia automática de insert.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">1 2 9 3
-</code></pre>
-<h4>Ejercicio 10. Intercambio de extremos</h4>
-<p>Devolver una copia con extremos intercambiados para [8,2,3,4]. Mantener vacías y unitarias sin cambios.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">4 2 3 8
-</code></pre>
-<p><a id="pc"></a></p>
-<h2>3. PC3.07 · Práctica de clase</h2>
-<p>Implementar actualizar_copia(datos, posicion, valor): devolver una colección nueva con un elemento reemplazado. Conservar tamaño y original. Exigir 0 &lt;= posicion &lt; longitud, incluso en Python. Rechazar índice inválido y colección vacía. Mostrar ambos valores desde una función separada.</p>
-<h3>Requisitos y restricciones</h3>
-<ul>
-<li>Resolver en una sola versión, Python o Java.</li>
-<li>Mantener nombres y responsabilidades indicados; explicar cualquier adaptación idiomática.</li>
-<li>Aplicar únicamente los conceptos ya introducidos.</li>
-<li>Conservar las entradas cuando el enunciado lo exija.</li>
-<li>Distinguir valores fuera de contrato de errores que el programa debe gestionar.</li>
-</ul>
-<h3>Casos de aceptación de la PC</h3>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>Entrada / escenario</th>
-<th>Resultado esperado</th>
+<th>Expresión</th>
+<th>¿Crea otro contenedor?</th>
+<th>¿Conserva inicialmente los valores?</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>[4, 8, 2], 1, 9</td>
-<td>[4, 9, 2]; original [4, 8, 2]</td>
+<td><code>b = a</code></td>
+<td>No</td>
+<td>Sí</td>
 </tr>
 <tr>
-<td>[4], 0, 0</td>
-<td>[0]</td>
+<td><code>b = a.copy()</code></td>
+<td>Sí</td>
+<td>Sí</td>
 </tr>
 <tr>
-<td>[], 0, 1</td>
-<td>índice inválido</td>
+<td><code>b = a[:]</code></td>
+<td>Sí</td>
+<td>Sí</td>
 </tr>
 <tr>
-<td>[4], -1, 3</td>
-<td>índice inválido</td>
+<td><code>b = list(a)</code></td>
+<td>Sí</td>
+<td>Sí</td>
 </tr>
 </tbody></table></div>
-<h3>Probar y registrar evidencia</h3>
-<p>Crear una carpeta personal <code>PC3.07</code> separada de las demostraciones. Guardar cada caso con entrada, resultado esperado y resultado real. Ejecutar <code>python3 solucion.py</code> desde esa carpeta. Para entradas de teclado, guardar <code>casos/entrada-01.txt</code> y redirigirla con <code>&lt; casos/entrada-01.txt</code>. Para funciones, crear llamadas con los datos de la tabla.</p>
+<p>Las tres formas de copia son superficiales: crean un contenedor nuevo, pero conservan referencias a los elementos originales. Para listas de enteros, reales, booleanos o cadenas, esto permite reemplazar, agregar o eliminar elementos sin alterar el contenedor original. Si los elementos fueran listas u otros objetos mutables, podrían seguir compartidos. El tratamiento de estructuras anidadas corresponde a temas posteriores.</p>
+<h4>Igualdad frente a identidad</h4>
+<pre><code class="language-python">a = [1, 2]
+b = a.copy()
+c = a
+print(a == b, a is b)
+print(a == c, a is c)
+b.append(3)
+print(a == b, a is b)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">True False
+True True
+False False
+</code></pre>
+<p><code>==</code> compara valores; <code>is</code> comprueba identidad. Dos listas diferentes pueden contener los mismos elementos. No utilizar <code>is</code> para comprobar igualdad de contenido.</p>
+<h4>Vaciar frente a reasignar</h4>
+<pre><code class="language-python">a = [1, 2]
+b = a
+a.clear()
+print(a, b)
+a = [3, 4]
+print(a, b)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[] []
+[3, 4] []
+</code></pre>
+<p><code>clear()</code> modifica el objeto compartido. Una asignación posterior enlaza únicamente el nombre <code>a</code> a otra lista.</p>
+<p><a id="concepto-4"></a></p>
+<h3>1.11 Ordenamiento, inversión y operaciones sobre listas vacías</h3>
+<h4>Ordenar conservando o modificando la entrada</h4>
+<pre><code class="language-python">datos = [9, 2, 5]
+ordenados = sorted(datos)
+print(ordenados)
+print(datos)
+retorno = datos.sort(reverse=True)
+print(datos)
+print(retorno)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[2, 5, 9]
+[9, 2, 5]
+[9, 5, 2]
+None
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>¿Modifica la lista?</th>
+<th>Retorno</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sorted(datos)</code></td>
+<td>No</td>
+<td>Lista nueva ordenada</td>
+</tr>
+<tr>
+<td><code>datos.sort()</code></td>
+<td>Sí</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>datos.reverse()</code></td>
+<td>Sí</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>datos[::-1]</code></td>
+<td>No</td>
+<td>Lista nueva invertida</td>
+</tr>
+</tbody></table></div>
+<p>El parámetro opcional <code>reverse=True</code> solicita orden descendente en <code>sorted()</code> y <code>sort()</code>. Invertir no equivale a ordenar de forma descendente: la inversión cambia el sentido del orden existente sin comparar valores.</p>
+<pre><code class="language-python">datos = [3, 1, 2]
+print(datos[::-1])
+print(sorted(datos, reverse=True))
+datos.reverse()
+print(datos)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[2, 1, 3]
+[3, 2, 1]
+[2, 1, 3]
+</code></pre>
+<p>Ordenar puede destruir la correspondencia entre posiciones y orden de llegada. Definir si esa correspondencia debe conservarse. No mezclar tipos que carezcan de una relación de orden compatible.</p>
+<h4>Operaciones incorporadas y casos vacíos</h4>
+<pre><code class="language-python">datos = [8, 2, 5]
+print(len(datos), sum(datos), min(datos), max(datos))
+print(len([]), sum([]))
+print(min([], default=None), max([], default=None))
+print(sorted([]))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">3 15 2 8
+0 0
+None None
+[]
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Resultado para lista vacía</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>len(datos)</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>sum(datos)</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>min(datos, default=None)</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>max(datos, default=None)</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>sorted(datos)</code></td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>datos[0]</code> o <code>datos.pop()</code></td>
+<td>Acceso inválido</td>
+</tr>
+</tbody></table></div>
+<p><code>sum()</code> presupone elementos numéricos compatibles. <code>min()</code> y <code>max()</code> sin valor predeterminado requieren al menos un elemento. No confundir suma cero con ausencia de datos. El promedio de una colección vacía no está definido en este material.</p>
+<pre><code class="language-python">def promedio(datos):
+    if len(datos) == 0:
+        return None
+    return sum(datos) / len(datos)
+
+print(promedio([0, 0]))
+print(promedio([]))
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">0.0
+None
+</code></pre>
+<p>Las funciones incorporadas ilustran operaciones disponibles; su implementación mediante acumuladores se profundiza en 3.08.</p>
+<p><a id="contratos"></a></p>
+<h3>1.12 Funciones, contratos y parámetros opcionales</h3>
+<p>Recibir una lista como argumento no crea automáticamente otra lista. El parámetro local se enlaza al objeto suministrado. Una función puede modificarlo, consultarlo o crear una copia según su contrato.</p>
+<pre><code class="language-python">def agregar_en_sitio(datos, valor):
+    datos.append(valor)
+
+
+def agregar_copia(datos, valor):
+    copia = datos.copy()
+    copia.append(valor)
+    return copia
+
+original = [1, 2]
+nueva = agregar_copia(original, 3)
+print(original, nueva)
+retorno = agregar_en_sitio(original, 4)
+print(original, retorno)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[1, 2] [1, 2, 3]
+[1, 2, 4] None
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Elemento del contrato</th>
+<th><code>agregar_en_sitio</code></th>
+<th><code>agregar_copia</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Entrada</td>
+<td>Lista y valor</td>
+<td>Lista y valor</td>
+</tr>
+<tr>
+<td>Efecto</td>
+<td>Modificar la entrada</td>
+<td>Conservar la entrada</td>
+</tr>
+<tr>
+<td>Retorno</td>
+<td><code>None</code></td>
+<td>Lista nueva</td>
+</tr>
+<tr>
+<td>Longitud resultante</td>
+<td>Longitud inicial + 1</td>
+<td>Longitud inicial + 1</td>
+</tr>
+</tbody></table></div>
+<h4>Parámetros obligatorios y opcionales</h4>
+<pre><code class="language-python">def preparar(datos, ordenar=False, descendente=False, invertir=False):
+    resultado = datos.copy()
+    if ordenar:
+        resultado.sort(reverse=descendente)
+    if invertir:
+        resultado.reverse()
+    return resultado
+
+numeros = [8, 2, 5]
+print(preparar(numeros))
+print(preparar(numeros, ordenar=True))
+print(preparar(numeros, ordenar=True, descendente=True))
+print(preparar(numeros, invertir=True))
+print(numeros)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[8, 2, 5]
+[2, 5, 8]
+[8, 5, 2]
+[5, 2, 8]
+[8, 2, 5]
+</code></pre>
+<p>El parámetro <code>datos</code> es obligatorio. Los demás configuran el procesamiento. <code>descendente</code> solo tiene efecto cuando <code>ordenar</code> es verdadero. Si ambas operaciones se activan, primero se ordena y luego se invierte. Cada llamada retorna una lista nueva, incluso si no se activa ninguna transformación.</p>
+<h4>Evitar listas mutables como valores predeterminados</h4>
+<p>Los valores predeterminados se evalúan cuando se ejecuta la definición de la función. Utilizar una lista mutable como valor predeterminado puede compartir el mismo objeto entre llamadas.</p>
+<pre><code class="language-python">def registrar_incorrecto(valor, datos=[]):
+    datos.append(valor)
+    return datos
+
+print(registrar_incorrecto(10))
+print(registrar_incorrecto(20))
+</code></pre>
+<p><strong>Salida observada:</strong></p>
+<pre><code class="language-text">[10]
+[10, 20]
+</code></pre>
+<p>Si se esperaba una lista independiente por llamada, el comportamiento es incorrecto. Utilizar <code>None</code> como valor predeterminado y crear una lista dentro de la función.</p>
+<pre><code class="language-python">def registrar(valor, datos=None):
+    if datos is None:
+        datos = []
+    datos.append(valor)
+    return datos
+
+print(registrar(10))
+print(registrar(20))
+existente = [5]
+print(registrar(30, existente))
+print(existente)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">[10]
+[20]
+[5, 30]
+[5, 30]
+</code></pre>
+<p>El contrato establece que una lista proporcionada explícitamente se modifica. Si no se proporciona, se crea otra. No utilizar <code>if not datos</code> en lugar de <code>if datos is None</code>: una lista vacía proporcionada explícitamente también es una entrada válida.</p>
+<h4>Validación y separación de responsabilidades</h4>
+<pre><code class="language-python">def incrementar_copia(datos, posicion, incremento=1):
+    if not 0 &lt;= posicion &lt; len(datos):
+        return None
+    resultado = datos.copy()
+    resultado[posicion] += incremento
+    return resultado
+
+
+def mostrar_incremento(datos, posicion, incremento):
+    resultado = incrementar_copia(datos, posicion, incremento)
+    if resultado is None:
+        print(&quot;Índice inválido&quot;)
+        return
+    print(&quot;Original:&quot;, datos)
+    print(&quot;Resultado:&quot;, resultado)
+
+mostrar_incremento([3, 6, 9], 1, 6)
+mostrar_incremento([], 0, 6)
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">Original: [3, 6, 9]
+Resultado: [3, 12, 9]
+Índice inválido
+</code></pre>
+<p>La función de cálculo retorna una lista o <code>None</code>; la función de presentación interpreta el resultado. El ejemplo ilustra el patrón de validación y copia. En la práctica de clase, diseñar y comprobar el contrato completo de forma independiente.</p>
+<h4>Comprobación de contratos</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Qué comprobar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lista con varios elementos</td>
+<td>Valores, orden y longitud resultante</td>
+</tr>
+<tr>
+<td>Lista vacía</td>
+<td>Ausencia de accesos inválidos</td>
+</tr>
+<tr>
+<td>Lista unitaria</td>
+<td>Coincidencia entre primer y último índice</td>
+</tr>
+<tr>
+<td>Índice igual a la longitud</td>
+<td>Rechazo en reemplazo; aceptación en inserción</td>
+</tr>
+<tr>
+<td>Valores duplicados</td>
+<td>Criterio de primera coincidencia o conservación</td>
+</tr>
+<tr>
+<td>Resultado idéntico en contenido</td>
+<td>Independencia del contenedor mediante <code>is</code></td>
+</tr>
+<tr>
+<td>Llamadas repetidas</td>
+<td>Ausencia de modificaciones no previstas</td>
+</tr>
+</tbody></table></div>
+<p><a id="errores"></a></p>
+<h3>1.13 Errores frecuentes y buenas prácticas</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Causa</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Consultar <code>datos[len(datos)]</code></td>
+<td>Índice fuera de rango</td>
+<td>Validar y utilizar <code>len(datos)-1</code> para el último índice no negativo</td>
+</tr>
+<tr>
+<td>Consultar <code>datos[0]</code> sin validar</td>
+<td>La lista puede estar vacía</td>
+<td>Comprobar longitud antes de acceder</td>
+</tr>
+<tr>
+<td><code>datos = datos.append(5)</code></td>
+<td><code>append()</code> retorna <code>None</code></td>
+<td>Invocar el método sin reasignar</td>
+</tr>
+<tr>
+<td><code>datos = datos.sort()</code></td>
+<td><code>sort()</code> retorna <code>None</code></td>
+<td>Ordenar en sitio o utilizar <code>sorted()</code></td>
+</tr>
+<tr>
+<td>Confundir <code>remove(2)</code> y <code>pop(2)</code></td>
+<td>Valor frente a posición</td>
+<td>Seleccionar el método según el contrato</td>
+</tr>
+<tr>
+<td>Eliminar un valor ausente</td>
+<td><code>remove()</code> requiere coincidencia</td>
+<td>Comprobar <code>valor in datos</code></td>
+</tr>
+<tr>
+<td>Buscar con <code>index()</code> sin comprobar</td>
+<td>El valor puede no existir</td>
+<td>Validar pertenencia</td>
+</tr>
+<tr>
+<td><code>copia = original</code></td>
+<td>Se crea un alias</td>
+<td>Utilizar <code>copy()</code> o slicing</td>
+</tr>
+<tr>
+<td>Comparar contenido mediante <code>is</code></td>
+<td>Identidad frente a igualdad</td>
+<td>Utilizar <code>==</code></td>
+</tr>
+<tr>
+<td><code>if not resultado</code> para detectar fallo</td>
+<td><code>[]</code> también se evalúa como falso</td>
+<td>Comprobar <code>resultado is None</code></td>
+</tr>
+<tr>
+<td>Confundir <code>append()</code> y <code>extend()</code></td>
+<td>Un objeto frente a sus elementos</td>
+<td>Seleccionar según el resultado requerido</td>
+</tr>
+<tr>
+<td>Modificar longitud durante un recorrido</td>
+<td>Desplazamiento de índices</td>
+<td>Separar el recorrido de las modificaciones</td>
+</tr>
+<tr>
+<td>Usar <code>datos=[]</code> como parámetro opcional mutable</td>
+<td>Se comparte el valor predeterminado</td>
+<td>Utilizar <code>None</code> y crear la lista en cada llamada</td>
+</tr>
+<tr>
+<td>Ordenar cuando importa la posición original</td>
+<td>Se altera el orden de llegada</td>
+<td>Utilizar una copia ordenada</td>
+</tr>
+</tbody></table></div>
+<h4>Resumen de costos operativos</h4>
+<p>En CPython, una lista se implementa como un arreglo dinámico de referencias. Consultar un índice o reemplazar un elemento requiere tiempo constante respecto a la longitud. Agregar al final tiene costo constante amortizado: algunas ampliaciones requieren reservar más espacio y copiar referencias. Insertar o eliminar cerca del inicio puede desplazar muchos elementos. Buscar por valor, copiar una lista completa o contar coincidencias requiere examinar o copiar una cantidad de elementos proporcional a la longitud. Esta descripción orienta la elección de operaciones; el análisis formal de complejidad corresponde a contenidos posteriores.</p>
+<p>Utilizar nombres descriptivos, mantener listas homogéneas según el problema, especificar efectos secundarios y comprobar fronteras antes de aplicar operaciones. No introducir estructuras adicionales cuando una lista unidimensional sea suficiente.</p>
+<p><a id="demostracion"></a></p>
+<h2>2. Demostraciones guiadas</h2>
+<p><a id="demo-1"></a></p>
+<h3>2.1 Copiar y ampliar mediciones</h3>
+<h4>Problema y contrato</h4>
+<p>Copiar las mediciones <code>[18, 21, 19]</code>, agregar 22 únicamente a la copia y mostrar ambas colecciones. Conservar el orden, los duplicados y el contenido original. Retornar un contenedor nuevo incluso cuando la lista de entrada esté vacía. Presuponer mediciones enteras.</p>
+<h4>Análisis y descomposición</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Entrada</th>
+<th>Resultado o efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ampliar_mediciones</code></td>
+<td>Lista y medición</td>
+<td>Lista nueva con un elemento adicional</td>
+</tr>
+<tr>
+<td><code>mostrar_mediciones</code></td>
+<td>Etiqueta y lista</td>
+<td>Mostrar los elementos separados por espacios</td>
+</tr>
+</tbody></table></div>
+<h4>Implementación</h4>
+<p><strong>Fuente:</strong> <a href="ejemplos/demo.py">ejemplos/demo.py</a>.</p>
+<!-- example: demo.py -->
+<pre><code class="language-python">def ampliar_mediciones(mediciones, nueva):
+    copia = mediciones.copy()
+    copia.append(nueva)
+    return copia
+
+
+def mostrar_mediciones(etiqueta, datos):
+    print(etiqueta + &quot;:&quot;, *datos)
+
+
+mediciones = [18, 21, 19]
+copia = ampliar_mediciones(mediciones, 22)
+mostrar_mediciones(&quot;Original&quot;, mediciones)
+mostrar_mediciones(&quot;Copia&quot;, copia)
+</code></pre>
+<h4>Salida esperada</h4>
+<pre><code class="language-text">Original: 18 21 19
+Copia: 18 21 19 22
+</code></pre>
+<h4>Traza de ejecución</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Original</th>
+<th>Copia</th>
+<th>Identidad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Crear lista</td>
+<td><code>[18, 21, 19]</code></td>
+<td>—</td>
+<td>Un contenedor</td>
+</tr>
+<tr>
+<td>Ejecutar <code>copy()</code></td>
+<td><code>[18, 21, 19]</code></td>
+<td><code>[18, 21, 19]</code></td>
+<td>Dos contenedores</td>
+</tr>
+<tr>
+<td>Ejecutar <code>append(22)</code></td>
+<td><code>[18, 21, 19]</code></td>
+<td><code>[18, 21, 19, 22]</code></td>
+<td>Dos contenedores</td>
+</tr>
+<tr>
+<td>Retornar y mostrar</td>
+<td><code>[18, 21, 19]</code></td>
+<td><code>[18, 21, 19, 22]</code></td>
+<td>Sin modificaciones adicionales</td>
+</tr>
+</tbody></table></div>
+<p>La función de cálculo no imprime. La copia se crea antes de agregar el nuevo valor; invertir ese orden modificaría el original. La presentación utiliza el desempaquetado de argumentos de <code>print()</code> para separar los valores mediante espacios, sin convertirlos manualmente a cadenas.</p>
+<h4>Casos de comprobación</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th align="right">Nueva medición</th>
+<th>Retorno</th>
+<th>Original después de llamar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[18, 21, 19]</code></td>
+<td align="right">22</td>
+<td><code>[18, 21, 19, 22]</code></td>
+<td><code>[18, 21, 19]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td align="right">10</td>
+<td><code>[10]</code></td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>[5]</code></td>
+<td align="right">5</td>
+<td><code>[5, 5]</code></td>
+<td><code>[5]</code></td>
+</tr>
+<tr>
+<td><code>[0, -1]</code></td>
+<td align="right">0</td>
+<td><code>[0, -1, 0]</code></td>
+<td><code>[0, -1]</code></td>
+</tr>
+</tbody></table></div>
+<p>Comprobar además que <code>copia is mediciones</code> sea <code>False</code>.</p>
+<h4>Ejecución</h4>
+<p>Abrir una terminal dentro de <code>03/3.07-listas/python/ejemplos/</code> y ejecutar:</p>
+<pre><code class="language-bash">python3 --version
+python3 demo.py
+</code></pre>
+<p>En Windows, utilizar <code>py --version</code> y <code>py demo.py</code> cuando corresponda a la instalación disponible.</p>
+<p><a id="demo-2"></a></p>
+<h3>2.2 Gestionar una lista de productos</h3>
+<h4>Contexto y problema</h4>
+<p>Una aplicación mantiene una lista ordenada por llegada de nombres de productos. Permitir agregar productos al final o en una posición específica, retirar la primera coincidencia de un producto y generar una vista de consulta ordenada sin modificar la lista de trabajo. Mantener una copia inicial para comparar el estado anterior con el actual.</p>
+<h4>Requisitos y contratos</h4>
 <ul>
-<li>Registrar <code>evidencias/PC3.07.md</code> con comandos, versión real, salidas y explicación.</li>
-<li>Crear un commit funcional como <code>feat(pc3.07): implementar-regla-principal</code>.</li>
-<li>Obtener el hash real con <code>git rev-parse HEAD</code> y anotarlo en la evidencia.</li>
-<li>Revisar el cambio con <code>git show HASH</code> y comparar avances con <code>git diff HASH_ANTERIOR HASH_ACTUAL</code>. Sustituir los marcadores por hashes reales.</li>
-<li>Agregar una prueba de frontera distinta de las incluidas y justificar qué error detectaría.</li>
+<li>Recibir una lista de cadenas no vacías como estado inicial.</li>
+<li>Normalizar los nuevos nombres eliminando espacios externos y convirtiendo a minúsculas. Presuponer que los nombres iniciales ya están normalizados.</li>
+<li>Admitir duplicados. Retirar únicamente la primera coincidencia.</li>
+<li>Admitir posiciones enteras entre cero y la longitud inclusive para insertar. Utilizar <code>None</code> como posición opcional para agregar al final.</li>
+<li>Retornar <code>False</code> sin modificar la lista cuando un nombre esté vacío, la posición sea inválida o el producto que se desea retirar no exista.</li>
+<li>Retornar una lista nueva para la vista de consulta, con ordenamiento opcional y posibilidad de orden descendente.</li>
+<li>Separar normalización, operaciones mutadoras, consulta y presentación.</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Entrada</th>
+<th>Retorno y efecto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>normalizar_nombre</code></td>
+<td>Cadena</td>
+<td>Cadena normalizada</td>
+</tr>
+<tr>
+<td><code>agregar_producto</code></td>
+<td>Lista, nombre, posición opcional</td>
+<td>Booleano; modificar solo si es válido</td>
+</tr>
+<tr>
+<td><code>retirar_producto</code></td>
+<td>Lista, nombre</td>
+<td>Booleano; eliminar primera coincidencia si existe</td>
+</tr>
+<tr>
+<td><code>generar_vista</code></td>
+<td>Lista y dos booleanos opcionales</td>
+<td>Lista nueva; conservar entrada</td>
+</tr>
+<tr>
+<td><code>mostrar_lista</code></td>
+<td>Etiqueta y lista</td>
+<td>Mostrar estado; retornar <code>None</code></td>
+</tr>
+</tbody></table></div>
+<h4>Implementación completa</h4>
+<pre><code class="language-python">def normalizar_nombre(nombre):
+    return nombre.strip().lower()
+
+
+def agregar_producto(productos, nombre, posicion=None):
+    nombre = normalizar_nombre(nombre)
+    if nombre == &quot;&quot;:
+        return False
+    if posicion is None:
+        productos.append(nombre)
+        return True
+    if not 0 &lt;= posicion &lt;= len(productos):
+        return False
+    productos.insert(posicion, nombre)
+    return True
+
+
+def retirar_producto(productos, nombre):
+    nombre = normalizar_nombre(nombre)
+    if nombre not in productos:
+        return False
+    productos.remove(nombre)
+    return True
+
+
+def generar_vista(productos, ordenar=False, descendente=False):
+    vista = productos.copy()
+    if ordenar:
+        vista.sort(reverse=descendente)
+    return vista
+
+
+def mostrar_lista(etiqueta, productos):
+    print(f&quot;{etiqueta}: {len(productos)} productos&quot;)
+    if len(productos) == 0:
+        print(&quot;Sin productos&quot;)
+        return
+    print(&quot; | &quot;.join(productos))
+
+
+productos = [&quot;teclado&quot;, &quot;mouse&quot;, &quot;mouse&quot;]
+inicial = productos.copy()
+
+if not agregar_producto(productos, &quot; Monitor &quot;):
+    print(&quot;No se pudo agregar&quot;)
+if not agregar_producto(productos, &quot;Cable&quot;, posicion=1):
+    print(&quot;No se pudo agregar&quot;)
+if not retirar_producto(productos, &quot;MOUSE&quot;):
+    print(&quot;Producto no encontrado&quot;)
+if not agregar_producto(productos, &quot;adaptador&quot;, posicion=10):
+    print(&quot;No se pudo agregar&quot;)
+if not retirar_producto(productos, &quot;impresora&quot;):
+    print(&quot;Producto no encontrado&quot;)
+
+vista = generar_vista(productos, ordenar=True)
+mostrar_lista(&quot;Inicial&quot;, inicial)
+mostrar_lista(&quot;Actual&quot;, productos)
+mostrar_lista(&quot;Vista ordenada&quot;, vista)
+</code></pre>
+<h4>Salida esperada</h4>
+<pre><code class="language-text">No se pudo agregar
+Producto no encontrado
+Inicial: 3 productos
+teclado | mouse | mouse
+Actual: 4 productos
+teclado | cable | mouse | monitor
+Vista ordenada: 4 productos
+cable | monitor | mouse | teclado
+</code></pre>
+<h4>Traza de las modificaciones</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Retorno</th>
+<th>Estado de productos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inicialización</td>
+<td>—</td>
+<td><code>[&quot;teclado&quot;, &quot;mouse&quot;, &quot;mouse&quot;]</code></td>
+</tr>
+<tr>
+<td>Agregar monitor</td>
+<td><code>True</code></td>
+<td><code>[&quot;teclado&quot;, &quot;mouse&quot;, &quot;mouse&quot;, &quot;monitor&quot;]</code></td>
+</tr>
+<tr>
+<td>Insertar cable en 1</td>
+<td><code>True</code></td>
+<td><code>[&quot;teclado&quot;, &quot;cable&quot;, &quot;mouse&quot;, &quot;mouse&quot;, &quot;monitor&quot;]</code></td>
+</tr>
+<tr>
+<td>Retirar mouse</td>
+<td><code>True</code></td>
+<td><code>[&quot;teclado&quot;, &quot;cable&quot;, &quot;mouse&quot;, &quot;monitor&quot;]</code></td>
+</tr>
+<tr>
+<td>Insertar adaptador en 10</td>
+<td><code>False</code></td>
+<td>Sin cambios</td>
+</tr>
+<tr>
+<td>Retirar impresora</td>
+<td><code>False</code></td>
+<td>Sin cambios</td>
+</tr>
+<tr>
+<td>Generar vista ordenada</td>
+<td>Lista nueva</td>
+<td>Sin cambios</td>
+</tr>
+</tbody></table></div>
+<h4>Interpretación</h4>
+<p><strong>Normalización.</strong> La función retorna una nueva cadena; no altera el argumento original. Aplicar la misma regla al agregar y retirar evita diferencias por espacios externos o mayúsculas.</p>
+<p><strong>Mutación controlada.</strong> <code>agregar_producto</code> y <code>retirar_producto</code> modifican el objeto recibido de manera intencional. El retorno booleano comunica el éxito, no la lista. Las validaciones se realizan antes de modificar el contenedor.</p>
+<p><strong>Posición opcional.</strong> <code>None</code> indica que no se proporcionó una posición concreta. El índice 0 no equivale a omitir el argumento. La condición de inserción admite <code>len(productos)</code> como posición final.</p>
+<p><strong>Conservación.</strong> <code>inicial</code> y <code>vista</code> son contenedores independientes. La primera conserva el estado inicial; la segunda permite consultar los productos en otro orden sin modificar el orden de llegada.</p>
+<p><strong>Presentación.</strong> <code>join()</code> reúne cadenas con un separador. La lista vacía se trata como estado válido y se muestra un mensaje específico.</p>
+<h4>Casos de comprobación</h4>
+<p>Ejecutar cada fila con una lista nueva, sin acumular cambios entre casos.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Entrada inicial</th>
+<th>Retorno esperado</th>
+<th>Estado final de entrada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Agregar <code>&quot; A &quot;</code></td>
+<td><code>[]</code></td>
+<td><code>True</code></td>
+<td><code>[&quot;a&quot;]</code></td>
+</tr>
+<tr>
+<td>Insertar <code>&quot;b&quot;</code> en 0</td>
+<td><code>[&quot;a&quot;]</code></td>
+<td><code>True</code></td>
+<td><code>[&quot;b&quot;, &quot;a&quot;]</code></td>
+</tr>
+<tr>
+<td>Insertar <code>&quot;b&quot;</code> en 1</td>
+<td><code>[&quot;a&quot;]</code></td>
+<td><code>True</code></td>
+<td><code>[&quot;a&quot;, &quot;b&quot;]</code></td>
+</tr>
+<tr>
+<td>Insertar <code>&quot;b&quot;</code> en -1</td>
+<td><code>[&quot;a&quot;]</code></td>
+<td><code>False</code></td>
+<td><code>[&quot;a&quot;]</code></td>
+</tr>
+<tr>
+<td>Agregar <code>&quot;  &quot;</code></td>
+<td><code>[&quot;a&quot;]</code></td>
+<td><code>False</code></td>
+<td><code>[&quot;a&quot;]</code></td>
+</tr>
+<tr>
+<td>Retirar <code>&quot;A&quot;</code></td>
+<td><code>[&quot;a&quot;, &quot;a&quot;]</code></td>
+<td><code>True</code></td>
+<td><code>[&quot;a&quot;]</code></td>
+</tr>
+<tr>
+<td>Retirar <code>&quot;a&quot;</code></td>
+<td><code>[]</code></td>
+<td><code>False</code></td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td>Vista descendente ordenada</td>
+<td><code>[&quot;a&quot;, &quot;c&quot;, &quot;b&quot;]</code></td>
+<td><code>[&quot;c&quot;, &quot;b&quot;, &quot;a&quot;]</code></td>
+<td><code>[&quot;a&quot;, &quot;c&quot;, &quot;b&quot;]</code></td>
+</tr>
+<tr>
+<td>Vista sin ordenar</td>
+<td><code>[]</code></td>
+<td><code>[]</code></td>
+<td><code>[]</code></td>
+</tr>
+</tbody></table></div>
+<h4>Ejecución</h4>
+<p>Guardar el bloque completo en <code>gestion_productos.py</code> y ejecutar <code>python3 gestion_productos.py</code> o <code>py gestion_productos.py</code> en Windows. El nombre del archivo es una propuesta para esta demostración, no una referencia a un archivo externo existente.</p>
+<p><a id="ejercicios"></a></p>
+<h2>3. Ejercicios prácticos</h2>
+<p>Resolver los ejercicios en orden. Implementar las funciones indicadas y comprobarlas mediante llamadas directas. Presuponer los tipos especificados y listas unidimensionales de elementos inmutables. Cuando una función de cálculo rechace un índice, intervalo o dominio, retornar <code>None</code>, salvo que se establezca otro indicador. Mostrar los mensajes desde el código llamador. No utilizar manejo de excepciones, matrices, diccionarios, conjuntos ni comprensiones de listas. Conservar el original cuando el enunciado lo exija y comprobar tanto la igualdad de contenido como la independencia del contenedor. Registrar al menos una comprobación adicional por ejercicio.</p>
+<h3>3.01 · Consulta inicial</h3>
+<p><strong>Enunciado.</strong> Definir <code>mostrar_consulta(datos)</code> para mostrar la longitud y el primer elemento de una lista de enteros, separados por un espacio. Si está vacía, mostrar <code>Sin datos</code>. No modificar la entrada.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Salida esperada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[4, 7, 9]</code></td>
+<td><code>3 4</code></td>
+</tr>
+<tr>
+<td><code>[0]</code></td>
+<td><code>1 0</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td>Sin datos</td>
+</tr>
+</tbody></table></div>
+<h3>3.02 · Agregar al final</h3>
+<p><strong>Enunciado.</strong> Definir <code>agregar(datos, valor)</code> para agregar un entero al final de la lista recibida. Modificar el original y retornar <code>None</code>. Mostrar el estado final desde el código llamador.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Lista inicial</th>
+<th align="right">Valor</th>
+<th>Estado final</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[2, 4]</code></td>
+<td align="right">8</td>
+<td><code>[2, 4, 8]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td align="right">0</td>
+<td><code>[0]</code></td>
+</tr>
+<tr>
+<td><code>[3]</code></td>
+<td align="right">3</td>
+<td><code>[3, 3]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.03 · Reemplazo por posición</h3>
+<p><strong>Enunciado.</strong> Definir <code>reemplazar(datos, posicion, valor)</code> para modificar un elemento de la lista original. Admitir únicamente índices no negativos menores que la longitud. Retornar <code>True</code> si se realizó el reemplazo y <code>False</code> si el índice es inválido. Conservar la longitud.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Lista inicial</th>
+<th align="right">Posición</th>
+<th align="right">Valor</th>
+<th>Retorno</th>
+<th>Estado final</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[5, 6, 7]</code></td>
+<td align="right">1</td>
+<td align="right">20</td>
+<td><code>True</code></td>
+<td><code>[5, 20, 7]</code></td>
+</tr>
+<tr>
+<td><code>[5]</code></td>
+<td align="right">0</td>
+<td align="right">5</td>
+<td><code>True</code></td>
+<td><code>[5]</code></td>
+</tr>
+<tr>
+<td><code>[5]</code></td>
+<td align="right">-1</td>
+<td align="right">2</td>
+<td><code>False</code></td>
+<td><code>[5]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td align="right">0</td>
+<td align="right">2</td>
+<td><code>False</code></td>
+<td><code>[]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.04 · Eliminar por posición</h3>
+<p><strong>Enunciado.</strong> Definir <code>extraer(datos, posicion)</code> para eliminar y retornar el entero ubicado en un índice no negativo válido. Retornar <code>None</code> si el índice es inválido, sin modificar la lista. Mostrar el elemento eliminado y la lista final desde el código llamador.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Lista inicial</th>
+<th align="right">Posición</th>
+<th>Retorno</th>
+<th>Estado final</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[5, 6, 7]</code></td>
+<td align="right">1</td>
+<td>6</td>
+<td><code>[5, 7]</code></td>
+</tr>
+<tr>
+<td><code>[0]</code></td>
+<td align="right">0</td>
+<td>0</td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>[1, 2]</code></td>
+<td align="right">2</td>
+<td><code>None</code></td>
+<td><code>[1, 2]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td align="right">0</td>
+<td><code>None</code></td>
+<td><code>[]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.05 · Copia independiente</h3>
+<p><strong>Enunciado.</strong> Definir <code>ampliar(datos, valor)</code> para retornar una lista nueva con el valor agregado al final. Conservar la entrada, incluidos orden y duplicados. Comprobar que el resultado no sea el mismo objeto que la entrada.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th align="right">Valor</th>
+<th>Retorno</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[1, 2]</code></td>
+<td align="right">3</td>
+<td><code>[1, 2, 3]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td align="right">4</td>
+<td><code>[4]</code></td>
+</tr>
+<tr>
+<td><code>[2, 2]</code></td>
+<td align="right">2</td>
+<td><code>[2, 2, 2]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.06 · Selección de rango</h3>
+<p><strong>Enunciado.</strong> Definir <code>segmento(datos, inicio, fin)</code> para retornar un corte con extremo final inclusivo. Exigir <code>0 &lt;= inicio &lt;= fin &lt; len(datos)</code>. Retornar <code>None</code> para intervalos inválidos. No modificar la entrada.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th align="right">Inicio</th>
+<th align="right">Fin</th>
+<th>Retorno</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[10, 20, 30, 40, 50]</code></td>
+<td align="right">1</td>
+<td align="right">3</td>
+<td><code>[20, 30, 40]</code></td>
+</tr>
+<tr>
+<td><code>[10, 20]</code></td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td><code>[20]</code></td>
+</tr>
+<tr>
+<td><code>[10, 20]</code></td>
+<td align="right">0</td>
+<td align="right">2</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td><code>None</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.07 · Orden conservado</h3>
+<p><strong>Enunciado.</strong> Definir <code>ordenar_copia(datos, descendente=False)</code> para retornar una lista nueva ordenada en sentido ascendente por defecto o descendente cuando se solicite. Conservar el orden original y los duplicados.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Llamada</th>
+<th>Retorno</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ordenar_copia([8, 2, 5])</code></td>
+<td><code>[2, 5, 8]</code></td>
+</tr>
+<tr>
+<td><code>ordenar_copia([8, 2, 5], True)</code></td>
+<td><code>[8, 5, 2]</code></td>
+</tr>
+<tr>
+<td><code>ordenar_copia([2, 1, 2])</code></td>
+<td><code>[1, 2, 2]</code></td>
+</tr>
+<tr>
+<td><code>ordenar_copia([])</code></td>
+<td><code>[]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.08 · Rotación simple</h3>
+<p><strong>Enunciado.</strong> Definir <code>rotar_derecha(datos)</code> para mover el último elemento al inicio y retornar una lista nueva. Admitir listas vacías y unitarias sin modificar su contenido. No modificar la entrada.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Retorno</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[1, 2, 3, 4]</code></td>
+<td><code>[4, 1, 2, 3]</code></td>
+</tr>
+<tr>
+<td><code>[7]</code></td>
+<td><code>[7]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>[2, 2, 3]</code></td>
+<td><code>[3, 2, 2]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.09 · Inserción validada</h3>
+<p><strong>Enunciado.</strong> Definir <code>insertar(datos, valor, posicion=None)</code> para modificar la lista original. Agregar al final cuando se omita la posición; admitir explícitamente índices de cero a la longitud inclusive. Retornar <code>True</code> si se insertó y <code>False</code> en caso contrario. No depender del ajuste automático de <code>insert()</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Lista inicial</th>
+<th align="right">Valor</th>
+<th>Posición</th>
+<th>Retorno</th>
+<th>Estado final</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[1, 2, 3]</code></td>
+<td align="right">9</td>
+<td>2</td>
+<td><code>True</code></td>
+<td><code>[1, 2, 9, 3]</code></td>
+</tr>
+<tr>
+<td><code>[1, 2]</code></td>
+<td align="right">9</td>
+<td>Omitida</td>
+<td><code>True</code></td>
+<td><code>[1, 2, 9]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td align="right">9</td>
+<td>0</td>
+<td><code>True</code></td>
+<td><code>[9]</code></td>
+</tr>
+<tr>
+<td><code>[1]</code></td>
+<td align="right">9</td>
+<td>2</td>
+<td><code>False</code></td>
+<td><code>[1]</code></td>
+</tr>
+<tr>
+<td><code>[1]</code></td>
+<td align="right">9</td>
+<td>-1</td>
+<td><code>False</code></td>
+<td><code>[1]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.10 · Intercambio de extremos</h3>
+<p><strong>Enunciado.</strong> Definir <code>intercambiar_extremos(datos)</code> para retornar una copia con el primer y último elemento intercambiados. Mantener vacías y unitarias sin cambios de contenido, pero retornar siempre un contenedor nuevo. No ordenar la lista.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Retorno</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[8, 2, 3, 4]</code></td>
+<td><code>[4, 2, 3, 8]</code></td>
+</tr>
+<tr>
+<td><code>[1, 2]</code></td>
+<td><code>[2, 1]</code></td>
+</tr>
+<tr>
+<td><code>[7]</code></td>
+<td><code>[7]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td><code>[]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.11 · Frecuencia de un valor</h3>
+<p><strong>Enunciado.</strong> Definir <code>frecuencia(datos, valor)</code> para retornar la cantidad de apariciones de un entero. Utilizar el método incorporado correspondiente. Definir <code>mostrar_frecuencia(datos, valor)</code> para mostrar <code>No encontrado</code> cuando la frecuencia sea cero y <code>Coincidencias: N</code> en otro caso. No modificar la entrada.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th align="right">Valor</th>
+<th align="right">Retorno</th>
+<th>Presentación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[4, 8, 4, 2]</code></td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td>Coincidencias: 2</td>
+</tr>
+<tr>
+<td><code>[4, 8]</code></td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td>No encontrado</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td>No encontrado</td>
+</tr>
+</tbody></table></div>
+<h3>3.12 · Eliminar la primera coincidencia</h3>
+<p><strong>Enunciado.</strong> Definir <code>sin_primero(datos, valor)</code> para retornar una copia sin la primera aparición del valor. Si no existe, retornar una copia sin cambios. Conservar el original y las apariciones posteriores.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th align="right">Valor</th>
+<th>Retorno</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[2, 4, 2, 8]</code></td>
+<td align="right">2</td>
+<td><code>[4, 2, 8]</code></td>
+</tr>
+<tr>
+<td><code>[2]</code></td>
+<td align="right">2</td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>[1, 3]</code></td>
+<td align="right">2</td>
+<td><code>[1, 3]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td align="right">2</td>
+<td><code>[]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.13 · Combinar registros</h3>
+<p><strong>Enunciado.</strong> Definir <code>combinar(primera, segunda, invertir=False)</code> para retornar una lista nueva con los elementos de la primera seguidos por los de la segunda. Si <code>invertir</code> es verdadero, invertir el resultado completo. Conservar ambas entradas y todos los duplicados.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Primera</th>
+<th>Segunda</th>
+<th>Invertir</th>
+<th>Retorno</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[1, 2]</code></td>
+<td><code>[3, 4]</code></td>
+<td><code>False</code></td>
+<td><code>[1, 2, 3, 4]</code></td>
+</tr>
+<tr>
+<td><code>[1, 2]</code></td>
+<td><code>[3, 4]</code></td>
+<td><code>True</code></td>
+<td><code>[4, 3, 2, 1]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td><code>[5, 5]</code></td>
+<td>Omitido</td>
+<td><code>[5, 5]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td><code>[]</code></td>
+<td>Omitido</td>
+<td><code>[]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.14 · Inicialización configurable</h3>
+<p><strong>Enunciado.</strong> Definir <code>crear_vector(cantidad, valor=0)</code> para retornar una lista de enteros con la cantidad indicada de elementos iguales al valor. Admitir cantidad cero y rechazar cantidades negativas. No utilizar una lista mutable como valor predeterminado.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Llamada</th>
+<th>Retorno</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>crear_vector(4)</code></td>
+<td><code>[0, 0, 0, 0]</code></td>
+</tr>
+<tr>
+<td><code>crear_vector(3, 7)</code></td>
+<td><code>[7, 7, 7]</code></td>
+</tr>
+<tr>
+<td><code>crear_vector(0)</code></td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>crear_vector(-1)</code></td>
+<td><code>None</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.15 · Selección de elementos alternos</h3>
+<p><strong>Enunciado.</strong> Definir <code>seleccionar_alternos(datos, inicio=0)</code> para retornar los elementos ubicados en posiciones <code>inicio</code>, <code>inicio+2</code> y siguientes. Admitir únicamente inicio 0 o 1. Si no hay posiciones disponibles, retornar una lista vacía. No modificar la entrada ni utilizar ciclos.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th align="right">Inicio</th>
+<th>Retorno</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[10, 20, 30, 40, 50]</code></td>
+<td align="right">0</td>
+<td><code>[10, 30, 50]</code></td>
+</tr>
+<tr>
+<td><code>[10, 20, 30, 40, 50]</code></td>
+<td align="right">1</td>
+<td><code>[20, 40]</code></td>
+</tr>
+<tr>
+<td><code>[10]</code></td>
+<td align="right">1</td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td align="right">0</td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>[10, 20]</code></td>
+<td align="right">2</td>
+<td><code>None</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.16 · Sustituir un segmento</h3>
+<p><strong>Enunciado.</strong> Definir <code>sustituir_segmento(datos, inicio, fin, nuevos)</code> para retornar una copia en la que se sustituya el corte de extremo final exclusivo por los elementos de <code>nuevos</code>. Exigir <code>0 &lt;= inicio &lt;= fin &lt;= len(datos)</code>. Admitir que el tamaño cambie y que el segmento o la lista de reemplazo estén vacíos. Conservar ambas entradas.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Datos</th>
+<th align="right">Inicio</th>
+<th align="right">Fin</th>
+<th>Nuevos</th>
+<th>Retorno</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[1, 2, 3, 4]</code></td>
+<td align="right">1</td>
+<td align="right">3</td>
+<td><code>[8, 9, 10]</code></td>
+<td><code>[1, 8, 9, 10, 4]</code></td>
+</tr>
+<tr>
+<td><code>[1, 2, 3]</code></td>
+<td align="right">1</td>
+<td align="right">2</td>
+<td><code>[]</code></td>
+<td><code>[1, 3]</code></td>
+</tr>
+<tr>
+<td><code>[1, 2]</code></td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td><code>[9]</code></td>
+<td><code>[1, 9, 2]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td><code>[5]</code></td>
+<td><code>[5]</code></td>
+</tr>
+<tr>
+<td><code>[1]</code></td>
+<td align="right">0</td>
+<td align="right">2</td>
+<td><code>[5]</code></td>
+<td><code>None</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.17 · Rotación configurable</h3>
+<p><strong>Enunciado.</strong> Definir <code>rotar(datos, pasos=1, derecha=True)</code> para retornar una lista nueva rotada circularmente. Admitir pasos enteros no negativos, incluso mayores que la longitud; rechazar negativos. Para una lista vacía y pasos válidos, retornar <code>[]</code>. Conservar la entrada. Utilizar cortes y el residuo para reducir la cantidad de pasos, sin repetir desplazamientos uno a uno.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Llamada</th>
+<th>Retorno</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>rotar([1, 2, 3, 4])</code></td>
+<td><code>[4, 1, 2, 3]</code></td>
+</tr>
+<tr>
+<td><code>rotar([1, 2, 3, 4], 2)</code></td>
+<td><code>[3, 4, 1, 2]</code></td>
+</tr>
+<tr>
+<td><code>rotar([1, 2, 3, 4], 5, False)</code></td>
+<td><code>[2, 3, 4, 1]</code></td>
+</tr>
+<tr>
+<td><code>rotar([1, 2], 0)</code></td>
+<td><code>[1, 2]</code></td>
+</tr>
+<tr>
+<td><code>rotar([], 3)</code></td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>rotar([1], -1)</code></td>
+<td><code>None</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.18 · Registrar nombres únicos</h3>
+<p><strong>Enunciado.</strong> Definir <code>registrar_nombre(nombres, nombre, posicion=None)</code> para agregar un nombre normalizado mediante <code>strip()</code> y <code>lower()</code>. Presuponer que la lista inicial contiene nombres normalizados, no vacíos y únicos. Rechazar nombres vacíos, duplicados e índices inválidos sin modificar la entrada. Retornar <code>True</code> si se agregó y <code>False</code> en caso contrario. Admitir posición final y utilizarla por defecto.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Lista inicial</th>
+<th>Nombre</th>
+<th>Posición</th>
+<th>Retorno</th>
+<th>Estado final</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[&quot;ana&quot;]</code></td>
+<td><code>&quot; Luis &quot;</code></td>
+<td>Omitida</td>
+<td><code>True</code></td>
+<td><code>[&quot;ana&quot;, &quot;luis&quot;]</code></td>
+</tr>
+<tr>
+<td><code>[&quot;ana&quot;]</code></td>
+<td><code>&quot;ANA&quot;</code></td>
+<td>0</td>
+<td><code>False</code></td>
+<td><code>[&quot;ana&quot;]</code></td>
+</tr>
+<tr>
+<td><code>[&quot;ana&quot;]</code></td>
+<td><code>&quot;  &quot;</code></td>
+<td>0</td>
+<td><code>False</code></td>
+<td><code>[&quot;ana&quot;]</code></td>
+</tr>
+<tr>
+<td><code>[&quot;ana&quot;]</code></td>
+<td><code>&quot;eva&quot;</code></td>
+<td>2</td>
+<td><code>False</code></td>
+<td><code>[&quot;ana&quot;]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td><code>&quot;Eva&quot;</code></td>
+<td>0</td>
+<td><code>True</code></td>
+<td><code>[&quot;eva&quot;]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.19 · Trasladar un elemento</h3>
+<p><strong>Enunciado.</strong> Definir <code>trasladar(datos, origen, destino)</code> para retornar una lista nueva con el elemento de la posición origen trasladado a la posición destino. Interpretar destino como el índice final del elemento en la lista resultante. Exigir que ambos índices sean no negativos y menores que la longitud original. Retornar <code>None</code> si alguno es inválido. Conservar la longitud, los duplicados y el orden relativo de los demás elementos. No modificar el original.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th align="right">Origen</th>
+<th align="right">Destino</th>
+<th>Retorno</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[10, 20, 30, 40]</code></td>
+<td align="right">0</td>
+<td align="right">2</td>
+<td><code>[20, 30, 10, 40]</code></td>
+</tr>
+<tr>
+<td><code>[10, 20, 30, 40]</code></td>
+<td align="right">3</td>
+<td align="right">0</td>
+<td><code>[40, 10, 20, 30]</code></td>
+</tr>
+<tr>
+<td><code>[10, 20]</code></td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td><code>[10, 20]</code></td>
+</tr>
+<tr>
+<td><code>[7]</code></td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td><code>[7]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>[10, 20]</code></td>
+<td align="right">0</td>
+<td align="right">2</td>
+<td><code>None</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.20 · Preparar una vista de consulta</h3>
+<p><strong>Enunciado.</strong> Diseñar una función <code>generar_vista(datos, limite=None, ordenar=False, descendente=False)</code> para retornar una lista nueva de enteros. Cuando se active <code>ordenar</code>, ordenar en sentido ascendente o descendente según el parámetro correspondiente. Aplicar el límite después del ordenamiento. Si se omite el límite, incluir todos los elementos; admitir cero y límites superiores a la longitud, y rechazar límites negativos. Si <code>ordenar</code> es falso, ignorar <code>descendente</code>. Definir una función de presentación que muestre <code>Vista inválida</code> si el resultado es <code>None</code>, <code>Sin datos</code> si es una lista vacía o los elementos separados por espacios en otro caso. Conservar el original en todas las llamadas.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Llamada</th>
+<th>Retorno</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>generar_vista([8, 2, 5])</code></td>
+<td><code>[8, 2, 5]</code></td>
+</tr>
+<tr>
+<td><code>generar_vista([8, 2, 5], limite=2)</code></td>
+<td><code>[8, 2]</code></td>
+</tr>
+<tr>
+<td><code>generar_vista([8, 2, 5], limite=2, ordenar=True)</code></td>
+<td><code>[2, 5]</code></td>
+</tr>
+<tr>
+<td><code>generar_vista([8, 2, 5], limite=2, ordenar=True, descendente=True)</code></td>
+<td><code>[8, 5]</code></td>
+</tr>
+<tr>
+<td><code>generar_vista([8, 2, 5], limite=0)</code></td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>generar_vista([8, 2, 5], limite=10)</code></td>
+<td><code>[8, 2, 5]</code></td>
+</tr>
+<tr>
+<td><code>generar_vista([8, 2, 5], limite=-1)</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>generar_vista([])</code></td>
+<td><code>[]</code></td>
+</tr>
+</tbody></table></div>
+<p><a id="pc"></a></p>
+<h2>4. PC3.07 · Práctica de clase: actualización de una copia independiente</h2>
+<h3>Contexto y enunciado</h3>
+<p>Una aplicación conserva una lista de mediciones enteras en el orden en que fueron registradas. Antes de confirmar una corrección, necesita generar una versión preliminar que reemplace una medición en una posición determinada, sin modificar el registro original. La corrección puede coincidir con el valor existente; aun en ese caso, el resultado debe ser un contenedor independiente.</p>
+<p>Implementar <code>actualizar_copia(datos, posicion, valor)</code> para retornar una lista nueva con exactamente un elemento reemplazado. Exigir un índice entero no negativo estrictamente menor que la longitud. Rechazar una lista vacía o una posición inválida retornando <code>None</code>. Separar la validación, la actualización y la presentación. No ordenar, eliminar ni agregar elementos.</p>
+<h3>Requisitos funcionales y contratos</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Entradas</th>
+<th>Resultado y comportamiento</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>es_posicion_valida(datos, posicion)</code></td>
+<td>Lista de enteros y posición entera</td>
+<td>Retornar <code>True</code> si <code>0 &lt;= posicion &lt; len(datos)</code>; <code>False</code> en otro caso. No modificar la lista.</td>
+</tr>
+<tr>
+<td><code>actualizar_copia(datos, posicion, valor)</code></td>
+<td>Lista de enteros, posición y nuevo entero</td>
+<td>Retornar una lista nueva con el reemplazo o <code>None</code> si la posición es inválida. Reutilizar la validación.</td>
+</tr>
+<tr>
+<td><code>mostrar_resultado(datos, resultado)</code></td>
+<td>Lista original y lista resultante o <code>None</code></td>
+<td>Mostrar las dos listas con etiquetas <code>Original:</code> y <code>Copia:</code> cuando exista resultado; mostrar únicamente <code>Índice inválido</code> en otro caso. Retornar <code>None</code>.</td>
+</tr>
+</tbody></table></div>
+<p>Presuponer tipos correctos. Admitir cualquier entero como elemento, incluido cero y valores negativos. Comprobar las funciones con llamadas directas; no exigir lectura por teclado. El código principal debe coordinar la actualización y la presentación.</p>
+<h3>Restricciones de implementación</h3>
+<ul>
+<li>Resolver en Python para esta versión del material.</li>
+<li>Mantener los nombres y responsabilidades indicados.</li>
+<li>No modificar la lista original, incluso si la posición es inválida.</li>
+<li>Conservar longitud, orden y valores de las posiciones no seleccionadas.</li>
+<li>Retornar una lista nueva en cada llamada válida, incluso cuando el nuevo valor coincida con el anterior.</li>
+<li>Rechazar índices negativos aunque Python los admita de forma nativa.</li>
+<li>Utilizar condiciones, funciones y operaciones de listas estudiadas; no utilizar matrices, diccionarios, conjuntos, bibliotecas externas ni manejo de excepciones.</li>
+<li>No realizar lecturas ni impresiones dentro de las funciones de validación y actualización.</li>
+</ul>
+<h3>Casos de aceptación</h3>
+<p>Ejecutar cada caso de manera independiente. En todos los casos, el original después de la llamada debe conservar exactamente el contenido de la entrada.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Datos</th>
+<th align="right">Posición</th>
+<th align="right">Valor</th>
+<th>Retorno de <code>actualizar_copia</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[4, 8, 2]</code></td>
+<td align="right">1</td>
+<td align="right">9</td>
+<td><code>[4, 9, 2]</code></td>
+</tr>
+<tr>
+<td><code>[4]</code></td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td><code>[0]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>[4]</code></td>
+<td align="right">-1</td>
+<td align="right">3</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>[4, 8, 2]</code></td>
+<td align="right">0</td>
+<td align="right">-5</td>
+<td><code>[-5, 8, 2]</code></td>
+</tr>
+<tr>
+<td><code>[4, 8, 2]</code></td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td><code>[4, 8, 0]</code></td>
+</tr>
+<tr>
+<td><code>[4, 8, 2]</code></td>
+<td align="right">3</td>
+<td align="right">9</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>[4, 8, 2]</code></td>
+<td align="right">10</td>
+<td align="right">9</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>[4, 4, 4]</code></td>
+<td align="right">1</td>
+<td align="right">9</td>
+<td><code>[4, 9, 4]</code></td>
+</tr>
+<tr>
+<td><code>[4, 8, 2]</code></td>
+<td align="right">1</td>
+<td align="right">8</td>
+<td><code>[4, 8, 2]</code></td>
+</tr>
+<tr>
+<td><code>[0, -2, 0]</code></td>
+<td align="right">2</td>
+<td align="right">-3</td>
+<td><code>[0, -2, -3]</code></td>
+</tr>
+</tbody></table></div>
+<p>Para el primer caso, la presentación esperada es:</p>
+<pre><code class="language-text">Original: [4, 8, 2]
+Copia: [4, 9, 2]
+</code></pre>
+<p>Para un índice inválido:</p>
+<pre><code class="language-text">Índice inválido
+</code></pre>
+<h3>Comprobaciones de identidad y conservación</h3>
+<p>Además de comparar los valores esperados, comprobar que:</p>
+<ul>
+<li><code>resultado is datos</code> sea <code>False</code> para toda llamada válida.</li>
+<li>Modificar posteriormente un elemento de la lista resultante no altere el original.</li>
+<li>Dos llamadas válidas con los mismos argumentos produzcan listas iguales en contenido, pero diferentes en identidad.</li>
+<li>Una llamada inválida posterior a una válida no modifique la entrada ni un resultado anterior.</li>
+</ul>
+<h3>Entregables y evidencias</h3>
+<p>Crear una carpeta personal <code>PC3.07</code> separada de las demostraciones. Guardar la implementación en <code>solucion.py</code>. Registrar en <code>evidencias/PC3.07.md</code> los contratos, la descomposición, la versión real de Python, los comandos, las entradas, los resultados esperados, los resultados obtenidos y las comprobaciones de identidad. Incorporar una prueba adicional de frontera y justificar qué error permitiría detectar.</p>
+<p>Ejecutar desde la carpeta de trabajo:</p>
+<pre><code class="language-bash">python3 --version
+python3 solucion.py
+</code></pre>
+<p>En Windows, utilizar <code>py --version</code> y <code>py solucion.py</code> cuando corresponda. Realizar las pruebas mediante llamadas directas con los argumentos de la tabla. No se requiere redirección de archivos de entrada porque el contrato no exige lectura interactiva.</p>
+<h3>Registro en Git</h3>
+<ul>
+<li>Crear un commit funcional, por ejemplo <code>feat(pc3.07): implementar-regla-principal</code>.</li>
+<li>Obtener el hash real mediante <code>git rev-parse HEAD</code> y anotarlo en la evidencia.</li>
+<li>Revisar el cambio mediante <code>git show HASH</code> y comparar avances mediante <code>git diff HASH_ANTERIOR HASH_ACTUAL</code> cuando exista un commit anterior. Sustituir los marcadores por hashes reales.</li>
+<li>Conservar evidencias coherentes con la versión entregada.</li>
 </ul>
 <p>No se requiere proyecto acumulativo ni rúbrica individual de esta PC.</p>
 <p><a id="esencial"></a></p>
 <h2>Lo esencial</h2>
 <ul>
-<li>Distinguir índice y valor.</li>
-<li>Diferenciar alias de copia.</li>
-<li>Definir comportamiento para colección vacía.</li>
+<li><code>list</code> representa una secuencia ordenada, mutable y de longitud variable; admite elementos repetidos y listas vacías.</li>
+<li>Diferenciar índice, valor y longitud. Validar el dominio del índice según la operación y el contrato.</li>
+<li>El slicing retorna otra lista; la asignación a un corte modifica el contenedor existente.</li>
+<li><code>append()</code>, <code>insert()</code>, <code>extend()</code>, <code>remove()</code>, <code>clear()</code>, <code>sort()</code> y <code>reverse()</code> modifican la lista y retornan <code>None</code>. <code>pop()</code> modifica y retorna el elemento eliminado.</li>
+<li><code>in</code>, <code>count()</code> e <code>index()</code> responden preguntas distintas: pertenencia, frecuencia y posición.</li>
+<li><code>+</code>, <code>sorted()</code> y las copias superficiales permiten producir contenedores nuevos. <code>+=</code> sobre listas modifica el objeto existente.</li>
+<li>Una asignación entre nombres no copia la lista. <code>==</code> compara contenido; <code>is</code> comprueba identidad.</li>
+<li>Una copia superficial independiza el contenedor, no necesariamente sus elementos mutables.</li>
+<li>Diferenciar una lista vacía válida de <code>None</code> como ausencia de resultado.</li>
+<li>Documentar si una función modifica la entrada. Evitar listas mutables como valores predeterminados.</li>
+<li>Comprobar listas vacías, unitarias, duplicados, límites de índices, conservación del original e independencia de resultados.</li>
 </ul>
+<p><a id="referencias"></a></p>
 <h2>Referencias técnicas</h2>
 <ul>
-<li><a href="https://docs.python.org/3.14/tutorial/">Tutorial oficial de Python</a></li>
-<li><a href="https://docs.python.org/3.14/library/">Biblioteca estándar de Python</a></li>
+<li><a href="https://docs.python.org/3.14/tutorial/">Tutorial oficial de Python 3.14</a>.</li>
+<li><a href="https://docs.python.org/3.14/tutorial/introduction.html#lists">Python: introducción a las listas</a>.</li>
+<li><a href="https://docs.python.org/3.14/tutorial/datastructures.html#more-on-lists">Python: estructuras de datos y métodos de listas</a>.</li>
+<li><a href="https://docs.python.org/3.14/library/stdtypes.html#sequence-types-list-tuple-range">Python: tipos de secuencia</a>.</li>
+<li><a href="https://docs.python.org/3.14/library/stdtypes.html#mutable-sequence-types">Python: tipos de secuencia mutables</a>.</li>
+<li><a href="https://docs.python.org/3.14/library/copy.html">Python: operaciones de copia superficial y profunda</a>.</li>
+<li><a href="https://docs.python.org/3.14/tutorial/controlflow.html#default-argument-values">Python: argumentos predeterminados</a>.</li>
+<li><a href="https://docs.python.org/3.14/library/functions.html">Python: funciones incorporadas</a>.</li>
 </ul>
-<p> <a href="../../3.06-cadenas/python/material.html">Anterior</a> · <a href="../../3.08-listas-recorridos/python/material.html">Siguiente</a></p>
+<p><a href="../../3.06-cadenas/python/material.html">Anterior: Cadenas</a> · <a href="../../3.08-listas-recorridos/python/material.html">Siguiente: Listas y recorridos</a></p>
 <nav class="article-nav" aria-label="Recursos del contenido"><a href="../../../index.html" target="_top">Índice del curso</a><a href="../../3.06-cadenas/python/index.html">Anterior</a><a href="../../3.08-listas-recorridos/python/index.html">Siguiente</a></nav></main><script>if(parent!==window)parent.postMessage({type:'course-resource',id:"3.07-python"},'*');</script></body></html>

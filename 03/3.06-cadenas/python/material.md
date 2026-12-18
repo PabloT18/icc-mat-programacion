@@ -54,7 +54,6 @@ Este tema integra las decisiones, los ciclos y las funciones estudiados anterior
   - [1.11 Contratos de formato y validación](#contratos)
   - [1.12 Conversiones y validación de entradas numéricas](#conversiones)
   - [1.13 Errores frecuentes y buenas prácticas](#errores)
-  - [Síntesis visual](#sintesis)
 - [2. Demostraciones guiadas](#demostracion)
   - [2.1 Normalizar un nombre y contar vocales](#demo-1)
   - [2.2 Procesar un mensaje de registro](#demo-2)
@@ -992,32 +991,7 @@ El formato de este ejemplo no admite signos, puntos ni notación científica. Pa
 
 Separar las funciones de cálculo, validación y presentación. Utilizar nombres que expresen el contrato, conservar el original cuando se requiera trazabilidad y evitar normalizaciones no solicitadas. Comprobar los valores retornados por las operaciones de búsqueda antes de emplearlos como índices. Elegir un método incorporado cuando resuelva exactamente el contrato; utilizar ciclos explícitos cuando el objetivo académico sea desarrollar el algoritmo.
 
-<a id="sintesis"></a>
 
-### Síntesis visual
-
-![Infografía técnica del tema](../assets/infografia.svg)
-
-```text
-Texto original
-     |
-     v
-Normalización permitida
-     |
-     v
-Longitud y repertorio ---- inválido ---> Diagnóstico
-     |
-     v
-Recorrido / búsqueda / transformación
-     |
-     v
-Resultado retornado
-     |
-     v
-Presentación
-```
-
-El esquema representa responsabilidades posibles, no una secuencia obligatoria para todo procesamiento. Por ejemplo, un contador puede operar directamente sobre el texto original si así lo requiere su contrato.
 
 <a id="demostracion"></a>
 
