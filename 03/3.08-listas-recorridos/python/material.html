@@ -24,54 +24,1087 @@
 </head><body><a class="skip" href="#contenido">Ir al material</a><main class="page" id="contenido"><nav class="article-nav" aria-label="Recursos del contenido"><a href="../../../index.html" target="_top">Índice del curso</a><a href="../../3.07-listas/python/index.html">Anterior</a><a href="../../3.09-matrices/python/index.html">Siguiente</a></nav><h1>Programación</h1>
 <p><img src="../../../assets/logos/ups-computacion.png" alt="UPS · Carrera de Computación"></p>
 <h2>3.08 · Recorridos, búsqueda y transformación · Python</h2>
-<p><strong>Autor:</strong> Ing. Pablo Torres, Mgtr.<br><strong>Unidad 3:</strong> Lenguaje de Programación  </p>
-<p> <a href="../../3.07-listas/python/material.html">Anterior</a> · <a href="../../3.09-matrices/python/material.html">Siguiente</a></p>
-<p><a href="#concepto-1">Conceptos</a> · <a href="#demostracion">Demostración</a> · <a href="#pc">Práctica de clase</a> · <a href="#esencial">Lo esencial</a></p>
-<p><strong>Contexto.</strong> Revisar un conjunto de consumos permite practicar búsqueda, filtrado, transformación y reducción. Cada patrón produce un tipo de resultado diferente y requiere un estado distinto.</p>
-<p><strong>Prerrequisitos.</strong> Listas, funciones y ciclos.</p>
+<p><strong>Universidad Politécnica Salesiana</strong> · Ingeniería en Ciencias de la Computación · Cuenca<br><strong>Unidad 3:</strong> Lenguaje de Programación<br><strong>Docente:</strong> Ing. Pablo Torres, Mgtr.<br><strong>Contacto:</strong> <a href="mailto:ptorresp@ups.edu.ec">ptorresp@ups.edu.ec</a></p>
+<ul>
+<li><a href="#concepto-1">Conceptos</a></li>
+<li><a href="#demostracion">Demostraciones</a></li>
+<li><a href="#ejercicios">Ejercicios</a></li>
+<li><a href="#pc">Práctica de clase</a></li>
+<li><a href="#esencial">Lo esencial</a></li>
+</ul>
+<p><a id="descripcion"></a></p>
+<h2>Descripción general</h2>
+<p>Una lista permite almacenar varias observaciones, pero su utilidad depende de los algoritmos que permiten consultarlas y procesarlas. Un sistema de consumos puede localizar una lectura, seleccionar valores válidos, convertir unidades y calcular un resumen. Aunque todas estas operaciones utilizan ciclos, sus resultados y estados son diferentes.</p>
+<p>Este tema estudia los patrones de recorrido, búsqueda, filtrado, transformación y reducción como operaciones reutilizables. También incorpora acumulados parciales, comparación de vecinos, eliminación estable de duplicados y mezcla de listas ordenadas. El objetivo es seleccionar un patrón según el contrato y justificar su comportamiento mediante trazas e invariantes.</p>
+<p><strong>Prerrequisitos:</strong> condiciones, ciclos, funciones, parámetros obligatorios y opcionales, cadenas, listas, índices, slicing, mutabilidad y copias. Presuponer tipos correctos y valores numéricos finitos. Validar dominios mediante condiciones y retornos anticipados. No utilizar lanzamiento ni manejo de excepciones, matrices, diccionarios, conjuntos, clases, recursividad ni bibliotecas externas. Introducir comprensiones simples después de los ciclos explícitos.</p>
+<h3>Objetivos de aprendizaje</h3>
+<ul>
+<li>Diferenciar recorridos por valor, posición y enumeración.</li>
+<li>Implementar búsquedas lineales con terminación temprana o recorrido completo.</li>
+<li>Construir filtros y transformaciones que preserven las entradas.</li>
+<li>Aplicar reducciones, acumulados y predicados globales.</li>
+<li>Diseñar algoritmos de selección estable y mezcla ordenada.</li>
+<li>Interpretar invariantes, costos y casos de frontera.</li>
+<li>Componer funciones con contratos verificables.</li>
+</ul>
+<h2>Índice</h2>
+<ul>
+<li><a href="#descripcion">Descripción general</a></li>
+<li><a href="#conceptos">1. Conceptos y ejemplos</a><ul>
+<li><a href="#concepto-1">1.1 Recorrido por valor y por posición</a></li>
+<li><a href="#enumeracion">1.2 Enumeración, recorridos parciales y simultáneos</a></li>
+<li><a href="#estado">1.3 Estado, contadores, acumuladores e invariantes</a></li>
+<li><a href="#concepto-2">1.4 Búsqueda lineal y terminación temprana</a></li>
+<li><a href="#coincidencias">1.5 Búsqueda de todas las coincidencias y criterios configurables</a></li>
+<li><a href="#concepto-3">1.6 Filtrado y conservación de orden y duplicados</a></li>
+<li><a href="#transformacion">1.7 Transformación y combinación de patrones</a></li>
+<li><a href="#concepto-4">1.8 Reducción, extremos y promedios</a></li>
+<li><a href="#predicados">1.9 Predicados globales: alguno y todos</a></li>
+<li><a href="#acumulados">1.10 Acumulados parciales y procesamiento de vecinos</a></li>
+<li><a href="#duplicados">1.11 Duplicados, frecuencias y selección estable</a></li>
+<li><a href="#mezcla">1.12 Mezcla de listas ordenadas</a></li>
+<li><a href="#mutacion">1.13 Mutación durante recorridos y comprensiones de listas</a></li>
+<li><a href="#contratos">1.14 Composición, contratos y costo de los patrones</a></li>
+<li><a href="#errores">1.15 Errores frecuentes, pruebas y buenas prácticas</a></li>
+</ul>
+</li>
+<li><a href="#demostracion">2. Demostraciones guiadas</a><ul>
+<li><a href="#demo-1">2.1 Seleccionar positivos y calcular su suma</a></li>
+<li><a href="#demo-2">2.2 Analizar consumos registrados</a></li>
+</ul>
+</li>
+<li><a href="#ejercicios">3. Ejercicios prácticos</a></li>
+<li><a href="#pc">4. PC3.08 · Práctica de clase</a></li>
+<li><a href="#esencial">Lo esencial</a></li>
+<li><a href="#referencias">Referencias técnicas</a></li>
+</ul>
+<p><a id="conceptos"></a></p>
 <h2>1. Conceptos y ejemplos</h2>
 <p><a id="concepto-1"></a></p>
-<h3>1.1. Recorrido por valor y por posición</h3>
-<p>Recorrer por valor basta para consultar elementos. Recorrer por posición es útil cuando se necesita relacionar índices o actualizar lugares concretos. Mantener la colección estable durante una lectura simplifica el razonamiento. Si se elimina un elemento durante un recorrido por índice, el siguiente puede desplazarse y quedar sin visitar.</p>
-<p><strong>Aplicar en Python.</strong> Usar for valor in datos y enumerate(datos) cuando se necesita índice y valor. Evitar range(len(datos)) si no se usa realmente la posición. Para eliminar por criterio, construir una lista nueva.</p>
+<h3>1.1 Recorrido por valor y por posición</h3>
+<h4>Definición y propósito</h4>
+<p>Recorrer una lista consiste en visitar sus elementos según un orden determinado. Un recorrido completo visita cada posición una vez; uno parcial puede detenerse cuando encuentra evidencia suficiente. El patrón de recorrido no determina por sí mismo el resultado: el cuerpo del ciclo puede consultar, contar, buscar o construir otra lista.</p>
+<p><strong>Analogía.</strong> Revisar las facturas de una carpeta permite consultar cada importe sin conocer su número de posición. Si se necesita identificar qué factura ocupa un lugar específico, también se debe conservar la posición. En una lista, estas dos necesidades corresponden al recorrido por valor y al recorrido por índice.</p>
+<h4>Recorrido directo</h4>
+<pre><code class="language-python">datos = [4, 7, 4]
+for valor in datos:
+    print(valor)
+</code></pre>
+<p><strong>Salida:</strong> <code>4</code>, <code>7</code>, <code>4</code>, en líneas independientes. El nombre <code>valor</code> recibe sucesivamente las referencias a los elementos. Los duplicados se visitan tantas veces como aparecen.</p>
+<h4>Recorrido por índice</h4>
+<pre><code class="language-python">datos = [4, 7, 4]
+for i in range(len(datos)):
+    print(i, datos[i])
+</code></pre>
+<p><strong>Salida esperada:</strong></p>
+<pre><code class="language-text">0 4
+1 7
+2 4
+</code></pre>
+<h4>Recorrido con while</h4>
+<pre><code class="language-python">datos = [4, 7, 4]
+i = 0
+while i &lt; len(datos):
+    print(i, datos[i])
+    i += 1
+</code></pre>
+<p>La condición se comprueba antes de acceder a la posición. Incrementar el índice en cada iteración evita repetir indefinidamente el mismo elemento. Para una lista vacía, el cuerpo no se ejecuta.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Patrón</th>
+<th>Utilizar cuando</th>
+<th>Estado explícito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>for valor in datos</code></td>
+<td>Solo interesa el contenido.</td>
+<td>Valor actual.</td>
+</tr>
+<tr>
+<td><code>for i in range(len(datos))</code></td>
+<td>Se necesita acceder o modificar una posición.</td>
+<td>Índice.</td>
+</tr>
+<tr>
+<td><code>while</code></td>
+<td>El avance depende de condiciones adicionales.</td>
+<td>Índice y condición de continuidad.</td>
+</tr>
+</tbody></table></div>
+<p>No confundir el valor con el índice. En <code>[4, 7, 4]</code>, el valor 7 ocupa la posición 1; utilizar 7 como índice no consulta ese elemento.</p>
+<p><a id="enumeracion"></a></p>
+<h3>1.2 Enumeración, recorridos parciales y simultáneos</h3>
+<h4>Enumerar índice y valor</h4>
+<p><code>enumerate(datos)</code> produce sucesivamente pares de índice y valor. La asignación <code>for indice, valor in ...</code> distribuye los dos componentes en nombres independientes. No es necesario construir una lista de pares ni estudiar tuplas en profundidad para utilizar esta sintaxis.</p>
 <pre><code class="language-python">for indice, valor in enumerate([4, 7]):
     print(indice, valor)
 </code></pre>
+<p><strong>Salida:</strong> <code>0 4</code> y <code>1 7</code>.</p>
+<pre><code class="language-python">for numero, producto in enumerate([&quot;Pan&quot;, &quot;Leche&quot;], start=1):
+    print(f&quot;{numero}. {producto}&quot;)
+</code></pre>
+<p><strong>Salida:</strong> <code>1. Pan</code> y <code>2. Leche</code>. El parámetro opcional <code>start</code> modifica la numeración generada, no los índices reales de la lista.</p>
+<h4>Recorrer un intervalo de posiciones</h4>
+<pre><code class="language-python">datos = [10, 20, 30, 40, 50]
+for i in range(1, 4):
+    print(i, datos[i])
+</code></pre>
+<p><strong>Salida:</strong> <code>1 20</code>, <code>2 30</code>, <code>3 40</code>. El límite superior de <code>range</code> se excluye. Validar los extremos antes de acceder cuando procedan de parámetros.</p>
+<h4>Recorrer en sentido inverso</h4>
+<pre><code class="language-python">datos = [10, 20, 30]
+for i in range(len(datos) - 1, -1, -1):
+    print(datos[i])
+</code></pre>
+<p><strong>Salida:</strong> <code>30</code>, <code>20</code>, <code>10</code>. El recorrido no modifica el orden de la lista. <code>reversed(datos)</code> también permite recorrer en sentido inverso sin ordenar ni invertir el original.</p>
+<h4>Recorrer dos listas relacionadas</h4>
+<pre><code class="language-python">productos = [&quot;Pan&quot;, &quot;Leche&quot;, &quot;Arroz&quot;]
+precios = [1, 2, 3]
+if len(productos) == len(precios):
+    for i in range(len(productos)):
+        print(productos[i], precios[i])
+else:
+    print(&quot;Longitudes incompatibles&quot;)
+</code></pre>
+<p><strong>Salida:</strong> <code>Pan 1</code>, <code>Leche 2</code>, <code>Arroz 3</code>. La correspondencia depende de conservar el orden de ambas listas. <code>zip(productos, precios)</code> permite expresar el mismo recorrido, pero por defecto termina al agotarse la lista más corta; comprobar las longitudes si el contrato exige correspondencia completa.</p>
+<pre><code class="language-python">for producto, precio in zip([&quot;Pan&quot;, &quot;Leche&quot;], [1, 2]):
+    print(producto, precio)
+</code></pre>
+<p>No ordenar una sola de dos listas relacionadas si la posición representa una asociación.</p>
+<p><a id="estado"></a></p>
+<h3>1.3 Estado, contadores, acumuladores e invariantes</h3>
+<p>El estado de un algoritmo reúne los valores que deben conservarse entre iteraciones. Un contador registra cuántos elementos cumplen una regla; un acumulador combina valores; una lista de resultados conserva elementos seleccionados o transformados.</p>
+<p>Un invariante es una propiedad que se mantiene antes y después de cada iteración. Permite justificar que el resultado parcial representa correctamente los elementos ya procesados.</p>
+<pre><code class="language-python">datos = [3, -2, 5, 0]
+contador = 0
+suma = 0
+for valor in datos:
+    if valor &gt; 0:
+        contador += 1
+        suma += valor
+print(contador, suma)
+</code></pre>
+<p><strong>Salida:</strong> <code>2 8</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Elemento procesado</th>
+<th align="right">Contador</th>
+<th align="right">Suma</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inicialización</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>3</td>
+<td align="right">1</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>-2</td>
+<td align="right">1</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>5</td>
+<td align="right">2</td>
+<td align="right">8</td>
+</tr>
+<tr>
+<td>0</td>
+<td align="right">2</td>
+<td align="right">8</td>
+</tr>
+</tbody></table></div>
+<p><strong>Invariante:</strong> después de procesar los primeros <code>k</code> elementos, <code>contador</code> representa la cantidad de positivos de ese prefijo y <code>suma</code> su suma. La inicialización satisface la propiedad para cero elementos. Cada iteración conserva la propiedad porque actualiza ambos valores únicamente si el elemento es positivo. Al finalizar, el prefijo coincide con toda la lista.</p>
+<p>Inicializar los acumuladores antes del ciclo. Reiniciarlos dentro del cuerpo elimina el estado de las iteraciones anteriores.</p>
+<pre><code class="language-python">def contar_mayores(datos, limite=0):
+    cantidad = 0
+    for valor in datos:
+        if valor &gt; limite:
+            cantidad += 1
+    return cantidad
+
+print(contar_mayores([1, 5, 8]))
+print(contar_mayores([1, 5, 8], limite=5))
+print(contar_mayores([]))
+</code></pre>
+<p><strong>Salida:</strong> <code>3</code>, <code>1</code>, <code>0</code>. El retorno se ubica fuera del ciclo para contabilizar todas las coincidencias.</p>
 <p><a id="concepto-2"></a></p>
-<h3>1.2. Búsqueda y terminación temprana</h3>
-<p>La búsqueda lineal compara elementos hasta encontrar una coincidencia o agotar los datos. Definir si se necesita primera posición, todas las posiciones o solo existencia. Usar -1 como ausencia es una convención válida si los índices aceptados son no negativos. Para todas las coincidencias, no detenerse tras la primera.</p>
-<p><strong>Aplicar en Python.</strong> Implementar primero el ciclo y después contrastar con in o index. index lanza ValueError cuando no encuentra el elemento; no equivale directamente a devolver -1. break termina la búsqueda de la primera coincidencia.</p>
-<pre><code class="language-python">posicion = -1
-for i, valor in enumerate([4, 7, 4]):
+<h3>1.4 Búsqueda lineal y terminación temprana</h3>
+<p>La búsqueda lineal examina elementos en orden hasta encontrar una coincidencia o agotar la colección. No requiere datos ordenados. El contrato debe indicar si interesa existencia, posición, valor o todas las coincidencias.</p>
+<h4>Primera posición con break</h4>
+<pre><code class="language-python">datos = [4, 7, 4]
+posicion = -1
+for i, valor in enumerate(datos):
     if valor == 7:
         posicion = i
         break
+print(posicion)
 </code></pre>
+<p><strong>Salida:</strong> <code>1</code>. El valor <code>-1</code> representa ausencia en este contrato, que utiliza índices no negativos. No utilizar ese resultado directamente como índice: Python interpretaría <code>-1</code> como el último elemento.</p>
+<h4>Primera posición con retorno anticipado</h4>
+<pre><code class="language-python">def buscar_primero(datos, objetivo):
+    for i, valor in enumerate(datos):
+        if valor == objetivo:
+            return i
+    return -1
+
+print(buscar_primero([4, 7, 7], 7))
+print(buscar_primero([4, 7, 7], 9))
+print(buscar_primero([], 7))
+</code></pre>
+<p><strong>Salida:</strong> <code>1</code>, <code>-1</code>, <code>-1</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Iteración para objetivo 7</th>
+<th align="right">Índice</th>
+<th align="right">Valor</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td align="right">0</td>
+<td align="right">4</td>
+<td>Continuar</td>
+</tr>
+<tr>
+<td>2</td>
+<td align="right">1</td>
+<td align="right">7</td>
+<td>Retornar 1</td>
+</tr>
+<tr>
+<td>No ejecutada</td>
+<td align="right">2</td>
+<td align="right">7</td>
+<td>La llamada ya terminó</td>
+</tr>
+</tbody></table></div>
+<p>Retornar ausencia únicamente después de agotar las alternativas. Una comparación falsa no demuestra que el objetivo esté ausente.</p>
+<h4>Existencia y métodos incorporados</h4>
+<pre><code class="language-python">datos = [4, 7, 7]
+objetivo = 9
+print(objetivo in datos)
+if objetivo in datos:
+    print(datos.index(objetivo))
+else:
+    print(&quot;No encontrado&quot;)
+</code></pre>
+<p><strong>Salida:</strong> <code>False</code> y <code>No encontrado</code>. <code>index()</code> retorna la primera posición, pero produce <code>ValueError</code> si no existe coincidencia. Comprobar pertenencia antes de invocarlo evita ese error; la búsqueda explícita permite resolverlo en un solo recorrido. No implementar manejo de excepciones.</p>
+<p>Para una lista de longitud <code>n</code>, una búsqueda exitosa puede realizar una comparación en el mejor caso y hasta <code>n</code> en el peor. Una búsqueda sin coincidencias examina los <code>n</code> elementos. Esta relación describe el costo del algoritmo, no un tiempo fijo en segundos.</p>
+<p><a id="coincidencias"></a></p>
+<h3>1.5 Búsqueda de todas las coincidencias y criterios configurables</h3>
+<p>Buscar todas las coincidencias requiere recorrer la lista completa. El resultado puede ser una lista de índices, una lista de valores o una cantidad. No son resultados equivalentes.</p>
+<pre><code class="language-python">def buscar_posiciones(datos, objetivo):
+    posiciones = []
+    for i, valor in enumerate(datos):
+        if valor == objetivo:
+            posiciones.append(i)
+    return posiciones
+
+print(buscar_posiciones([4, 1, 4, 4], 4))
+print(buscar_posiciones([4, 1], 9))
+</code></pre>
+<p><strong>Salida:</strong> <code>[0, 2, 3]</code> y <code>[]</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Objetivo</th>
+<th>Resultado para <code>[4, 1, 4, 4]</code> y valor 4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Existencia</td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td>Primera posición</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>Última posición</td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td>Todas las posiciones</td>
+<td><code>[0, 2, 3]</code></td>
+</tr>
+<tr>
+<td>Frecuencia</td>
+<td><code>3</code></td>
+</tr>
+</tbody></table></div>
+<h4>Búsqueda textual configurable</h4>
+<pre><code class="language-python">def buscar_nombre(datos, objetivo, ignorar_mayusculas=True):
+    if ignorar_mayusculas:
+        objetivo = objetivo.casefold()
+    for i, nombre in enumerate(datos):
+        candidato = nombre
+        if ignorar_mayusculas:
+            candidato = nombre.casefold()
+        if candidato == objetivo:
+            return i
+    return -1
+
+nombres = [&quot;Ana&quot;, &quot;Luis&quot;, &quot;ANA&quot;]
+print(buscar_nombre(nombres, &quot;ana&quot;))
+print(buscar_nombre(nombres, &quot;ana&quot;, ignorar_mayusculas=False))
+print(nombres)
+</code></pre>
+<p><strong>Salida:</strong> <code>0</code>, <code>-1</code>, <code>[&#39;Ana&#39;, &#39;Luis&#39;, &#39;ANA&#39;]</code>. Normalizar únicamente los valores utilizados en la comparación. No reemplazar los elementos originales si el contrato exige conservar su escritura.</p>
 <p><a id="concepto-3"></a></p>
-<h3>1.3. Filtrar y transformar</h3>
-<p>Filtrar conserva solo los elementos que cumplen una condición. Transformar produce un resultado por cada elemento. Una combinación puede cambiar tanto contenido como cantidad. Establecer si se conservan orden y duplicados. No usar un conjunto para eliminar duplicados cuando el contrato también exige conservar el primer orden sin una estrategia explícita.</p>
-<p><strong>Aplicar en Python.</strong> Construir resultado=[] y agregar según condición. Luego comparar con una comprensión de lista sencilla. Una comprensión con demasiadas condiciones puede dificultar explicar la regla; mantener el ciclo explícito cuando el proceso tenga varias fases.</p>
+<h3>1.6 Filtrado y conservación de orden y duplicados</h3>
+<p>Filtrar consiste en seleccionar los elementos que satisfacen un predicado. La salida contiene entre cero y tantos elementos como la entrada. Un filtro estable conserva el orden relativo de los elementos seleccionados; no elimina duplicados por sí mismo.</p>
+<pre><code class="language-python">def filtrar_pares(datos):
+    resultado = []
+    for valor in datos:
+        if valor % 2 == 0:
+            resultado.append(valor)
+    return resultado
+
+print(filtrar_pares([3, 2, 4, 2, 5]))
+print(filtrar_pares([1, 3]))
+</code></pre>
+<p><strong>Salida:</strong> <code>[2, 4, 2]</code> y <code>[]</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th align="right">Valor</th>
+<th>Cumple</th>
+<th>Resultado parcial</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">3</td>
+<td>No</td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>Sí</td>
+<td><code>[2]</code></td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>Sí</td>
+<td><code>[2, 4]</code></td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>Sí</td>
+<td><code>[2, 4, 2]</code></td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td>No</td>
+<td><code>[2, 4, 2]</code></td>
+</tr>
+</tbody></table></div>
+<p>El invariante establece que la salida parcial contiene exactamente los elementos aceptados del prefijo procesado, en su orden original.</p>
+<h4>Filtro con límites opcionales</h4>
+<pre><code class="language-python">def filtrar_rango(datos, minimo=0, maximo=100):
+    if minimo &gt; maximo:
+        return None
+    resultado = []
+    for valor in datos:
+        if minimo &lt;= valor &lt;= maximo:
+            resultado.append(valor)
+    return resultado
+
+print(filtrar_rango([-1, 0, 50, 100, 101]))
+print(filtrar_rango([0, 50, 100], minimo=60))
+print(filtrar_rango([1], 5, 2))
+</code></pre>
+<p><strong>Salida:</strong> <code>[0, 50, 100]</code>, <code>[100]</code>, <code>None</code>. Una selección vacía es válida; un intervalo invertido no lo es. Comprobar <code>is None</code> en el código llamador para distinguirlos.</p>
+<p><a id="transformacion"></a></p>
+<h3>1.7 Transformación y combinación de patrones</h3>
+<p>Transformar consiste en producir un resultado por cada elemento de entrada. A diferencia del filtrado, una transformación individual conserva la cantidad de elementos. Puede cambiar sus valores o tipos.</p>
+<pre><code class="language-python">def escalar(datos, factor=2):
+    resultado = []
+    for valor in datos:
+        resultado.append(valor * factor)
+    return resultado
+
+print(escalar([2, -1, 3]))
+print(escalar([2, -1, 3], factor=3))
+</code></pre>
+<p><strong>Salida:</strong> <code>[4, -2, 6]</code> y <code>[6, -3, 9]</code>.</p>
+<h4>Transformación condicionada</h4>
+<pre><code class="language-python">def corregir(datos):
+    resultado = []
+    for valor in datos:
+        if valor &lt; 0:
+            resultado.append(0)
+        else:
+            resultado.append(valor * 2)
+    return resultado
+
+print(corregir([-2, 0, 3]))
+</code></pre>
+<p><strong>Salida:</strong> <code>[0, 0, 6]</code>. Cada rama agrega exactamente un elemento.</p>
+<h4>Filtrar y transformar</h4>
 <pre><code class="language-python">resultado = []
 for valor in [2, -1, 3]:
     if valor &gt;= 0:
         resultado.append(valor * 2)
+print(resultado)
 </code></pre>
+<p><strong>Salida:</strong> <code>[4, 6]</code>. La condición determina qué elementos sobreviven y la expresión determina el valor de cada resultado.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Patrón</th>
+<th>Entrada</th>
+<th>Salida</th>
+<th>Longitud</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Filtrar positivos</td>
+<td><code>[2, -1, 3]</code></td>
+<td><code>[2, 3]</code></td>
+<td>Puede disminuir</td>
+</tr>
+<tr>
+<td>Duplicar valores</td>
+<td><code>[2, -1, 3]</code></td>
+<td><code>[4, -2, 6]</code></td>
+<td>Se conserva</td>
+</tr>
+<tr>
+<td>Filtrar y duplicar</td>
+<td><code>[2, -1, 3]</code></td>
+<td><code>[4, 6]</code></td>
+<td>Puede disminuir</td>
+</tr>
+</tbody></table></div>
+<p>Separar los patrones en funciones cuando se necesite reutilizarlos o comprobarlos independientemente. Integrarlos en un solo ciclo cuando las responsabilidades sean simples y el contrato lo permita.</p>
 <p><a id="concepto-4"></a></p>
-<h3>1.4. Reducir y comprobar invariantes</h3>
-<p>Reducir combina una secuencia en un resumen: suma, máximo, cantidad o condición global. Para “alguno” basta una coincidencia; para “todos” basta un contraejemplo para refutar. Definir el caso vacío de acuerdo con la lógica y el dominio. Comparar invariantes antes y después de cada iteración ayuda a detectar acumuladores reiniciados o resultados incompletos.</p>
-<p><strong>Aplicar en Python.</strong> any([]) es False y all([]) es True. Explicar la verdad vacía antes de usar all para validar un archivo vacío. No llamar a una función de impresión esperando una lista para la siguiente fase.</p>
-<pre><code class="language-python">total = 0
-for valor in [2, 3, 4]:
-    total += valor
-print(total)
+<h3>1.8 Reducción, extremos y promedios</h3>
+<p>Reducir consiste en combinar los elementos de una secuencia para obtener un resumen, normalmente un número o un booleano. La suma, el conteo, el mínimo y el máximo son reducciones frecuentes.</p>
+<pre><code class="language-python">def sumar(datos):
+    total = 0
+    for valor in datos:
+        total += valor
+    return total
+
+print(sumar([2, 3, 4]))
+print(sumar([]))
 </code></pre>
-<p>Los bloques breves anteriores ilustran una operación y pueden requerir variables o imports del contexto. Utilizar la demostración siguiente como programa completo.</p>
-<h3>Síntesis visual</h3>
-<p><img src="../assets/infografia.svg" alt="Infografía técnica del tema"></p>
+<p><strong>Salida:</strong> <code>9</code>, <code>0</code>. Cero es el elemento neutro de la suma.</p>
+<h4>Máximo sin valor artificial</h4>
+<pre><code class="language-python">def mayor(datos):
+    if len(datos) == 0:
+        return None
+    maximo = datos[0]
+    for valor in datos[1:]:
+        if valor &gt; maximo:
+            maximo = valor
+    return maximo
+
+print(mayor([-8, -2, -5]))
+print(mayor([]))
+</code></pre>
+<p><strong>Salida:</strong> <code>-2</code>, <code>None</code>. Inicializar con cero produciría un resultado incorrecto para listas exclusivamente negativas. El invariante indica que <code>maximo</code> es el mayor valor del prefijo visitado. El corte crea una lista adicional; también se puede recorrer por índice desde 1 para evitar esa copia.</p>
+<h4>Promedio</h4>
+<pre><code class="language-python">def promedio(datos):
+    if not datos:
+        return None
+    total = 0
+    for valor in datos:
+        total += valor
+    return total / len(datos)
+
+print(promedio([0, 0]))
+print(promedio([2, 4, 6]))
+print(promedio([]))
+</code></pre>
+<p><strong>Salida:</strong> <code>0.0</code>, <code>4.0</code>, <code>None</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Lista vacía</th>
+<th>Justificación</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Suma</td>
+<td>0</td>
+<td>Elemento neutro</td>
+</tr>
+<tr>
+<td>Conteo</td>
+<td>0</td>
+<td>No existen elementos</td>
+</tr>
+<tr>
+<td>Producto</td>
+<td>1</td>
+<td>Elemento neutro</td>
+</tr>
+<tr>
+<td>Máximo o mínimo</td>
+<td><code>None</code> según contrato</td>
+<td>No existe un elemento candidato</td>
+</tr>
+<tr>
+<td>Promedio</td>
+<td><code>None</code> según contrato</td>
+<td>No existe denominador positivo</td>
+</tr>
+</tbody></table></div>
+<p><code>sum</code>, <code>min</code> y <code>max</code> son alternativas incorporadas. <code>min(datos, default=None)</code> y <code>max(datos, default=None)</code> permiten expresar un resultado para una colección vacía. Implementar primero el algoritmo explícito cuando el objetivo sea comprender la reducción.</p>
+<p><a id="predicados"></a></p>
+<h3>1.9 Predicados globales: alguno y todos</h3>
+<p>Un predicado es una operación que retorna un booleano. Aplicar un predicado a una lista permite determinar si algún elemento satisface una regla o si todos la satisfacen.</p>
+<pre><code class="language-python">def alguno_negativo(datos):
+    for valor in datos:
+        if valor &lt; 0:
+            return True
+    return False
+
+
+def todos_validos(datos, minimo=0, maximo=100):
+    for valor in datos:
+        if not minimo &lt;= valor &lt;= maximo:
+            return False
+    return True
+
+print(alguno_negativo([0, -1, 5]))
+print(alguno_negativo([]))
+print(todos_validos([0, 100]))
+print(todos_validos([0, 101]))
+print(todos_validos([]))
+</code></pre>
+<p><strong>Salida:</strong> <code>True</code>, <code>False</code>, <code>True</code>, <code>False</code>, <code>True</code>. Presuponer límites ordenados en este ejemplo.</p>
+<p>La existencia se confirma con una coincidencia; la universalidad se refuta con un contraejemplo. La verdad vacía explica por qué todos los elementos de una lista vacía cumplen una condición: no existe un contraejemplo. Sin embargo, una regla de negocio puede exigir al menos un elemento.</p>
+<pre><code class="language-python">def lote_aceptable(datos):
+    if not datos:
+        return False
+    for valor in datos:
+        if not 0 &lt;= valor &lt;= 100:
+            return False
+    return True
+
+print(lote_aceptable([]))
+print(lote_aceptable([0, 100]))
+</code></pre>
+<p><strong>Salida:</strong> <code>False</code>, <code>True</code>.</p>
+<p><code>any()</code> y <code>all()</code> evalúan la verdad de los elementos de un iterable y pueden terminar anticipadamente. No equivalen automáticamente a aplicar una condición específica sobre números.</p>
+<pre><code class="language-python">print(any([]), all([]))
+print(any([0, 2]), all([0, 2]))
+print(all([True, True]))
+</code></pre>
+<p><strong>Salida:</strong> <code>False True</code>, <code>True False</code>, <code>True</code>. El número 2 es verdadero en contexto booleano; cero es falso. Para validar un dominio numérico, evaluar explícitamente el predicado correspondiente.</p>
+<p><a id="acumulados"></a></p>
+<h3>1.10 Acumulados parciales y procesamiento de vecinos</h3>
+<p>Una reducción entrega un resumen final. Un acumulado parcial conserva el resumen correspondiente a cada prefijo de la lista. El estado acumulado se actualiza antes de agregar el resultado de la posición actual.</p>
+<pre><code class="language-python">def acumulados(datos):
+    resultado = []
+    total = 0
+    for valor in datos:
+        total += valor
+        resultado.append(total)
+    return resultado
+
+print(acumulados([2, 5, 1]))
+print(acumulados([3, -5, 2]))
+</code></pre>
+<p><strong>Salida:</strong> <code>[2, 7, 8]</code> y <code>[3, -2, 0]</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th align="right">Posición</th>
+<th align="right">Valor</th>
+<th align="right">Total</th>
+<th>Resultado parcial</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">0</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td><code>[2]</code></td>
+</tr>
+<tr>
+<td align="right">1</td>
+<td align="right">5</td>
+<td align="right">7</td>
+<td><code>[2, 7]</code></td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">8</td>
+<td><code>[2, 7, 8]</code></td>
+</tr>
+</tbody></table></div>
+<h4>Diferencias consecutivas</h4>
+<pre><code class="language-python">def diferencias(datos):
+    resultado = []
+    for i in range(1, len(datos)):
+        resultado.append(datos[i] - datos[i - 1])
+    return resultado
+
+print(diferencias([10, 14, 11, 20]))
+print(diferencias([10]))
+</code></pre>
+<p><strong>Salida:</strong> <code>[4, -3, 9]</code>, <code>[]</code>. Para <code>n</code> elementos existen <code>max(0, n-1)</code> pares consecutivos. Iniciar en 1 evita interpretar el índice -1 como el último elemento al calcular la primera diferencia.</p>
+<h4>Detectar orden no decreciente</h4>
+<pre><code class="language-python">def esta_ordenada(datos):
+    for i in range(1, len(datos)):
+        if datos[i] &lt; datos[i - 1]:
+            return False
+    return True
+
+print(esta_ordenada([1, 2, 2, 5]))
+print(esta_ordenada([1, 5, 2]))
+print(esta_ordenada([]))
+</code></pre>
+<p><strong>Salida:</strong> <code>True</code>, <code>False</code>, <code>True</code>. Admitir igualdad entre vecinos conserva la posibilidad de duplicados.</p>
+<p><a id="duplicados"></a></p>
+<h3>1.11 Duplicados, frecuencias y selección estable</h3>
+<p>Eliminar duplicados estables consiste en conservar únicamente la primera aparición de cada valor sin alterar su orden relativo. No equivale a ordenar ni a eliminar solo repeticiones consecutivas.</p>
+<pre><code class="language-python">def unicos(datos):
+    resultado = []
+    for valor in datos:
+        if valor not in resultado:
+            resultado.append(valor)
+    return resultado
+
+print(unicos([3, 1, 3, 2, 1]))
+print(unicos([]))
+</code></pre>
+<p><strong>Salida:</strong> <code>[3, 1, 2]</code>, <code>[]</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th align="right">Valor</th>
+<th>Ya existe en resultado</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">3</td>
+<td>No</td>
+<td><code>[3]</code></td>
+</tr>
+<tr>
+<td align="right">1</td>
+<td>No</td>
+<td><code>[3, 1]</code></td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>Sí</td>
+<td><code>[3, 1]</code></td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>No</td>
+<td><code>[3, 1, 2]</code></td>
+</tr>
+<tr>
+<td align="right">1</td>
+<td>Sí</td>
+<td><code>[3, 1, 2]</code></td>
+</tr>
+</tbody></table></div>
+<p>La búsqueda mediante <code>in</code> se realiza sobre el resultado parcial. Si todos los elementos son distintos, el número de comparaciones puede crecer cuadráticamente con la longitud. No se requieren conjuntos ni diccionarios para este algoritmo.</p>
+<h4>Frecuencia de un valor</h4>
+<pre><code class="language-python">def frecuencia(datos, objetivo):
+    cantidad = 0
+    for valor in datos:
+        if valor == objetivo:
+            cantidad += 1
+    return cantidad
+
+print(frecuencia([3, 1, 3, 2, 1], 3))
+</code></pre>
+<p><strong>Salida:</strong> <code>2</code>. <code>datos.count(objetivo)</code> ofrece el mismo resultado para listas ordinarias de enteros.</p>
+<h4>Valor más frecuente con desempate estable</h4>
+<pre><code class="language-python">def mas_frecuente(datos):
+    if not datos:
+        return None
+    mejor = datos[0]
+    mayor_frecuencia = 0
+    for candidato in datos:
+        cantidad = datos.count(candidato)
+        if cantidad &gt; mayor_frecuencia:
+            mejor = candidato
+            mayor_frecuencia = cantidad
+    return mejor
+
+print(mas_frecuente([3, 1, 3, 2, 1]))
+print(mas_frecuente([]))
+</code></pre>
+<p><strong>Salida:</strong> <code>3</code>, <code>None</code>. La comparación estricta conserva el primer candidato en caso de empate. El conteo se repite para cada candidato; esta implementación prioriza la claridad y puede requerir un número cuadrático de comparaciones.</p>
+<p><a id="mezcla"></a></p>
+<h3>1.12 Mezcla de listas ordenadas</h3>
+<p>Mezclar dos listas ordenadas consiste en producir una lista ordenada que contenga todos sus elementos, incluidos los duplicados. No concatenar y ordenar posteriormente cuando el objetivo sea implementar el algoritmo de mezcla.</p>
+<p><strong>Analogía.</strong> Combinar dos filas de documentos ordenados por fecha permite elegir en cada paso el documento más antiguo de las dos cabeceras. Cuando una fila se agota, copiar los documentos pendientes de la otra.</p>
+<pre><code class="language-python">def mezclar(a, b):
+    resultado = []
+    i = 0
+    j = 0
+    while i &lt; len(a) and j &lt; len(b):
+        if a[i] &lt;= b[j]:
+            resultado.append(a[i])
+            i += 1
+        else:
+            resultado.append(b[j])
+            j += 1
+    while i &lt; len(a):
+        resultado.append(a[i])
+        i += 1
+    while j &lt; len(b):
+        resultado.append(b[j])
+        j += 1
+    return resultado
+
+print(mezclar([1, 4, 7], [2, 4, 8]))
+print(mezclar([], [2, 4]))
+</code></pre>
+<p><strong>Salida:</strong> <code>[1, 2, 4, 4, 7, 8]</code>, <code>[2, 4]</code>. Presuponer listas ordenadas de enteros.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Paso</th>
+<th align="right">i después</th>
+<th align="right">j después</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inicial</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td>Elegir 1 de a</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td><code>[1]</code></td>
+</tr>
+<tr>
+<td>Elegir 2 de b</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td><code>[1, 2]</code></td>
+</tr>
+<tr>
+<td>Elegir 4 de a</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td><code>[1, 2, 4]</code></td>
+</tr>
+<tr>
+<td>Elegir 4 de b</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td><code>[1, 2, 4, 4]</code></td>
+</tr>
+<tr>
+<td>Elegir 7 de a</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td><code>[1, 2, 4, 4, 7]</code></td>
+</tr>
+<tr>
+<td>Copiar 8 pendiente</td>
+<td align="right">3</td>
+<td align="right">3</td>
+<td><code>[1, 2, 4, 4, 7, 8]</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Invariante:</strong> el resultado contiene exactamente los prefijos consumidos de ambas listas, en orden no decreciente. Cada paso selecciona el menor elemento pendiente. El operador <code>&lt;=</code> prioriza la primera lista en caso de igualdad sin descartar la coincidencia de la segunda.</p>
+<p>Para longitudes <code>n</code> y <code>m</code>, se agregan exactamente <code>n + m</code> elementos. El algoritmo realiza un trabajo lineal respecto de esa suma y no modifica las entradas. No confundir esta operación con un algoritmo completo de ordenamiento.</p>
+<p><a id="mutacion"></a></p>
+<h3>1.13 Mutación durante recorridos y comprensiones de listas</h3>
+<p>Modificar valores en posiciones existentes puede ser correcto cuando el contrato exige actualizar la lista. Cambiar su longitud durante el recorrido puede desplazar elementos y alterar qué posiciones se visitan.</p>
+<pre><code class="language-python">datos = [2, 4, 5]
+for valor in datos:
+    if valor % 2 == 0:
+        datos.remove(valor)
+print(datos)
+</code></pre>
+<p><strong>Salida observada:</strong> <code>[4, 5]</code>. Este ejemplo es deliberadamente incorrecto como filtro: al eliminar 2, el 4 se desplaza a la posición 0 y el iterador continúa en la posición siguiente.</p>
+<h4>Construir una lista nueva</h4>
+<pre><code class="language-python">datos = [2, 4, 5]
+resultado = []
+for valor in datos:
+    if valor % 2 != 0:
+        resultado.append(valor)
+print(datos, resultado)
+</code></pre>
+<p><strong>Salida:</strong> <code>[2, 4, 5] [5]</code>.</p>
+<h4>Actualizar sin cambiar longitud</h4>
+<pre><code class="language-python">datos = [-2, 4, -1]
+for i in range(len(datos)):
+    if datos[i] &lt; 0:
+        datos[i] = 0
+print(datos)
+</code></pre>
+<p><strong>Salida:</strong> <code>[0, 4, 0]</code>. La longitud permanece estable. Los alias observan la modificación; documentar este efecto.</p>
+<h4>Comprensiones de listas</h4>
+<p>Una comprensión construye una lista nueva mediante una expresión, un recorrido y, opcionalmente, una condición. Utilizar primero ciclos explícitos y comparar posteriormente con esta sintaxis.</p>
+<pre><code class="language-python">datos = [2, -1, 3]
+dobles = [valor * 2 for valor in datos]
+positivos = [valor for valor in datos if valor &gt; 0]
+resultado = [valor * 2 for valor in datos if valor &gt; 0]
+print(dobles)
+print(positivos)
+print(resultado)
+</code></pre>
+<p><strong>Salida:</strong> <code>[4, -2, 6]</code>, <code>[2, 3]</code>, <code>[4, 6]</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>valor * 2</code></td>
+<td>Expresión que genera cada elemento</td>
+</tr>
+<tr>
+<td><code>for valor in datos</code></td>
+<td>Recorrido de entrada</td>
+</tr>
+<tr>
+<td><code>if valor &gt; 0</code></td>
+<td>Condición de selección</td>
+</tr>
+</tbody></table></div>
+<p>Una condición final filtra; una expresión condicional antes del <code>for</code> transforma sin eliminar elementos.</p>
+<pre><code class="language-python">print([0 if x &lt; 0 else x * 2 for x in [-2, 0, 3]])
+</code></pre>
+<p><strong>Salida:</strong> <code>[0, 0, 6]</code>. Preferir ciclos explícitos cuando existan varias fases, estados acumulados o efectos secundarios. No utilizar comprensiones anidadas en este tema.</p>
+<p><a id="contratos"></a></p>
+<h3>1.14 Composición, contratos y costo de los patrones</h3>
+<p>Un contrato de procesamiento especifica el tipo de entrada, la regla aplicada, el tipo de resultado, el comportamiento ante una lista vacía y si la entrada se conserva. Los parámetros opcionales permiten configurar una regla sin duplicar funciones.</p>
+<pre><code class="language-python">def seleccionar(datos, minimo=0):
+    resultado = []
+    for valor in datos:
+        if valor &gt;= minimo:
+            resultado.append(valor)
+    return resultado
+
+
+def convertir(datos, factor=1):
+    resultado = []
+    for valor in datos:
+        resultado.append(valor * factor)
+    return resultado
+
+
+def preparar(datos, minimo=0, factor=1):
+    seleccion = seleccionar(datos, minimo)
+    return convertir(seleccion, factor)
+
+print(preparar([-2, 0, 3, 5], factor=2))
+print(preparar([-2, 0, 3, 5], minimo=4))
+</code></pre>
+<p><strong>Salida:</strong> <code>[0, 6, 10]</code>, <code>[5]</code>. Presuponer valores numéricos compatibles. Cada fase puede comprobarse de manera aislada. La composición crea una lista intermedia; fusionar ambas fases puede reducir almacenamiento, pero no siempre mejora la claridad.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Patrón</th>
+<th>Resultado típico</th>
+<th>Trabajo respecto de n</th>
+<th>Espacio adicional típico</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Búsqueda primera</td>
+<td>Índice</td>
+<td>Hasta n</td>
+<td>Constante</td>
+</tr>
+<tr>
+<td>Todas las posiciones</td>
+<td>Lista</td>
+<td>n</td>
+<td>Hasta n</td>
+</tr>
+<tr>
+<td>Filtro</td>
+<td>Lista</td>
+<td>n</td>
+<td>Hasta n</td>
+</tr>
+<tr>
+<td>Transformación</td>
+<td>Lista</td>
+<td>n</td>
+<td>n</td>
+</tr>
+<tr>
+<td>Reducción simple</td>
+<td>Escalar</td>
+<td>n</td>
+<td>Constante</td>
+</tr>
+<tr>
+<td>Duplicados estables con <code>in</code></td>
+<td>Lista</td>
+<td>Hasta orden cuadrático</td>
+<td>Hasta n</td>
+</tr>
+<tr>
+<td>Mezcla ordenada</td>
+<td>Lista</td>
+<td>n + m</td>
+<td>n + m</td>
+</tr>
+</tbody></table></div>
+<p>La tabla supone comparaciones y operaciones elementales de costo constante, como ocurre con enteros de tamaño acotado. El costo de comparar cadenas puede depender también de su longitud. No medir complejidad contando únicamente líneas de código.</p>
+<h4>Validación y presentación</h4>
+<pre><code class="language-python">def seleccionar_intervalo(datos, minimo, maximo=100):
+    if minimo &gt; maximo:
+        return None
+    resultado = []
+    for valor in datos:
+        if minimo &lt;= valor &lt;= maximo:
+            resultado.append(valor)
+    return resultado
+
+
+def mostrar(datos, minimo, maximo=100):
+    resultado = seleccionar_intervalo(datos, minimo, maximo)
+    if resultado is None:
+        print(&quot;Intervalo inválido&quot;)
+        return
+    print(resultado)
+
+mostrar([1, 2], 5)
+mostrar([1, 2], 5, 2)
+</code></pre>
+<p><strong>Salida:</strong> <code>[]</code> y <code>Intervalo inválido</code>. No confundir ausencia de coincidencias con un incumplimiento del contrato. No imprimir dentro de las funciones de cálculo cuando se necesita reutilizar su retorno.</p>
+<p><a id="errores"></a></p>
+<h3>1.15 Errores frecuentes, pruebas y buenas prácticas</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Causa</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Retornar -1 dentro de la primera comparación falsa</td>
+<td>La búsqueda no examina las demás posiciones.</td>
+<td>Retornar ausencia después del ciclo.</td>
+</tr>
+<tr>
+<td>Usar -1 directamente como índice</td>
+<td>Python accede al último elemento.</td>
+<td>Comprobar el indicador de ausencia.</td>
+</tr>
+<tr>
+<td>Inicializar máximo con 0</td>
+<td>Falla con todos los valores negativos.</td>
+<td>Validar vacío e inicializar con un elemento real.</td>
+</tr>
+<tr>
+<td>Reiniciar contador dentro del ciclo</td>
+<td>Se pierde el estado anterior.</td>
+<td>Inicializar antes del recorrido.</td>
+</tr>
+<tr>
+<td>Usar <code>break</code> para buscar todas las coincidencias</td>
+<td>Se interrumpe el recorrido.</td>
+<td>Completar el ciclo.</td>
+</tr>
+<tr>
+<td>Eliminar elementos durante un for</td>
+<td>Cambian las posiciones pendientes.</td>
+<td>Construir otra lista.</td>
+</tr>
+<tr>
+<td>Asignar <code>resultado = resultado.append(x)</code></td>
+<td>append retorna None.</td>
+<td>Invocar append sin reasignar.</td>
+</tr>
+<tr>
+<td>Utilizar <code>if not resultado</code> como único diagnóstico</td>
+<td>Confunde [] con None.</td>
+<td>Comprobar <code>is None</code> para el error.</td>
+</tr>
+<tr>
+<td>Ordenar para eliminar duplicados</td>
+<td>Cambia el orden original.</td>
+<td>Aplicar selección estable.</td>
+</tr>
+<tr>
+<td>Usar all sin revisar vacío</td>
+<td>La verdad vacía puede contradecir la regla de negocio.</td>
+<td>Comprobar longitud si se exige al menos un dato.</td>
+</tr>
+<tr>
+<td>Olvidar los pendientes de una mezcla</td>
+<td>Se pierden elementos al agotarse una entrada.</td>
+<td>Procesar ambos sufijos restantes.</td>
+</tr>
+</tbody></table></div>
+<h4>Comprobaciones funcionales</h4>
+<pre><code class="language-python">def positivos(datos):
+    resultado = []
+    for valor in datos:
+        if valor &gt; 0:
+            resultado.append(valor)
+    return resultado
+
+original = [-1, 2, 2, 0]
+resultado = positivos(original)
+if resultado == [2, 2] and original == [-1, 2, 2, 0]:
+    print(&quot;Contenido correcto&quot;)
+if resultado is not original and positivos([]) == []:
+    print(&quot;Independencia y vacío correctos&quot;)
+</code></pre>
+<p><strong>Salida:</strong> <code>Contenido correcto</code> y <code>Independencia y vacío correctos</code>.</p>
+<p>Comprobar listas vacías, unitarias, coincidencias al inicio y al final, ausencia, duplicados, valores negativos y límites exactos. Para funciones que retornan listas nuevas, comprobar identidad además de igualdad. Modificar el resultado posteriormente para confirmar que la entrada de elementos inmutables permanece intacta. Registrar al menos un caso que permita detectar un error específico de implementación.</p>
 <p><a id="demostracion"></a></p>
-<h2>2. Demostración guiada</h2>
-<p><strong>Problema.</strong> Seleccionar positivos de [-2,5,0,8,5] y mostrar su suma.</p>
-<p><strong>Contrato de esta demostración.</strong> Aceptar una secuencia de enteros. Retornar una secuencia nueva con valores estrictamente positivos, conservar orden y duplicados y no modificar la entrada. La selección vacía suma cero. Mostrar la selección y la suma por separado.</p>
+<h2>2. Demostraciones guiadas</h2>
+<p><a id="demo-1"></a></p>
+<h3>2.1 Seleccionar positivos y calcular su suma</h3>
+<h4>Problema y contrato</h4>
+<p>Seleccionar los enteros estrictamente positivos de una lista, conservar su orden y duplicados, y calcular su suma. Retornar una lista nueva incluso cuando la selección esté vacía. No modificar la entrada. Mostrar los elementos separados por espacios y la suma en otra línea.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Entrada</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>filtrar_positivos</code></td>
+<td>Lista de enteros</td>
+<td>Lista nueva de positivos</td>
+</tr>
+<tr>
+<td><code>sumar</code></td>
+<td>Lista de enteros</td>
+<td>Suma, cero para vacío</td>
+</tr>
+<tr>
+<td><code>mostrar_resultado</code></td>
+<td>Selección y suma</td>
+<td>Presentación en consola</td>
+</tr>
+</tbody></table></div>
+<h4>Implementación</h4>
 <p><strong>Fuente:</strong> <a href="ejemplos/demo.py">ejemplos/demo.py</a>.</p>
 <!-- example: demo.py -->
 <pre><code class="language-python">def filtrar_positivos(datos):
@@ -81,131 +1114,1078 @@ print(total)
             resultado.append(valor)
     return resultado
 
+
+def sumar(datos):
+    total = 0
+    for valor in datos:
+        total += valor
+    return total
+
+
+def mostrar_resultado(datos, total):
+    print(*datos)
+    print(f&quot;Suma: {total}&quot;)
+
+
 datos = [-2, 5, 0, 8, 5]
 resultado = filtrar_positivos(datos)
-print(&quot; &quot;.join(str(x) for x in resultado))
-print(f&quot;Suma: {sum(resultado)}&quot;)
+mostrar_resultado(resultado, sumar(resultado))
 </code></pre>
-<h3>Ejecutar</h3>
-<p>Abrir una terminal dentro de <code>03/3.08-listas-recorridos/python/ejemplos/</code> y ejecutar:</p>
-<pre><code class="language-bash">python3 demo.py
-</code></pre>
-<p>En Windows, usar <code>py</code> en lugar de <code>python3</code> si esa es la instalación disponible. Comprobar primero su versión.</p>
-<h3>Salida esperada</h3>
-<pre><code class="language-text">5 8 5
-Suma: 18
-</code></pre>
-<p><strong>Interpretación.</strong> Seguir las asignaciones y los bloques en orden, identificar qué instrucción produce cada línea y contrastar con el contrato. Modificar un dato por vez y anticipar el resultado antes de ejecutar. La salida de referencia es una expectativa; el registro de verificaciones indica qué ejecuciones se realizaron.</p>
-<p><a id="ejercicios"></a></p>
-<h3>Ejercicios prácticos progresivos</h3>
-<p>Resolver los siguientes ejercicios en orden. Entregar enunciado, fuente y resultado propio. Los casos mostrados permiten comprobar el contrato y no sustituyen una prueba adicional de frontera.</p>
-<h4>Ejercicio 01. Suma explícita</h4>
-<p>Sumar [3,5,2] con un ciclo, sin sum.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">10
-</code></pre>
-<h4>Ejercicio 02. Cantidad de negativos</h4>
-<p>Contar negativos de [-2,0,4,-1].</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">2
-</code></pre>
-<h4>Ejercicio 03. Máximo sin cero artificial</h4>
-<p>Calcular máximo de [-8,-2,-5]. Rechazar lista vacía.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">-2
-</code></pre>
-<h4>Ejercicio 04. Primera posición</h4>
-<p>Retornar primera posición de 7 en [4,7,7], o -1 si no existe.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">1
-</code></pre>
-<h4>Ejercicio 05. Todas las posiciones</h4>
-<p>Obtener índices de 4 en [4,1,4,4].</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">0 2 3
-</code></pre>
-<h4>Ejercicio 06. Filtrado de pares</h4>
-<p>Seleccionar pares de [3,2,4,2,5] conservando orden y duplicados.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">2 4 2
-</code></pre>
-<h4>Ejercicio 07. Transformar por signo</h4>
-<p>Transformar negativos a cero y duplicar los demás en [-2,0,3]. Conservar la entrada.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">0 0 6
-</code></pre>
-<h4>Ejercicio 08. Eliminar duplicados estables</h4>
-<p>Eliminar repetidos de [3,1,3,2,1], conservando primera aparición. No usar conjuntos.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">3 1 2
-</code></pre>
-<h4>Ejercicio 09. Acumulados parciales</h4>
-<p>Producir [2,7,8] desde [2,5,1], donde cada posición contiene la suma hasta ese lugar.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">2 7 8
-</code></pre>
-<h4>Ejercicio 10. Mezcla ordenada</h4>
-<p>Mezclar [1,4,7] y [2,4,8] en orden, conservando duplicados, sin ordenar el resultado después.</p>
-<p><strong>Caso de comprobación:</strong></p>
-<pre><code class="language-text">1 2 4 4 7 8
-</code></pre>
-<p><a id="pc"></a></p>
-<h2>3. PC3.08 · Práctica de clase</h2>
-<p>Definir seleccionar_palabras(datos, minimo): devolver palabras cuya longitud sea al menos minimo y que contengan una vocal ASCII. Conservar orden, duplicados y lista original. Ignorar diferencias de mayúsculas al buscar vocales. Rechazar minimo negativo. Agregar una función que retorne la suma de longitudes seleccionadas.</p>
-<h3>Requisitos y restricciones</h3>
-<ul>
-<li>Resolver en una sola versión, Python o Java.</li>
-<li>Mantener nombres y responsabilidades indicados; explicar cualquier adaptación idiomática.</li>
-<li>Aplicar únicamente los conceptos ya introducidos.</li>
-<li>Conservar las entradas cuando el enunciado lo exija.</li>
-<li>Distinguir valores fuera de contrato de errores que el programa debe gestionar.</li>
-</ul>
-<h3>Casos de aceptación de la PC</h3>
+<h4>Interpretación</h4>
+<p>El filtro inicializa una lista independiente y agrega únicamente valores mayores que cero. La reducción recibe la selección, no el original. El acumulador empieza en cero y se actualiza por cada elemento. La función de presentación utiliza <code>print(*datos)</code> para mostrar los elementos como argumentos separados; para una lista vacía imprime una línea vacía. Ninguna de las funciones modifica la entrada.</p>
+<h4>Traza del filtro</h4>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>Entrada / escenario</th>
+<th align="right">Valor</th>
+<th>Condición</th>
+<th>Selección</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">-2</td>
+<td>Falsa</td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td>Verdadera</td>
+<td><code>[5]</code></td>
+</tr>
+<tr>
+<td align="right">0</td>
+<td>Falsa</td>
+<td><code>[5]</code></td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td>Verdadera</td>
+<td><code>[5, 8]</code></td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td>Verdadera</td>
+<td><code>[5, 8, 5]</code></td>
+</tr>
+</tbody></table></div>
+<h4>Traza de la reducción</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th align="right">Valor</th>
+<th align="right">Total anterior</th>
+<th align="right">Total nuevo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">5</td>
+<td align="right">0</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td align="right">5</td>
+<td align="right">13</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="right">13</td>
+<td align="right">18</td>
+</tr>
+</tbody></table></div>
+<h4>Salida esperada</h4>
+<pre><code class="language-text">5 8 5
+Suma: 18
+</code></pre>
+<h4>Casos de comprobación</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Selección</th>
+<th align="right">Suma</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[-2, 5, 0, 8, 5]</code></td>
+<td><code>[5, 8, 5]</code></td>
+<td align="right">18</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td><code>[]</code></td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><code>[-2, 0]</code></td>
+<td><code>[]</code></td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><code>[1]</code></td>
+<td><code>[1]</code></td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td><code>[2, 2]</code></td>
+<td><code>[2, 2]</code></td>
+<td align="right">4</td>
+</tr>
+</tbody></table></div>
+<h4>Ejecución</h4>
+<p>Abrir una terminal dentro de <code>03/3.08-listas-recorridos/python/ejemplos/</code> y ejecutar <code>python3 demo.py</code>. En Windows, utilizar <code>py demo.py</code> cuando corresponda. Comprobar la versión instalada antes de ejecutar.</p>
+<p><a id="demo-2"></a></p>
+<h3>2.2 Analizar consumos registrados</h3>
+<h4>Contexto y problema</h4>
+<p>Un sistema registra consumos enteros diarios en kWh. Los valores negativos y los superiores a un máximo configurable se consideran inválidos. Seleccionar los válidos, identificar los consumos que alcanzan un umbral de alerta, convertir los válidos a Wh y calcular su promedio. Identificar además la primera posición original que contiene un consumo válido en alerta.</p>
+<h4>Requisitos y contratos</h4>
+<ul>
+<li>Recibir una lista de enteros y conservarla sin cambios.</li>
+<li>Utilizar un máximo predeterminado de 100 kWh y un umbral de alerta de 80 kWh, ambos inclusivos.</li>
+<li>Rechazar configuraciones que no satisfagan <code>0 &lt;= umbral &lt;= maximo</code> mediante un mensaje y retorno anticipado.</li>
+<li>Conservar orden y duplicados en las selecciones.</li>
+<li>Retornar <code>None</code> para el promedio sin válidos y <code>-1</code> para una búsqueda sin coincidencias.</li>
+<li>Mostrar el detalle de consumos convertidos únicamente cuando se active el parámetro correspondiente.</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Responsabilidad</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>es_valido(valor, maximo=100)</code></td>
+<td>Comprobar el dominio</td>
+</tr>
+<tr>
+<td><code>filtrar_validos(datos, maximo=100)</code></td>
+<td>Construir la selección válida</td>
+</tr>
+<tr>
+<td><code>filtrar_alertas(datos, umbral=80)</code></td>
+<td>Seleccionar alertas de una lista ya validada</td>
+</tr>
+<tr>
+<td><code>primera_alerta(datos, umbral=80, maximo=100)</code></td>
+<td>Buscar índice original</td>
+</tr>
+<tr>
+<td><code>convertir_wh(datos)</code></td>
+<td>Transformar unidades</td>
+</tr>
+<tr>
+<td><code>promedio(datos)</code></td>
+<td>Reducir a un promedio o None</td>
+</tr>
+<tr>
+<td><code>analizar_consumos(...)</code></td>
+<td>Validar configuración, coordinar y presentar</td>
+</tr>
+</tbody></table></div>
+<h4>Implementación completa</h4>
+<pre><code class="language-python">def es_valido(valor, maximo=100):
+    return 0 &lt;= valor &lt;= maximo
+
+
+def filtrar_validos(datos, maximo=100):
+    resultado = []
+    for valor in datos:
+        if es_valido(valor, maximo):
+            resultado.append(valor)
+    return resultado
+
+
+def filtrar_alertas(datos, umbral=80):
+    resultado = []
+    for valor in datos:
+        if valor &gt;= umbral:
+            resultado.append(valor)
+    return resultado
+
+
+def primera_alerta(datos, umbral=80, maximo=100):
+    for i, valor in enumerate(datos):
+        if es_valido(valor, maximo) and valor &gt;= umbral:
+            return i
+    return -1
+
+
+def convertir_wh(datos):
+    resultado = []
+    for valor in datos:
+        resultado.append(valor * 1000)
+    return resultado
+
+
+def promedio(datos):
+    if not datos:
+        return None
+    total = 0
+    for valor in datos:
+        total += valor
+    return total / len(datos)
+
+
+def analizar_consumos(datos, umbral=80, maximo=100, detalle=True):
+    if not 0 &lt;= umbral &lt;= maximo:
+        print(&quot;Configuración inválida&quot;)
+        return
+
+    validos = filtrar_validos(datos, maximo)
+    alertas = filtrar_alertas(validos, umbral)
+    posicion = primera_alerta(datos, umbral, maximo)
+    media = promedio(validos)
+
+    print(f&quot;Válidos: {validos}&quot;)
+    print(f&quot;Inválidos: {len(datos) - len(validos)}&quot;)
+    print(f&quot;Alertas: {alertas}&quot;)
+    if posicion == -1:
+        print(&quot;Primera alerta: no encontrada&quot;)
+    else:
+        print(f&quot;Primera alerta: posición {posicion}&quot;)
+    if media is None:
+        print(&quot;Sin consumos válidos&quot;)
+    else:
+        print(f&quot;Promedio: {media:.2f} kWh&quot;)
+    if detalle:
+        print(f&quot;Consumos en Wh: {convertir_wh(validos)}&quot;)
+
+
+consumos = [20, -5, 80, 101, 100, 80, 0]
+analizar_consumos(consumos)
+</code></pre>
+<h4>Explicación de la implementación</h4>
+<p><strong>Validación.</strong> La función coordinadora comprueba la configuración antes de realizar cualquier procesamiento. Las funciones auxiliares presuponen límites válidos cuando se invocan directamente. <code>es_valido</code> centraliza el criterio de aceptación y se reutiliza en el filtro y la búsqueda.</p>
+<p><strong>Filtrado.</strong> <code>filtrar_validos</code> construye una lista nueva. <code>filtrar_alertas</code> recibe únicamente los valores ya aceptados; por eso no necesita comprobar de nuevo el máximo. La diferencia entre las longitudes de entrada y selección representa la cantidad de inválidos.</p>
+<p><strong>Búsqueda.</strong> <code>primera_alerta</code> recorre la lista original, porque filtrar primero desplazaría las posiciones. La condición compuesta excluye valores inválidos aunque superen el umbral. El retorno anticipado conserva la primera coincidencia.</p>
+<p><strong>Transformación y reducción.</strong> Multiplicar cada consumo por 1000 convierte kWh a Wh. El promedio utiliza la suma de válidos y su cantidad; comprobar vacío evita dividir entre cero. Un promedio de cero es válido y no debe confundirse con <code>None</code>.</p>
+<p><strong>Coordinación.</strong> Los parámetros opcionales permiten modificar umbral, máximo y presentación de forma independiente. No se calcula la conversión si <code>detalle</code> es falso. Las listas originales permanecen disponibles para otras consultas.</p>
+<h4>Traza de selección</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th align="right">Índice original</th>
+<th align="right">Valor</th>
+<th>Válidos acumulados</th>
+<th>Alertas acumuladas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">0</td>
+<td align="right">20</td>
+<td><code>[20]</code></td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td align="right">1</td>
+<td align="right">-5</td>
+<td><code>[20]</code></td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right">80</td>
+<td><code>[20, 80]</code></td>
+<td><code>[80]</code></td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right">101</td>
+<td><code>[20, 80]</code></td>
+<td><code>[80]</code></td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right">100</td>
+<td><code>[20, 80, 100]</code></td>
+<td><code>[80, 100]</code></td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="right">80</td>
+<td><code>[20, 80, 100, 80]</code></td>
+<td><code>[80, 100, 80]</code></td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td align="right">0</td>
+<td><code>[20, 80, 100, 80, 0]</code></td>
+<td><code>[80, 100, 80]</code></td>
+</tr>
+</tbody></table></div>
+<p>La tabla representa el estado lógico de ambos filtros sobre cada prefijo; la implementación ejecuta las dos fases por separado. La búsqueda termina en el índice 2. La suma de válidos es 280 y su cantidad es 5.</p>
+<h4>Salida esperada</h4>
+<pre><code class="language-text">Válidos: [20, 80, 100, 80, 0]
+Inválidos: 2
+Alertas: [80, 100, 80]
+Primera alerta: posición 2
+Promedio: 56.00 kWh
+Consumos en Wh: [20000, 80000, 100000, 80000, 0]
+</code></pre>
+<h4>Invocaciones alternativas</h4>
+<pre><code class="language-python"># Ejecutar después de las definiciones de la demostración.
+analizar_consumos([20, 80, 100], detalle=False)
+analizar_consumos([20, 80, 100], umbral=90)
+analizar_consumos([20, 80, 100], umbral=50, maximo=80)
+analizar_consumos([], detalle=False)
+analizar_consumos([20], umbral=120)
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Datos y configuración</th>
+<th>Válidos</th>
+<th>Alertas</th>
+<th align="right">Índice original</th>
+<th>Promedio</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[20, 80, 100]</code>, predeterminada</td>
+<td><code>[20, 80, 100]</code></td>
+<td><code>[80, 100]</code></td>
+<td align="right">1</td>
+<td>66.67</td>
+</tr>
+<tr>
+<td><code>[20, 80, 100]</code>, umbral 90</td>
+<td><code>[20, 80, 100]</code></td>
+<td><code>[100]</code></td>
+<td align="right">2</td>
+<td>66.67</td>
+</tr>
+<tr>
+<td><code>[20, 80, 100]</code>, umbral 50, máximo 80</td>
+<td><code>[20, 80]</code></td>
+<td><code>[80]</code></td>
+<td align="right">1</td>
+<td>50.00</td>
+</tr>
+<tr>
+<td><code>[]</code>, predeterminada</td>
+<td><code>[]</code></td>
+<td><code>[]</code></td>
+<td align="right">-1</td>
+<td>Sin consumos válidos</td>
+</tr>
+<tr>
+<td><code>[-1, 101]</code>, predeterminada</td>
+<td><code>[]</code></td>
+<td><code>[]</code></td>
+<td align="right">-1</td>
+<td>Sin consumos válidos</td>
+</tr>
+<tr>
+<td><code>[0]</code>, predeterminada</td>
+<td><code>[0]</code></td>
+<td><code>[]</code></td>
+<td align="right">-1</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td><code>[101, 80]</code>, predeterminada</td>
+<td><code>[80]</code></td>
+<td><code>[80]</code></td>
+<td align="right">1</td>
+<td>80.00</td>
+</tr>
+<tr>
+<td><code>[20]</code>, umbral 120</td>
+<td>—</td>
+<td>—</td>
+<td align="right">—</td>
+<td>Configuración inválida</td>
+</tr>
+</tbody></table></div>
+<p>Guardar el bloque completo como <code>analisis_consumos.py</code> y ejecutar <code>python3 analisis_consumos.py</code> o <code>py analisis_consumos.py</code>. El nombre es una propuesta de archivo local, no una referencia a un archivo existente.</p>
+<p><a id="ejercicios"></a></p>
+<h2>3. Ejercicios prácticos</h2>
+<p>Resolver en orden. Implementar las funciones indicadas y comprobar mediante llamadas directas. Presuponer listas de enteros o cadenas según el contrato. No modificar las entradas, salvo indicación explícita. Utilizar ciclos explícitos; no sustituir el patrón solicitado por métodos incorporados que resuelvan directamente el problema. Utilizar <code>None</code> para dominios inválidos cuando se indique y mostrar el mensaje desde el código llamador. Registrar una prueba adicional de frontera por ejercicio. Las tablas muestran retornos, no necesariamente el formato de consola.</p>
+<h3>3.01 · Suma explícita</h3>
+<p><strong>Enunciado.</strong> Definir <code>sumar(datos)</code> para retornar la suma de una lista de enteros. No utilizar <code>sum()</code>. Inicializar el acumulador antes del recorrido. Admitir listas vacías y números negativos.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
 <th>Resultado esperado</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>[&quot;SOL&quot;, &quot;rhythm&quot;, &quot;luz&quot;, &quot;a&quot;], 3</td>
-<td>[&quot;SOL&quot;, &quot;luz&quot;]; suma 6</td>
+<td><code>[3, 5, 2]</code></td>
+<td>10</td>
 </tr>
 <tr>
-<td>[], 2</td>
-<td>[]; suma 0</td>
+<td><code>[]</code></td>
+<td>0</td>
 </tr>
 <tr>
-<td>[&quot;sol&quot;, &quot;sol&quot;], 3</td>
-<td>conservar ambas</td>
-</tr>
-<tr>
-<td>minimo=-1</td>
-<td>error de argumento</td>
+<td><code>[-4, 4]</code></td>
+<td>0</td>
 </tr>
 </tbody></table></div>
-<h3>Probar y registrar evidencia</h3>
-<p>Crear una carpeta personal <code>PC3.08</code> separada de las demostraciones. Guardar cada caso con entrada, resultado esperado y resultado real. Ejecutar <code>python3 solucion.py</code> desde esa carpeta. Para entradas de teclado, guardar <code>casos/entrada-01.txt</code> y redirigirla con <code>&lt; casos/entrada-01.txt</code>. Para funciones, crear llamadas con los datos de la tabla.</p>
+<h3>3.02 · Cantidad de negativos</h3>
+<p><strong>Enunciado.</strong> Definir <code>contar_negativos(datos)</code> para contar valores estrictamente menores que cero. No considerar cero negativo. Retornar un entero no negativo.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[-2, 0, 4, -1]</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>[0, 1]</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td>0</td>
+</tr>
+</tbody></table></div>
+<h3>3.03 · Máximo sin cero artificial</h3>
+<p><strong>Enunciado.</strong> Definir <code>mayor(datos)</code> para retornar el mayor entero o <code>None</code> si la lista está vacía. No utilizar <code>max()</code> ni ordenar. Mostrar <code>Sin datos</code> desde el llamador cuando corresponda.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[-8, -2, -5]</code></td>
+<td>-2</td>
+</tr>
+<tr>
+<td><code>[7]</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>[2, 2]</code></td>
+<td>2</td>
+</tr>
+</tbody></table></div>
+<h3>3.04 · Primera posición</h3>
+<p><strong>Enunciado.</strong> Definir <code>buscar_primero(datos, objetivo)</code> para retornar la primera posición o -1. No utilizar <code>index()</code> ni <code>in</code> para resolver la búsqueda. Terminar al encontrar la primera coincidencia.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[4, 7, 7], 7</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>[7, 4], 7</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>[4], 7</code></td>
+<td>-1</td>
+</tr>
+<tr>
+<td><code>[], 7</code></td>
+<td>-1</td>
+</tr>
+</tbody></table></div>
+<h3>3.05 · Todas las posiciones</h3>
+<p><strong>Enunciado.</strong> Definir <code>buscar_posiciones(datos, objetivo)</code> para retornar una lista nueva de índices de coincidencia en orden ascendente. No terminar tras la primera coincidencia.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[4, 1, 4, 4], 4</code></td>
+<td><code>[0, 2, 3]</code></td>
+</tr>
+<tr>
+<td><code>[1, 2], 4</code></td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>[], 4</code></td>
+<td><code>[]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.06 · Filtrado de pares</h3>
+<p><strong>Enunciado.</strong> Definir <code>filtrar_pares(datos)</code> para retornar una lista nueva de enteros pares, incluidos cero y negativos pares. Conservar orden y duplicados.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[3, 2, 4, 2, 5]</code></td>
+<td><code>[2, 4, 2]</code></td>
+</tr>
+<tr>
+<td><code>[-2, 0, 3]</code></td>
+<td><code>[-2, 0]</code></td>
+</tr>
+<tr>
+<td><code>[1, 3]</code></td>
+<td><code>[]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.07 · Transformar por signo</h3>
+<p><strong>Enunciado.</strong> Definir <code>transformar(datos, factor=2)</code> para sustituir negativos por cero y multiplicar los demás por el factor. Presuponer factor entero no negativo. Conservar longitud y entrada.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[-2, 0, 3]</code></td>
+<td><code>[0, 0, 6]</code></td>
+</tr>
+<tr>
+<td><code>[-2, 0, 3], 3</code></td>
+<td><code>[0, 0, 9]</code></td>
+</tr>
+<tr>
+<td><code>[2], 0</code></td>
+<td><code>[0]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.08 · Filtrado por intervalo</h3>
+<p><strong>Enunciado.</strong> Definir <code>filtrar_intervalo(datos, minimo=0, maximo=100)</code> para conservar valores dentro del intervalo inclusivo. Retornar <code>None</code> si los límites están invertidos.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[-1, 0, 100, 101]</code></td>
+<td><code>[0, 100]</code></td>
+</tr>
+<tr>
+<td><code>[1, 2, 3], 2, 2</code></td>
+<td><code>[2]</code></td>
+</tr>
+<tr>
+<td><code>[1], 5, 2</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>[], 0, 0</code></td>
+<td><code>[]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.09 · Última posición</h3>
+<p><strong>Enunciado.</strong> Definir <code>buscar_ultimo(datos, objetivo)</code> para buscar desde el final y retornar el índice original de la última coincidencia o -1. No invertir ni copiar la lista.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[4, 7, 4], 4</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>[4, 7], 4</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>[], 4</code></td>
+<td>-1</td>
+</tr>
+</tbody></table></div>
+<h3>3.10 · Promedio de aceptados</h3>
+<p><strong>Enunciado.</strong> Definir <code>promedio_aceptados(datos, minimo=0)</code> para calcular el promedio de los valores mayores o iguales al mínimo. Retornar <code>None</code> si no existen aceptados. No utilizar una lista auxiliar ni <code>sum()</code>.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[-2, 0, 4]</code></td>
+<td>2.0</td>
+</tr>
+<tr>
+<td><code>[0, 0]</code></td>
+<td>0.0</td>
+</tr>
+<tr>
+<td><code>[1, 2], 3</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td><code>None</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.11 · Eliminar duplicados estables</h3>
+<p><strong>Enunciado.</strong> Definir <code>unicos(datos)</code> para conservar la primera aparición de cada entero. No utilizar conjuntos, diccionarios ni ordenar.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[3, 1, 3, 2, 1]</code></td>
+<td><code>[3, 1, 2]</code></td>
+</tr>
+<tr>
+<td><code>[5, 5]</code></td>
+<td><code>[5]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td><code>[]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.12 · Acumulados parciales</h3>
+<p><strong>Enunciado.</strong> Definir <code>acumulados(datos)</code> para retornar una lista donde cada posición contenga la suma desde el inicio hasta esa posición inclusive. No recalcular cada prefijo mediante un segundo ciclo.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[2, 5, 1]</code></td>
+<td><code>[2, 7, 8]</code></td>
+</tr>
+<tr>
+<td><code>[3, -5, 2]</code></td>
+<td><code>[3, -2, 0]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td><code>[]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.13 · Diferencias consecutivas</h3>
+<p><strong>Enunciado.</strong> Definir <code>diferencias(datos)</code> para retornar la diferencia entre cada valor y su anterior. No calcular una diferencia para la primera posición. Admitir vacío y lista unitaria.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[10, 14, 11]</code></td>
+<td><code>[4, -3]</code></td>
+</tr>
+<tr>
+<td><code>[4]</code></td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td><code>[]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.14 · Validación global de un lote</h3>
+<p><strong>Enunciado.</strong> Definir <code>lote_valido(datos, permitir_vacio=False)</code> para comprobar que todos los valores estén entre 0 y 100 inclusive. Terminar ante el primer contraejemplo. Aplicar el parámetro opcional únicamente al caso vacío.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[0, 100]</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>[0, 101]</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>[], True</code></td>
+<td><code>True</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.15 · Frecuencia y desempate</h3>
+<p><strong>Enunciado.</strong> Definir <code>frecuencia(datos, objetivo)</code> mediante un ciclo y <code>mas_frecuente(datos)</code> reutilizando la primera. Retornar el valor de mayor frecuencia y conservar la primera aparición en empate. Retornar <code>None</code> para vacío. No utilizar <code>count()</code>.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[3, 1, 3, 2, 1]</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>[2, 1, 1]</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>[0]</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td><code>None</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.16 · Selección textual configurable</h3>
+<p><strong>Enunciado.</strong> Definir <code>seleccionar_prefijo(datos, prefijo, ignorar_mayusculas=True)</code> para seleccionar cadenas que comiencen con el prefijo. Preservar escritura original, orden y duplicados. Admitir prefijo vacío como coincidencia universal.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[&quot;Ana&quot;, &quot;Luis&quot;, &quot;ANA&quot;], &quot;an&quot;</code></td>
+<td><code>[&quot;Ana&quot;, &quot;ANA&quot;]</code></td>
+</tr>
+<tr>
+<td><code>[&quot;Ana&quot;, &quot;ANA&quot;], &quot;an&quot;, False</code></td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>[&quot;a&quot;, &quot;&quot;], &quot;&quot;</code></td>
+<td><code>[&quot;a&quot;, &quot;&quot;]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.17 · Importes de listas relacionadas</h3>
+<p><strong>Enunciado.</strong> Definir <code>calcular_importes(cantidades, precios)</code> para multiplicar valores de posiciones correspondientes. Presuponer enteros no negativos. Retornar <code>None</code> si las longitudes difieren; retornar una lista nueva en otro caso.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[2, 3], [5, 4]</code></td>
+<td><code>[10, 12]</code></td>
+</tr>
+<tr>
+<td><code>[0], [7]</code></td>
+<td><code>[0]</code></td>
+</tr>
+<tr>
+<td><code>[1], []</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>[], []</code></td>
+<td><code>[]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.18 · Racha de valores aceptados</h3>
+<p><strong>Enunciado.</strong> Definir <code>racha_maxima(datos, minimo=0)</code> para retornar la mayor cantidad de elementos consecutivos mayores o iguales al mínimo. Reiniciar la racha actual al encontrar un valor no aceptado. No confundir cantidad total con longitud de racha.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[1, 2, -1, 3, 4, 5]</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>[1, 2, 3], 2</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>[-1, -2]</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td>0</td>
+</tr>
+</tbody></table></div>
+<h3>3.19 · Mezcla ordenada</h3>
+<p><strong>Enunciado.</strong> Definir <code>mezclar(a, b)</code> para combinar listas de enteros ordenadas de forma no decreciente. Presuponer el orden como precondición. Conservar duplicados y entradas. No utilizar <code>sort()</code> ni <code>sorted()</code>; avanzar mediante dos índices y copiar los pendientes.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[1, 4, 7], [2, 4, 8]</code></td>
+<td><code>[1, 2, 4, 4, 7, 8]</code></td>
+</tr>
+<tr>
+<td><code>[], [2, 4]</code></td>
+<td><code>[2, 4]</code></td>
+</tr>
+<tr>
+<td><code>[1, 2], []</code></td>
+<td><code>[1, 2]</code></td>
+</tr>
+<tr>
+<td><code>[4, 4], [4]</code></td>
+<td><code>[4, 4, 4]</code></td>
+</tr>
+</tbody></table></div>
+<h3>3.20 · Informe de calificaciones</h3>
+<p><strong>Enunciado.</strong> Definir <code>filtrar_validas(datos)</code>, <code>seleccionar_aprobadas(datos, minimo=70)</code> y <code>promedio(datos)</code>. Admitir calificaciones enteras entre 0 y 100. La segunda función recibe solo válidas y el promedio retorna <code>None</code> para vacío. Implementar <code>mostrar_informe(datos, minimo=70)</code> para validar el umbral entre 0 y 100, mostrar válidas, aprobadas y promedio de válidas con dos decimales. Mostrar <code>Sin calificaciones válidas</code> si corresponde y <code>Umbral inválido</code> para configuración incorrecta. Conservar entradas y duplicados.</p>
+<p><strong>Casos de comprobación</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Argumentos</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[60, 70, 101, 90, -1, 70]</code></td>
+<td>Válidas <code>[60, 70, 90, 70]</code>; aprobadas <code>[70, 90, 70]</code>; promedio 72.50</td>
+</tr>
+<tr>
+<td><code>[0]</code></td>
+<td>Válidas <code>[0]</code>; aprobadas <code>[]</code>; promedio 0.00</td>
+</tr>
+<tr>
+<td><code>[-1, 101]</code></td>
+<td>Válidas <code>[]</code>; aprobadas <code>[]</code>; Sin calificaciones válidas</td>
+</tr>
+<tr>
+<td><code>[70], 101</code></td>
+<td>Umbral inválido</td>
+</tr>
+</tbody></table></div>
+<p><a id="pc"></a></p>
+<h2>4. PC3.08 · Práctica de clase: selección y análisis de palabras</h2>
+<h3>Contexto y enunciado</h3>
+<p>Un sistema necesita seleccionar cadenas de una lista según su longitud y la presencia de al menos una vocal ASCII. Construir un programa que conserve las palabras seleccionadas exactamente como fueron recibidas, mantenga su orden y duplicados, y calcule la suma de sus longitudes.</p>
+<p>Considerar vocal ASCII exclusivamente a <code>a</code>, <code>e</code>, <code>i</code>, <code>o</code>, <code>u</code> y sus equivalentes ASCII en mayúscula. No considerar vocales acentuadas ni otros caracteres Unicode como equivalentes. Medir la longitud mediante <code>len()</code> sin eliminar espacios ni normalizar el texto original. Presuponer que todos los elementos son cadenas; no exigir que contengan únicamente letras.</p>
+<h3>Requisitos funcionales y contratos</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Entradas</th>
+<th>Resultado y comportamiento</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>contiene_vocal_ascii(palabra)</code></td>
+<td>Cadena</td>
+<td>Retornar <code>True</code> si contiene alguna vocal ASCII; <code>False</code> en otro caso.</td>
+</tr>
+<tr>
+<td><code>seleccionar_palabras(datos, minimo)</code></td>
+<td>Lista de cadenas y entero</td>
+<td>Retornar lista nueva de palabras de longitud mayor o igual a mínimo y con vocal ASCII. Retornar <code>None</code> si mínimo es negativo.</td>
+</tr>
+<tr>
+<td><code>sumar_longitudes(datos)</code></td>
+<td>Lista de cadenas</td>
+<td>Retornar suma de longitudes; cero para lista vacía.</td>
+</tr>
+<tr>
+<td><code>mostrar_resultado(datos, minimo)</code></td>
+<td>Lista de cadenas y entero</td>
+<td>Coordinar selección y suma; mostrar el resultado o mensaje de error.</td>
+</tr>
+</tbody></table></div>
+<h3>Restricciones de implementación</h3>
 <ul>
-<li>Registrar <code>evidencias/PC3.08.md</code> con comandos, versión real, salidas y explicación.</li>
-<li>Crear un commit funcional como <code>feat(pc3.08): implementar-regla-principal</code>.</li>
-<li>Obtener el hash real con <code>git rev-parse HEAD</code> y anotarlo en la evidencia.</li>
-<li>Revisar el cambio con <code>git show HASH</code> y comparar avances con <code>git diff HASH_ANTERIOR HASH_ACTUAL</code>. Sustituir los marcadores por hashes reales.</li>
-<li>Agregar una prueba de frontera distinta de las incluidas y justificar qué error detectaría.</li>
+<li>Resolver en Python, de acuerdo con el lenguaje de este material.</li>
+<li>Mantener nombres y responsabilidades de las funciones indicadas.</li>
+<li>Implementar la detección de vocales mediante recorrido de caracteres y terminación temprana. Comparar con las diez vocales ASCII explícitas para evitar equivalencias Unicode no previstas.</li>
+<li>Reutilizar el predicado desde la selección. Comprobar la longitud mínima antes de buscar vocales.</li>
+<li>Construir una lista nueva, conservar orden y duplicados y no modificar la entrada.</li>
+<li>Calcular la suma mediante un acumulador explícito, sin <code>sum()</code>.</li>
+<li>No utilizar conjuntos, diccionarios, matrices, expresiones regulares ni comprensiones para sustituir los recorridos solicitados.</li>
+<li>Rechazar un mínimo negativo antes de recorrer la lista. Si la selección retorna <code>None</code>, mostrar únicamente <code>Mínimo inválido</code> y finalizar la función de presentación mediante <code>return</code>.</li>
+<li>No confundir una selección vacía con un mínimo inválido. No realizar lecturas ni impresiones dentro de las funciones de cálculo.</li>
+</ul>
+<h3>Casos de aceptación</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Datos</th>
+<th align="right">Mínimo</th>
+<th>Selección</th>
+<th align="right">Suma</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[&quot;SOL&quot;, &quot;rhythm&quot;, &quot;luz&quot;, &quot;a&quot;]</code></td>
+<td align="right">3</td>
+<td><code>[&quot;SOL&quot;, &quot;luz&quot;]</code></td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td align="right">2</td>
+<td><code>[]</code></td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><code>[&quot;sol&quot;, &quot;sol&quot;]</code></td>
+<td align="right">3</td>
+<td><code>[&quot;sol&quot;, &quot;sol&quot;]</code></td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td><code>[&quot;sol&quot;]</code></td>
+<td align="right">-1</td>
+<td><code>None</code></td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td align="right">-1</td>
+<td><code>None</code></td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td><code>[&quot;&quot;, &quot;a&quot;, &quot;b&quot;]</code></td>
+<td align="right">0</td>
+<td><code>[&quot;a&quot;]</code></td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td><code>[&quot;Á&quot;, &quot;É&quot;, &quot;A&quot;, &quot;éa&quot;]</code></td>
+<td align="right">1</td>
+<td><code>[&quot;A&quot;, &quot;éa&quot;]</code></td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td><code>[&quot;rhythm&quot;, &quot;123&quot;, &quot; &quot;]</code></td>
+<td align="right">0</td>
+<td><code>[]</code></td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><code>[&quot;sol&quot;, &quot;luna&quot;]</code></td>
+<td align="right">4</td>
+<td><code>[&quot;luna&quot;]</code></td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td><code>[&quot;sol&quot;, &quot;luna&quot;]</code></td>
+<td align="right">5</td>
+<td><code>[]</code></td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><code>[&quot; a &quot;, &quot;B2&quot;, &quot;E2&quot;]</code></td>
+<td align="right">2</td>
+<td><code>[&quot; a &quot;, &quot;E2&quot;]</code></td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td><code>[&quot;aeiou&quot;, &quot;AEIOU&quot;, &quot;x&quot;]</code></td>
+<td align="right">5</td>
+<td><code>[&quot;aeiou&quot;, &quot;AEIOU&quot;]</code></td>
+<td align="right">10</td>
+</tr>
+</tbody></table></div>
+<p>Para el primer caso, mostrar:</p>
+<pre><code class="language-text">Seleccionadas: [&#39;SOL&#39;, &#39;luz&#39;]
+Suma de longitudes: 6
+</code></pre>
+<p>Para una selección vacía:</p>
+<pre><code class="language-text">Seleccionadas: []
+Suma de longitudes: 0
+</code></pre>
+<p>Para un mínimo inválido:</p>
+<pre><code class="language-text">Mínimo inválido
+</code></pre>
+<h3>Comprobaciones adicionales</h3>
+<p>Comprobar el predicado de manera independiente con <code>&quot;&quot;</code>, <code>&quot;SOL&quot;</code>, <code>&quot;rhythm&quot;</code>, <code>&quot;Á&quot;</code>, <code>&quot;éa&quot;</code> y <code>&quot;U&quot;</code>. Los resultados esperados son <code>False</code>, <code>True</code>, <code>False</code>, <code>False</code>, <code>True</code> y <code>True</code>, respectivamente. Comprobar <code>sumar_longitudes([])</code> y <code>sumar_longitudes([&quot;a&quot;, &quot;sol&quot;])</code>, cuyos retornos deben ser 0 y 4.</p>
+<p>Verificar que la entrada conserve su contenido después de cada llamada, que la selección válida sea un objeto distinto de la entrada y que modificar la selección no altere el original. Repetir llamadas con diferentes mínimos sobre la misma lista y comprobar que no exista estado acumulado entre llamadas.</p>
+<h3>Entregables y evidencias</h3>
+<p>Crear una carpeta personal <code>PC3.08</code> separada de las demostraciones. Guardar la implementación en <code>solucion.py</code>. Registrar en <code>evidencias/PC3.08.md</code> los contratos, la descomposición, una traza de selección, la versión real de Python, los comandos utilizados, las entradas, los resultados esperados y obtenidos y las comprobaciones de conservación e identidad. Incorporar una prueba adicional de frontera y justificar qué error permitiría detectar.</p>
+<p>Ejecutar desde la carpeta de trabajo:</p>
+<pre><code class="language-bash">python3 --version
+python3 solucion.py
+</code></pre>
+<p>En Windows, utilizar <code>py --version</code> y <code>py solucion.py</code> cuando corresponda. Realizar pruebas mediante llamadas directas con los argumentos de la tabla. No se requiere redirección de archivos porque la práctica no exige lectura interactiva.</p>
+<h3>Registro en Git</h3>
+<ul>
+<li>Crear un commit funcional, por ejemplo <code>feat(pc3.08): implementar-regla-principal</code>.</li>
+<li>Obtener el hash real mediante <code>git rev-parse HEAD</code> y anotarlo en la evidencia.</li>
+<li>Revisar el cambio mediante <code>git show HASH</code> y comparar avances mediante <code>git diff HASH_ANTERIOR HASH_ACTUAL</code> cuando exista un commit anterior. Sustituir los marcadores por hashes reales.</li>
+<li>Conservar evidencias coherentes con la versión entregada.</li>
 </ul>
 <p>No se requiere proyecto acumulativo ni rúbrica individual de esta PC.</p>
 <p><a id="esencial"></a></p>
 <h2>Lo esencial</h2>
 <ul>
-<li>Elegir el patrón según el resultado requerido.</li>
-<li>Conservar orden y duplicados cuando se exija.</li>
-<li>Probar vacío, ausencia y coincidencias repetidas.</li>
+<li>Elegir el recorrido según se necesite valor, índice o ambos.</li>
+<li>Inicializar el estado antes del ciclo y utilizar invariantes para interpretar los resultados parciales.</li>
+<li>Terminar una búsqueda de primera coincidencia cuando exista evidencia suficiente; recorrer toda la lista para obtener todas las coincidencias.</li>
+<li>Diferenciar filtrado, transformación, reducción y acumulados parciales según su resultado.</li>
+<li>Conservar orden y duplicados cuando el contrato lo exija.</li>
+<li>Diferenciar <code>[]</code>, <code>None</code>, <code>-1</code>, cero y <code>False</code> según el significado de cada contrato.</li>
+<li>Evitar modificar la longitud de una lista durante un recorrido de lectura.</li>
+<li>Comprender la verdad vacía de <code>all()</code> y el resultado falso de <code>any()</code> sobre una colección vacía.</li>
+<li>Utilizar dos índices para mezclar listas ordenadas y procesar los elementos pendientes.</li>
+<li>Preferir ciclos explícitos para aprender los patrones; utilizar comprensiones simples cuando expresen claramente una transformación o selección.</li>
+<li>Comprobar vacío, ausencia, duplicados, fronteras, identidad y conservación de entradas.</li>
 </ul>
+<p><a id="referencias"></a></p>
 <h2>Referencias técnicas</h2>
 <ul>
-<li><a href="https://docs.python.org/3.14/tutorial/">Tutorial oficial de Python</a></li>
-<li><a href="https://docs.python.org/3.14/library/">Biblioteca estándar de Python</a></li>
+<li><a href="https://docs.python.org/3.14/tutorial/">Tutorial oficial de Python 3.14</a>.</li>
+<li><a href="https://docs.python.org/3.14/tutorial/datastructures.html">Python: estructuras de datos</a>.</li>
+<li><a href="https://docs.python.org/3.14/tutorial/datastructures.html#list-comprehensions">Python: comprensiones de listas</a>.</li>
+<li><a href="https://docs.python.org/3.14/tutorial/datastructures.html#looping-techniques">Python: técnicas de recorrido</a>.</li>
+<li><a href="https://docs.python.org/3.14/tutorial/controlflow.html">Python: estructuras de control</a>.</li>
+<li><a href="https://docs.python.org/3.14/library/functions.html">Python: funciones incorporadas</a>.</li>
+<li><a href="https://docs.python.org/3.14/library/stdtypes.html#sequence-types-list-tuple-range">Python: tipos de secuencia</a>.</li>
 </ul>
-<p> <a href="../../3.07-listas/python/material.html">Anterior</a> · <a href="../../3.09-matrices/python/material.html">Siguiente</a></p>
+<p><a href="../../3.07-listas/python/material.html">Anterior: Vectores y listas</a> · <a href="../../3.09-matrices/python/material.html">Siguiente: Matrices</a></p>
 <nav class="article-nav" aria-label="Recursos del contenido"><a href="../../../index.html" target="_top">Índice del curso</a><a href="../../3.07-listas/python/index.html">Anterior</a><a href="../../3.09-matrices/python/index.html">Siguiente</a></nav></main><script>if(parent!==window)parent.postMessage({type:'course-resource',id:"3.08-python"},'*');</script></body></html>
